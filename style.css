@@ -1143,5 +1143,4 @@ header #toggle2 svg{font-size:22px!important}
   .sd-btn{display:none}
 }
 
-/* tombol panah-bawah ditunda untuk HP */
-.sd-btn{display:none!important}
+.sd-btn{left:auto;right:14px;margin-left:0}
