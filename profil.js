@@ -524,7 +524,7 @@ h='<h2 class="st-h">Security &amp; Access</h2><div class="st-card"><div class="s
 +'<div class="st-line"><div>Keluar dari semua perangkat<small>Semua HP dan browser harus login lagi</small></div><button class="st-btn out" id="stOutAll" type="button">Log out semua</button></div></div>'+devHTML()+'<div class="st-card st-app"><div class="st-in app-in"><div class="app-tx"><h3 class="st-ct">Download aplikasi</h3><p>Pasang Bekki AI di layar utama seperti aplikasi biasa. Buka lebih cepat dan tampil layar penuh, tanpa toko aplikasi.</p><div class="app-chips"><span>Android</span><span>iPhone</span><span>Windows</span><span>Mac</span></div></div></div><div class="st-bar app-bar"><span class="st-msg app-hint" id="appHint" role="status"></span><button class="st-btn" id="appBtn" type="button">Pasang aplikasi</button></div></div>'}
 else if(stTab==="inbox"){h=inboxHTML()}
 else{
-h='<h2 class="st-h">Privacy</h2><div class="st-card"><div class="st-line"><div>Hapus semua obrolan<small>Menghapus riwayat obrolan di perangkat ini</small></div><button class="st-btn out" id="stDel" type="button">Hapus</button></div>'
+h='<h2 class="st-h">Privacy</h2><div class="st-card">'
 +'<div class="st-line"><div>Terms</div><button class="st-btn out" id="stTerms" type="button">Buka</button></div>'
 +'<div class="st-line"><div>Privacy policy</div><button class="st-btn out" id="stPriv" type="button">Buka</button></div></div>'}
 box.innerHTML=h;box.classList.toggle("rise",rise);applyAv();if(rise)box.scrollTop=0;
@@ -557,7 +557,7 @@ g("stOut").onclick=function(){$("pfOut").click()};
 g("stOutAll").onclick=function(){var sb=window.bekkiSB;(window.bekkiLogout?window.bekkiLogout("global"):location.replace("https://orbitxy.com/"))}}
 if(stTab==="inbox")inboxBind(box);
 if(stTab==="priv"){
-g("stDel").onclick=function(){stClose();var d=$("delAll");if(d)d.click()};
+
 g("stTerms").onclick=function(){go("terms")};g("stPriv").onclick=function(){go("privacy")}}}
 function stOpen(t){
 tutup();stClose();stLast=null;stTab=(typeof t==="string")?t:"profile";
