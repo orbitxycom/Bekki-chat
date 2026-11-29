@@ -170,8 +170,7 @@ const apps=[["WhatsApp",SHI.wa,"linear-gradient(145deg,#4ce27f,#14a44d)","#fff",
 ["Facebook",SHI.fb,"linear-gradient(145deg,#3b8bff,#0f56d6)","#fff",()=>"https://www.facebook.com/sharer/sharer.php?u="+EU()],
 ["X",'<span style="font:700 20px/1 system-ui">X</span>',"linear-gradient(145deg,#3a3a3a,#000)","#fff",()=>"https://twitter.com/intent/tweet?text="+et+"&url="+EU()],
 ["Email",SHI.mail,"linear-gradient(145deg,#ff7a6b,#e23a2b)","#fff",()=>"mailto:?subject="+et+"&body="+EU()],
-["Pesan",SHI.sms,"linear-gradient(145deg,#4fdc72,#1fa63f)","#fff",()=>"sms:?&body="+et+"%20"+EU()],
-["Simpan gambar",SHI.dl,"linear-gradient(145deg,#9b7bff,#5b5be6)","#fff",async()=>{DLB(await mkImg(ci,ti),"bekki.png");TT("Gambar disimpan")}]];
+["Pesan",SHI.sms,"linear-gradient(145deg,#4fdc72,#1fa63f)","#fff",()=>"sms:?&body="+et+"%20"+EU()]];
 if(navigator.share)apps.push(["Lainnya",SHI.more,"rgba(128,128,128,.22)","var(--foreground)",()=>shareImg("")]);
 const w=document.createElement("div");w.className="dk-back";w.id="sh";
 w.innerHTML='<div class="dk-sheet sh-sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="dk-grab" aria-hidden="true"><span></span></div><h3 id="shT" class="sh-h">Bagikan percakapan</h3><p class="sh-s">Siapa pun yang memiliki tautan dapat melihat pesan sebelumnya.</p><div class="sh-lk"><span class="sh-url">'+ES(U().replace(/^https?:\/\//,""))+'</span><button type="button" class="sh-cp">Salin</button></div><div class="sh-wrap"><button type="button" class="sh-nav l" aria-label="Sebelumnya">'+SHI.pv+'</button><div class="sh-car">'+slides+'</div><button type="button" class="sh-nav r" aria-label="Berikutnya">'+SHI.nx+'</button></div><div class="sh-dots"><i class="on"></i><i></i><i></i></div><div class="sh-line"></div><div class="sh-apps"></div></div>';
