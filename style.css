@@ -1127,3 +1127,21 @@ header #toggle2 svg{font-size:22px!important}
 .main:not(.home)>.chat{padding-bottom:178px}
 .main:not(.home) .composer{background:color-mix(in oklab,var(--background) 45%,transparent)!important;border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 color-mix(in oklab,var(--foreground) 10%,transparent),0 10px 30px -14px rgba(0,0,0,.35)}
 .main:not(.home) .composer:focus-within{border-color:color-mix(in oklab,var(--foreground) 28%,transparent)!important}
+
+.sd-btn{position:absolute;left:50%;bottom:150px;z-index:6;width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--foreground);background:color-mix(in oklab,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in oklab,var(--border) 70%,transparent);box-shadow:var(--shadow-float);opacity:0;transform:translateY(10px) scale(.85);pointer-events:none;transition:opacity .25s var(--ease-spring),transform .25s var(--ease-spring),background .15s}
+.sd-btn.on{opacity:1;transform:none;pointer-events:auto}
+.sd-btn:hover{background:var(--card)}
+.sd-btn:active{transform:scale(.92)}
+
+@media (hover:hover) and (pointer:fine){
+  .vs-ar{position:absolute;right:3px;width:16px;height:16px;display:grid;place-items:center;border-radius:5px;cursor:default;color:color-mix(in oklab,var(--foreground) 55%,transparent);font-size:14px;transition:background .15s,color .15s,opacity .2s}
+  .vs-ar svg{width:14px;height:14px;stroke-width:2.4}
+  .vs-ar.up{top:0}.vs-ar.dn{bottom:0}
+  .vs-ar:hover{background:color-mix(in oklab,var(--foreground) 10%,transparent);color:var(--foreground)}
+  .vs-ar.dis{opacity:.3;pointer-events:none}
+  .vs-th{right:7px;left:auto}
+  .sd-btn{display:none}
+}
+
+/* tombol panah-bawah ditunda untuk HP */
+.sd-btn{display:none!important}
