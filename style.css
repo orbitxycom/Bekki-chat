@@ -296,9 +296,12 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 @media (min-width:900px){
   .apanel{position:relative;min-width:380px;max-width:calc(100% - 420px)}
   .apanel.full{position:fixed;max-width:none}
-  .ap-rs{display:block;position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:6;touch-action:none;outline:none}
-  .ap-rs::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
-  .ap-rs:hover::after,.ap-rs.on::after,.ap-rs:focus-visible::after{background:color-mix(in oklab,var(--foreground) 30%,transparent)}
+  .ap-rs{display:block;position:absolute;left:-9px;top:50%;width:18px;height:54px;margin-top:-27px;border-radius:999px;background:var(--background);border:1px solid color-mix(in oklab,var(--foreground) 20%,transparent);box-shadow:0 2px 10px rgba(0,0,0,.14);cursor:col-resize;z-index:8;touch-action:none;outline:none;transition:transform .16s,box-shadow .2s,border-color .2s}
+  .ap-rs::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:20px;margin:-10px 0 0 -1px;border-radius:2px;background:color-mix(in oklab,var(--foreground) 38%,transparent);transition:background .15s}
+  .ap-rs:hover{transform:scale(1.1);border-color:color-mix(in oklab,var(--foreground) 34%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .ap-rs:hover::after,.ap-rs.on::after,.ap-rs:focus-visible::after{background:var(--foreground)}
+  .ap-rs.on{transform:scale(1.14);border-color:var(--foreground)}
+  .ap-rs:focus-visible{border-color:var(--foreground)}
   .apanel.full .ap-rs{display:none}
   body.ap-drag{cursor:col-resize;user-select:none;-webkit-user-select:none}
   body.ap-drag iframe{pointer-events:none}
