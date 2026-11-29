@@ -1144,3 +1144,8 @@ header #toggle2 svg{font-size:22px!important}
 }
 
 .sd-btn{left:auto;right:14px;margin-left:0}
+
+/* baris aplikasi bagikan: satu baris, geser ke kiri untuk lihat lainnya */
+#sh .sh-apps,#sh .sh-apps{display:flex;grid-template-columns:none;gap:4px;overflow-x:auto;overflow-y:hidden;padding:2px 16px 6px;margin:0 -2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media(min-width:480px){#sh .sh-apps{grid-template-columns:none}}
+#sh .sh-app{flex:none;width:76px}
