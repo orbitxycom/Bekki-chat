@@ -1151,5 +1151,5 @@ header #toggle2 svg{font-size:22px!important}
 #sh .sh-app{flex:none;width:76px}
 
 /* tombol kirim: warna sama dengan gelembung chat pengguna */
-.send:not(:disabled){background:var(--secondary);color:var(--foreground)}
-.send:not(:disabled):hover{opacity:1;background:color-mix(in oklab,var(--secondary) 88%,var(--foreground))}
+.send:not(:disabled){background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground))}
+.send:not(:disabled):hover{opacity:1;filter:brightness(.94)}
