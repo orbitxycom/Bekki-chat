@@ -735,6 +735,6 @@ const it=document.querySelector('.ctx-it[data-soon="Instruksi umum"]');it&&it.ad
 
 ;(function(){var main=document.querySelector(".main"),chat=document.querySelector(".chat");if(!main||!chat)return;var b=document.createElement("button");b.type="button";b.className="sd-btn";b.setAttribute("aria-label","Ke bawah");b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';main.appendChild(b);
 function pos(){var w=main.querySelector(":scope>.composer-wrap");var h=w&&!main.classList.contains("home")?w.offsetHeight:0;b.style.bottom=(h+14)+"px"}
-function upd(){var far=chat.scrollHeight-chat.scrollTop-chat.clientHeight>220;var show=far&&!main.classList.contains("home");b.classList.toggle("on",show);if(show)pos()}
-chat.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);new MutationObserver(upd).observe(chat,{childList:true,subtree:true});new MutationObserver(upd).observe(main,{attributes:true,attributeFilter:["class"]});
+function upd(){var far=chat.scrollHeight-chat.scrollTop-chat.clientHeight>220;var show=far&&!main.classList.contains("home");b.classList.toggle("on",show&&act);if(show)pos()}
+var tm=0,act=false;function bump(){act=true;clearTimeout(tm);tm=setTimeout(function(){act=false;upd()},1300);upd()}chat.addEventListener("scroll",bump,{passive:true});window.addEventListener("resize",upd);new MutationObserver(upd).observe(chat,{childList:true,subtree:true});new MutationObserver(upd).observe(main,{attributes:true,attributeFilter:["class"]});
 b.onclick=function(){chat.scrollTo({top:chat.scrollHeight,behavior:"smooth"})};upd()})();
