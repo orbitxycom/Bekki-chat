@@ -12,14 +12,22 @@ if(!sb){toLogin();return}
 window.bekkiSB=sb;
 
 /* ===== simpan data per AKUN (server), bukan per browser ===== */
-var SYNC=["bekki_riwayat_v2","bekki_proyek_v1","bekki_skills_v1","bekki_conn_v1","bekki_mem_v1","bekki_gi_v1","bekki_fb_v1","bekki_use_v1","bekki_av_v1","bekki_pref_v1"],UK="bekki_uid",syncOn=false,frozen=false,syncUid=null,syncTimer=null;
+var SYNC=["bekki_riwayat_v2","bekki_proyek_v1","bekki_skills_v1","bekki_conn_v1","bekki_mem_v1","bekki_gi_v1","bekki_fb_v1","bekki_use_v1","bekki_av_v1","bekki_av_t","bekki_pref_v1"],UK="bekki_uid",syncOn=false,frozen=false,syncUid=null,syncTimer=null;
 var _set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem;
 function isSync(st,k){return st===localStorage&&SYNC.indexOf(k)>-1}
 Storage.prototype.setItem=function(k,v){if(frozen&&isSync(this,k))return;_set.apply(this,arguments);if(syncOn&&isSync(this,k))sched()};
 Storage.prototype.removeItem=function(k){if(frozen&&isSync(this,k))return;_rem.apply(this,arguments);if(syncOn&&isSync(this,k))sched()};
 function snap(){var o={};SYNC.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)o[k]=v});return o}
+function avT(o){return Number(o&&o.bekki_av_t)||0}
+/* foto profil: yang terbaru menang, supaya perangkat lama tidak menimpa foto baru */
+function avMerge(d){if(!d||avT(d)<=avT({bekki_av_t:localStorage.getItem("bekki_av_t")}))return false;
+if(d.bekki_av_v1==null)return false;_set.call(localStorage,"bekki_av_v1",d.bekki_av_v1);_set.call(localStorage,"bekki_av_t",String(d.bekki_av_t));try{window.dispatchEvent(new Event("bekki-av"))}catch(e){}return true}
+function avPull(){if(!syncOn||!syncUid||frozen)return Promise.resolve();return sb.from("bekki_data").select("data").eq("user_id",syncUid).maybeSingle().then(function(r){if(r&&r.data&&r.data.data)avMerge(r.data.data)},function(){})}
+window.bekkiAvPull=avPull;
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")avPull()});window.addEventListener("focus",avPull);setInterval(avPull,60000);
 function push(){if(!syncOn||!syncUid)return Promise.resolve();clearTimeout(syncTimer);syncTimer=null;
-return sb.from("bekki_data").upsert({user_id:syncUid,data:snap(),updated_at:new Date().toISOString()}).then(function(){},function(){})}
+return sb.from("bekki_data").select("data").eq("user_id",syncUid).maybeSingle().then(function(r){try{if(r&&r.data&&r.data.data)avMerge(r.data.data)}catch(e){}},function(){}).then(function(){
+return sb.from("bekki_data").upsert({user_id:syncUid,data:snap(),updated_at:new Date().toISOString()}).then(function(){},function(){})})}
 function sched(){clearTimeout(syncTimer);syncTimer=setTimeout(push,1500)}
 
 /* ===== daftar perangkat / sesi aktif per akun ===== */
