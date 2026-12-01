@@ -284,7 +284,7 @@ const upd=()=>{raf=0;const m=M.getBoundingClientRect(),c=$.getBoundingClientRect
 const sch=()=>{raf||(raf=requestAnimationFrame(upd))};
 const show=()=>{v.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>{dr||v.matches(":hover")||v.classList.remove("on")},900)};
 $.addEventListener("scroll",()=>{sch();show()},{passive:!0});$.addEventListener("wheel",show,{passive:!0});
-M.addEventListener("pointermove",e=>{M.getBoundingClientRect().right-e.clientX<28&&show()},{passive:!0});
+M.addEventListener("pointermove",e=>{M.getBoundingClientRect().right-e.clientX<56&&show()},{passive:!0});
 v.addEventListener("pointerleave",()=>{dr||show()});
 new ResizeObserver(sch).observe($);new ResizeObserver(sch).observe(M);new MutationObserver(sch).observe($,{childList:!0,subtree:!0,characterData:!0});addEventListener("resize",sch);
 au.addEventListener("click",()=>$.scrollBy({top:-160,behavior:"smooth"}));ad.addEventListener("click",()=>$.scrollBy({top:160,behavior:"smooth"}));
