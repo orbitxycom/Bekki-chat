@@ -737,3 +737,13 @@ function pos(){var w=main.querySelector(":scope>.composer-wrap");var h=w&&!main.
 function upd(){var far=chat.scrollHeight-chat.scrollTop-chat.clientHeight>220;var show=far&&!main.classList.contains("home");b.classList.toggle("on",show&&act);if(show)pos()}
 var tm=0,act=false;function bump(){act=true;clearTimeout(tm);tm=setTimeout(function(){act=false;upd()},1300);upd()}chat.addEventListener("scroll",bump,{passive:true});window.addEventListener("resize",upd);new MutationObserver(upd).observe(chat,{childList:true,subtree:true});new MutationObserver(upd).observe(main,{attributes:true,attributeFilter:["class"]});
 b.onclick=function(){chat.scrollTo({top:chat.scrollHeight,behavior:"smooth"})};upd()})();
+
+;(function(){var M=document.querySelector(".main"),C=document.getElementById("chat");if(!M||!C||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+var f=document.createElement("div");f.className="kbf";f.setAttribute("aria-hidden","true");M.appendChild(f);var tm=0;
+function place(){var hd=M.querySelector(":scope>header"),ho=hd&&getComputedStyle(hd).position==="absolute"?hd.offsetHeight:0,m=M.getBoundingClientRect(),c=C.getBoundingClientRect();f.style.top=(c.top-m.top+ho)+"px"}
+function flash(){place();f.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){f.classList.remove("on")},1400)}
+document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;var t=e.target,n=t&&t.tagName;if(n==="INPUT"||n==="TEXTAREA"||n==="SELECT"||(t&&t.isContentEditable))return;
+if(Array.prototype.some.call(document.querySelectorAll("#sh,.st-ov,[role=dialog]"),function(x){return x.offsetParent!==null&&getComputedStyle(x).visibility!=="hidden"&&x.getBoundingClientRect().width>0}))return;
+var H=C.clientHeight,d=null;switch(e.key){case"ArrowDown":d=60;break;case"ArrowUp":d=-60;break;case"PageDown":d=H*.9;break;case"PageUp":d=-H*.9;break;case" ":d=e.shiftKey?-H*.9:H*.9;break;case"Home":d=-1e9;break;case"End":d=1e9;break}
+if(d===null||C.scrollHeight<=C.clientHeight+1)return;e.preventDefault();C.scrollBy({top:d,behavior:Math.abs(d)>500?"smooth":"auto"});flash()});
+})();
