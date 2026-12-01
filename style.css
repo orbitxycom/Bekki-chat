@@ -1159,3 +1159,7 @@ input,textarea{caret-color:var(--foreground)}
 .composer .send:disabled{background:transparent;color:var(--foreground);opacity:.4}
 .composer .send:not(:disabled){background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground))}
 .composer .send:not(:disabled):hover{filter:brightness(.94);opacity:1}
+/* tombol + dan kirim: bulatnya ikut warna gelembung chat yang dipilih */
+.composer .plus{background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground));border-color:var(--bk-bub,var(--foreground))}
+.composer .plus:hover{background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground));filter:brightness(.94)}
+.composer .send:not(:disabled){border-color:var(--bk-bub,var(--foreground))}
