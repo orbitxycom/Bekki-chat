@@ -1142,3 +1142,20 @@ header #toggle2 svg{font-size:22px!important}
 html:focus-visible,body:focus-visible,div:focus-visible,section:focus-visible,main:focus-visible,article:focus-visible,ul:focus-visible,ol:focus-visible,pre:focus-visible,iframe:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--foreground)!important;outline-offset:-2px}
 ::selection{background:color-mix(in oklab,var(--foreground) 22%,transparent);color:inherit}
 input,textarea{caret-color:var(--foreground)}
+
+/* kotak chat gaya baru: teks di atas, tombol + dan kirim bulat bergaris di kanan bawah */
+#modelBtn{display:none!important}
+.composer,.main.home .composer,.main:not(.home) .composer{border-radius:26px}
+.main.home .composer{display:block;padding:0;min-height:0}
+.main.home .composer .c-foot,.main.home .composer .c-left{display:flex}
+.composer textarea,.main.home .composer textarea{display:block;order:0;flex:none;width:100%;min-height:54px;padding:17px 20px 4px;font-size:15px;line-height:1.5;box-sizing:border-box}
+.composer .c-foot{justify-content:flex-end;gap:10px;padding:2px 14px 14px}
+.composer .c-left{order:1}
+.composer .send{order:2}
+.composer .plus,.composer .send{width:38px;height:38px;border-radius:50%;border:2px solid var(--foreground);box-sizing:border-box;color:var(--foreground);background:transparent}
+.composer .plus:hover{background:color-mix(in oklab,var(--foreground) 10%,transparent);color:var(--foreground)}
+.composer .plus svg{width:20px;height:20px;stroke-width:2.2}
+.composer .send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.composer .send:disabled{background:transparent;color:var(--foreground);opacity:.4}
+.composer .send:not(:disabled){background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground))}
+.composer .send:not(:disabled):hover{filter:brightness(.94);opacity:1}
