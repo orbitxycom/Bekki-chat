@@ -1165,3 +1165,9 @@ header #toggle2 svg{font-size:22px!important}
   .vs-ar:hover{background:color-mix(in oklab,var(--foreground) 14%,transparent)!important}
   .vs-ar.dis{opacity:.35!important}
 }
+
+/* cincin fokus saat memakai keyboard (panah/PageDown): hitam di terang, putih di gelap, bukan biru */
+:focus-visible{outline-color:var(--foreground)}
+.chat:focus-visible,.main:focus-visible,.hist:focus-visible,.st-main:focus-visible,.st-body:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--foreground);outline-offset:-2px}
+html,body{accent-color:var(--foreground)}
+div:focus-visible,section:focus-visible,main:focus-visible,article:focus-visible,ul:focus-visible,ol:focus-visible,pre:focus-visible{outline:2px solid var(--foreground)!important;outline-offset:-2px}
