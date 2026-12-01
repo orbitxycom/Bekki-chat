@@ -1175,3 +1175,5 @@ input,textarea{caret-color:var(--foreground)}
 .composer .plus svg{width:22px;height:22px;stroke-width:2}
 .composer .plus{width:40px;height:40px}
 .composer .plus svg{width:28px;height:28px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* tombol lampir: ukuran tetap saat hover (sebelumnya mengecil sehingga ikon bergeser) */
+.composer .plus,.composer .plus:hover,.composer .plus:active,.composer .plus:focus{width:40px;height:40px;min-width:40px;transform:none}
