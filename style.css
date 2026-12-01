@@ -1173,3 +1173,8 @@ div:focus-visible,section:focus-visible,main:focus-visible,article:focus-visible
 /* semua elemen (termasuk html/body/iframe) -> cincin fokus kontras tema, bukan biru */
 html:focus-visible,body:focus-visible,*:focus-visible,*:focus{outline-color:var(--foreground)!important}
 html:focus-visible,body:focus-visible,iframe:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--foreground)!important;outline-offset:-2px}
+
+/* bingkai saat menggulir dengan keyboard: di bawah navbar, hitam di terang / putih di gelap */
+.kbf{position:absolute;left:0;right:0;bottom:0;z-index:7;pointer-events:none;border:3px solid var(--foreground);opacity:0;transition:opacity .18s ease}
+.kbf.on{opacity:1}
+@media (hover:none),(pointer:coarse){.kbf{display:none}}
