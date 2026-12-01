@@ -1186,3 +1186,6 @@ input,textarea{caret-color:var(--foreground)}
 .composer .web:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
 .composer .web[aria-pressed=true]{color:var(--bk-acc,var(--foreground));border-color:var(--bk-acc,var(--foreground));background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 15%,transparent)}
 .composer .web[aria-pressed=true]:hover{background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 24%,transparent)}
+/* tombol Cari: hitam/putih saja (tidak ikut warna gelembung); hidup = terbalik terhadap tema */
+.composer .web[aria-pressed=true],.composer .web[aria-pressed=true]:hover{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.composer .web[aria-pressed=true]:hover{filter:brightness(.92)}
