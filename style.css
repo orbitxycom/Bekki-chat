@@ -10,18 +10,9 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 /* Dialog laporan bug */
 .fb{position:relative;max-width:520px}
 .fb h3{padding-right:36px}
-.fb-x{position:absolute;top:16px;right:16px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--muted-foreground);transition:.15s;font-size:16px}
-.fb-x:hover{background:var(--accent);color:var(--foreground)}
-.fb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .fb-chip{padding:8px 14px;border-radius:999px;border:1px solid color-mix(in oklab,var(--foreground) 18%,transparent);font-size:13px;transition:.15s}
 .fb-chip:hover{background:var(--accent)}
 .fb-chip.on{background:var(--accent);border-color:color-mix(in oklab,var(--foreground) 55%,transparent)}
-.fb-text{display:block;width:100%;min-height:104px;margin-top:16px;padding:12px 14px;border:1px solid color-mix(in oklab,var(--foreground) 18%,transparent);border-radius:12px;font-size:14px;line-height:1.5;resize:vertical}
-.fb-text::placeholder{color:var(--muted-foreground)}
-.fb-text:focus{border-color:var(--ring)}
-.fb-msg{margin-top:12px;font-size:13px}
-.fb-msg:empty{display:none}
-.fb-msg.bad{color:var(--destructive)}
 .fb .btn-dark:disabled{opacity:.4;cursor:not-allowed}
 .sb-foot .new-chat{margin-bottom:2px}
 
@@ -389,9 +380,6 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 #pkt{--fg-rgb:17,17,17; --bg:#fafafa; --fg:#111; --on:#fff; --line: rgba(var(--fg-rgb),.14); --muted:#6b6b6b; --foot:#8a8a8a; --glow:rgba(0,0,0,.12);}
 .dark #pkt{--fg-rgb:255,255,255; --bg:#000; --fg:#fff; --on:#000; --muted:#9a9a9a; --foot:#6b6b6b; --glow:rgba(255,255,255,.18);}
 #pkt .pk-head{text-align: center; max-width: 600px; margin: 0 auto 32px;}
-#pkt .eyebrow{display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--muted);
-    background: rgba(var(--fg-rgb),.04);}
 #pkt .pk-head h1{margin-top: 0; font-size: clamp(30px, 7vw, 52px); font-weight: 700;
     letter-spacing: -0.035em; line-height: 1.08;
     background: linear-gradient(180deg, var(--fg) 30%, color-mix(in srgb, var(--fg) 45%, var(--bg)));
@@ -471,18 +459,8 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 /* pencarian obrolan di sidebar */
 .sb-head .sb-sbtn{margin-left:auto}
 .sb-head .sb-sbtn.on{background:color-mix(in oklab,var(--sidebar-foreground) 10%,transparent);color:var(--sidebar-foreground)}
-.sb-search{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 10px;margin:0 0 6px;border:1px solid var(--sidebar-border);border-radius:8px;background:color-mix(in oklab,var(--sidebar-foreground) 4%,transparent);transition:border-color .15s}
-.sb-search[hidden]{display:none}
-.sb-search:focus-within{border-color:color-mix(in oklab,var(--sidebar-foreground) 35%,transparent)}
-.sb-search>svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
-.sb-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--sidebar-foreground);font:inherit;font-size:13px}
-.sb-search input::placeholder{color:color-mix(in oklab,var(--sidebar-foreground) 40%,transparent)}
-.sb-search button{width:24px;height:24px;display:none;place-items:center;border-radius:6px;color:color-mix(in oklab,var(--sidebar-foreground) 55%,transparent)}
-.sb-search.has button{display:grid}
-.sb-search button:hover{background:color-mix(in oklab,var(--sidebar-foreground) 10%,transparent)}
-.sb-search button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-@media (max-width:768px){.sb-search input{font-size:16px}}
-@media (min-width:769px){.sidebar.closed .sb-sbtn,.sidebar.closed .sb-search{display:none!important}}
+@media (max-width:768px){}
+@media (min-width:769px){.sidebar.closed .sb-sbtn{display:none!important}}
 
 /* halaman awal: logo + sapaan + kotak ketik di tengah; turun ke bawah saat chat pertama */
 .main{position:relative}
@@ -648,7 +626,7 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 @media (min-width:769px){.sidebar.closed .ctx{display:none}}
 
 /* teks sidebar lebih gelap (tidak abu-abu pucat) */
-.sidebar .new-chat,.sidebar .ctx-it,.sidebar .ctx-it span,.sidebar .hist-item,.sidebar .hist-item *,.sidebar #theme,.sidebar #bugBtn{color:var(--foreground)}
+.sidebar .new-chat,.sidebar .ctx-it,.sidebar .ctx-it span,.sidebar .hist-item,.sidebar .hist-item *,.sidebar #theme{color:var(--foreground)}
 .sidebar .new-chat:disabled{opacity:.4}
 .sidebar .hist-label{color:color-mix(in oklab,var(--foreground) 55%,transparent)}
 .sidebar .ctx-it em{color:color-mix(in oklab,var(--foreground) 70%,transparent)}
@@ -675,11 +653,7 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 .prj-it{display:flex!important;align-items:center;gap:10px}
 .prj-ic{font-size:15px;width:20px;text-align:center;flex:none}
 .prj-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
-.prj-cnt{font-size:11.5px;opacity:.55}
 .prj-sub{margin:1px 0 4px 18px;padding-left:8px;border-left:1px solid var(--sidebar-border);display:flex;flex-direction:column}
-.prj-newc{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:8px;font-size:13px;color:color-mix(in oklab,var(--foreground) 72%,transparent);text-align:left}
-.prj-newc:hover{background:color-mix(in oklab,var(--foreground) 7%,transparent);color:var(--foreground)}
-.prj-newc svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .hist[hidden]{display:none}
 .hm-prj{align-self:center;max-width:100%;margin:0 auto 12px;padding:5px 12px;border-radius:999px;font-size:13px;background:color-mix(in oklab,var(--foreground) 7%,transparent);color:var(--foreground);order:0}
 .main.home .hm-prj{order:1;margin:0 auto 10px;width:auto}
@@ -756,8 +730,6 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 .pj-ci:hover{background:color-mix(in oklab,var(--foreground) 4%,transparent)}
 .pj-ct{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pj-cd{flex:none;font-size:12.5px;color:color-mix(in oklab,var(--foreground) 50%,transparent)}
-.pj-sec{padding:20px 0 0}
-.pj-sec.tap{cursor:pointer}
 .pj-sl{font-size:16px;font-weight:500;margin-bottom:8px}
 .pj-sv{font-size:15.5px;line-height:1.5;color:color-mix(in oklab,var(--foreground) 55%,transparent);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .pj-sv[hidden]{display:none}
@@ -766,15 +738,8 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 .pj-btn.pri{background:var(--foreground);color:var(--background)}
 .pj-btn.pri:hover{opacity:.88}
 .pj-btn[hidden]{display:none}
-.pj-ck{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;line-height:1.45;color:color-mix(in oklab,var(--foreground) 55%,transparent);cursor:pointer}
-.pj-ck input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#2f8cdc}
-.pj-hr{margin:26px 0 22px;border-top:1px dashed color-mix(in oklab,var(--foreground) 18%,transparent)}
-.pj-nf{font-size:19px;font-weight:500}
 .pj-ed textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);background:transparent;color:inherit;font:inherit;font-size:15px;line-height:1.5;resize:vertical;outline:0}
 .pj-ed textarea:focus{border-color:var(--foreground)}
-.pj-er{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
-.pj-btn2{height:40px;padding:0 18px;border-radius:10px;font-size:14.5px;font-weight:500;background:color-mix(in oklab,var(--foreground) 7%,transparent);color:var(--foreground)}
-.pj-btn2.pri{background:var(--foreground);color:var(--background)}
 .pj-comp{flex:none;width:100%;max-width:760px;margin:0 auto;padding:8px 16px 16px}
 .pj-comp[hidden]{display:none}
 .pj-cbox{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:20px;border:1px solid color-mix(in oklab,var(--foreground) 12%,transparent);background:var(--card);box-shadow:0 2px 10px -4px rgba(0,0,0,.12)}
@@ -962,7 +927,6 @@ header #toggle2 svg{font-size:22px!important}
 
 /* memori */
 .mm-t{margin:0;font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.mm-card .sk-d{margin-top:8px}
 .mm-dl textarea{resize:none;height:120px;min-height:0;max-height:120px;overflow-y:auto}
 .mm-cnt{margin-top:6px;text-align:right;font-size:12.5px;color:color-mix(in oklab,var(--foreground) 50%,transparent)}
 .mm-all{margin-top:18px;color:#d33;background:transparent;border:1px solid color-mix(in oklab,#d33 35%,transparent)}
