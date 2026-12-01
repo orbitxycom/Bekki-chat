@@ -1119,7 +1119,7 @@ header #toggle2 svg{font-size:22px!important}
 
 /* scrollbar chat laptop: selalu tampak, warna kontras tema (gelap -> putih, terang -> hitam), mulai di bawah navbar */
 @media (hover:hover) and (pointer:fine){
-  .vs{opacity:1!important;pointer-events:auto!important;width:20px;bottom:6px}
+  .vs{width:20px;bottom:6px}
   .vs::before{content:"";position:absolute;right:9px;top:20px;bottom:20px;width:2px;border-radius:2px;background:color-mix(in oklab,var(--foreground) 14%,transparent)}
   .vs-th{right:6px!important;width:8px!important;background:var(--foreground)!important}
   .vs:hover .vs-th,.vs.drag .vs-th{width:8px!important;right:6px!important;background:var(--foreground)!important;opacity:.85}
