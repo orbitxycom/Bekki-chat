@@ -1189,3 +1189,10 @@ input,textarea{caret-color:var(--foreground)}
 /* tombol Cari: hitam/putih saja (tidak ikut warna gelembung); hidup = terbalik terhadap tema */
 .composer .web[aria-pressed=true],.composer .web[aria-pressed=true]:hover{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
 .composer .web[aria-pressed=true]:hover{filter:brightness(.92)}
+/* penjepit dan tombol kirim: hitam/putih saja (tidak ikut warna gelembung) */
+.composer .plus,.composer .plus:hover{color:var(--foreground)}
+.composer .plus:hover{background:color-mix(in oklab,var(--foreground) 12%,transparent)}
+.composer .send,.composer .send:disabled{background:transparent;color:var(--foreground);border-color:var(--foreground)}
+.composer .send:disabled{opacity:.4}
+.composer .send:not(:disabled),.composer .send:not(:disabled):hover{background:var(--foreground);color:var(--background);border-color:var(--foreground);opacity:1}
+.composer .send:not(:disabled):hover{filter:brightness(.92)}
