@@ -741,9 +741,10 @@ b.onclick=function(){chat.scrollTo({top:chat.scrollHeight,behavior:"smooth"})};u
 ;(function(){var M=document.querySelector(".main"),C=document.getElementById("chat");if(!M||!C||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
 var f=document.createElement("div");f.className="kbf";f.setAttribute("aria-hidden","true");M.appendChild(f);var tm=0;
 function place(){var hd=M.querySelector(":scope>header"),ho=hd&&getComputedStyle(hd).position==="absolute"?hd.offsetHeight:0,m=M.getBoundingClientRect(),c=C.getBoundingClientRect();f.style.top=(c.top-m.top+ho)+"px"}
-function flash(){place();f.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){f.classList.remove("on")},1400)}
-document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;var t=e.target,n=t&&t.tagName;if(n==="INPUT"||n==="TEXTAREA"||n==="SELECT"||(t&&t.isContentEditable))return;
+function nudge(k){var w=document.querySelector(".composer-wrap");if(!w)return;w.classList.remove("kn-u","kn-d");void w.offsetWidth;w.classList.add(k)}
+function flash(){place();f.classList.remove("pl");void f.offsetWidth;f.classList.add("pl");f.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){f.classList.remove("on")},1400)}
+document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;var t=e.target,n=t&&t.tagName;var pk=document.querySelector(".sk-pop"),own=t&&t.id==="input"&&t.value.indexOf("\n")<0&&!(pk&&pk.offsetParent!==null)&&(e.key==="ArrowUp"||e.key==="ArrowDown"||e.key==="PageUp"||e.key==="PageDown");if(!own&&(n==="INPUT"||n==="TEXTAREA"||n==="SELECT"||(t&&t.isContentEditable)))return;
 if(Array.prototype.some.call(document.querySelectorAll("#sh,.st-ov,[role=dialog]"),function(x){return x.offsetParent!==null&&getComputedStyle(x).visibility!=="hidden"&&x.getBoundingClientRect().width>0}))return;
 var H=C.clientHeight,d=null;switch(e.key){case"ArrowDown":d=60;break;case"ArrowUp":d=-60;break;case"PageDown":d=H*.9;break;case"PageUp":d=-H*.9;break;case" ":d=e.shiftKey?-H*.9:H*.9;break;case"Home":d=-1e9;break;case"End":d=1e9;break}
-if(d===null||C.scrollHeight<=C.clientHeight+1)return;e.preventDefault();C.scrollBy({top:d,behavior:Math.abs(d)>500?"smooth":"auto"});flash()});
+if(d===null||C.scrollHeight<=C.clientHeight+1)return;e.preventDefault();C.scrollBy({top:d,behavior:"smooth"});flash()});
 })();
