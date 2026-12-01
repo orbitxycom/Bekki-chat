@@ -1163,3 +1163,8 @@ input,textarea{caret-color:var(--foreground)}
 .composer .plus{background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground));border-color:var(--bk-bub,var(--foreground))}
 .composer .plus:hover{background:var(--bk-bub,var(--secondary));color:var(--bk-bubfg,var(--foreground));filter:brightness(.94)}
 .composer .send:not(:disabled){border-color:var(--bk-bub,var(--foreground))}
+
+/* tombol + dan kirim: cincin dan ikon berwarna sesuai pilihan warna (bukan putih); isi tipis seirama */
+.composer .plus,.composer .send,.composer .send:not(:disabled){background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 14%,transparent);color:var(--bk-acc,var(--foreground));border-color:var(--bk-acc,var(--foreground));filter:none}
+.composer .plus:hover,.composer .send:not(:disabled):hover{background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 26%,transparent);color:var(--bk-acc,var(--foreground));filter:none;opacity:1}
+.composer .send:disabled{background:transparent;opacity:.4}
