@@ -1168,3 +1168,8 @@ input,textarea{caret-color:var(--foreground)}
 .composer .plus,.composer .send,.composer .send:not(:disabled){background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 14%,transparent);color:var(--bk-acc,var(--foreground));border-color:var(--bk-acc,var(--foreground));filter:none}
 .composer .plus:hover,.composer .send:not(:disabled):hover{background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 26%,transparent);color:var(--bk-acc,var(--foreground));filter:none;opacity:1}
 .composer .send:disabled{background:transparent;opacity:.4}
+
+/* tombol lampir: hanya gambar penjepit, tanpa bulat */
+.composer .plus,.composer .plus:hover{width:36px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--bk-acc,var(--foreground))}
+.composer .plus:hover{background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 12%,transparent)}
+.composer .plus svg{width:22px;height:22px;stroke-width:2}
