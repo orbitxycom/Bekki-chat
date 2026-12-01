@@ -1177,3 +1177,12 @@ input,textarea{caret-color:var(--foreground)}
 .composer .plus svg{width:28px;height:28px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* tombol lampir: ukuran tetap saat hover (sebelumnya mengecil sehingga ikon bergeser) */
 .composer .plus,.composer .plus:hover,.composer .plus:active,.composer .plus:focus{width:40px;height:40px;min-width:40px;transform:none}
+
+/* tombol Cari (pencarian web + sumber): seperti pil "Cari" di contoh, di kiri bawah kotak chat */
+.composer .c-foot{justify-content:flex-start}
+.composer .c-left{margin-left:auto}
+.composer .web{order:0;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 12px;border-radius:999px;border:1.5px solid color-mix(in oklab,var(--foreground) 22%,transparent);background:transparent;color:var(--foreground);font:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;box-sizing:border-box;transition:background .18s,border-color .18s,color .18s}
+.composer .web svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.composer .web:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+.composer .web[aria-pressed=true]{color:var(--bk-acc,var(--foreground));border-color:var(--bk-acc,var(--foreground));background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 15%,transparent)}
+.composer .web[aria-pressed=true]:hover{background:color-mix(in oklab,var(--bk-acc,var(--foreground)) 24%,transparent)}
