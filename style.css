@@ -1204,3 +1204,6 @@ input,textarea{caret-color:var(--foreground)}
 #plSheet .pl-big button:active{transform:scale(.96);background:color-mix(in oklab,var(--foreground) 22%,var(--background))}
 #plSheet .pl-big svg{width:32px;height:32px;stroke-width:1.7}
 #plSheet .pl-big span{display:block}
+
+/* Lampirkan: kotak persegi, sudut kecil (tidak lonjong) */
+#plSheet .pl-big button{height:auto;aspect-ratio:1/1;border-radius:10px}
