@@ -1011,3 +1011,25 @@ input,textarea{caret-color:var(--foreground)}
 /* ikon saran ikut tampil di chat yang dipilih */
 .user .bubble .sg-ic{display:inline-flex;vertical-align:-3px;margin-right:8px;opacity:.85}
 .user .bubble .sg-ic svg{width:16px;height:16px}
+
+/* menu titik tiga: kaca buram, ikon dalam kotak kecil, muncul dari arah tombol */
+.cm-pop,.sb-pop,.pj-menu{min-width:238px;padding:7px;border-radius:20px;background:color-mix(in oklab,var(--popover) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid color-mix(in oklab,var(--foreground) 11%,transparent);box-shadow:0 22px 56px -14px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.12),inset 0 1px 0 color-mix(in oklab,var(--foreground) 7%,transparent);transform-origin:top right;animation:cmIn .24s var(--ease-spring) both}
+@keyframes cmIn{from{opacity:0;transform:translateY(-6px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes cmItem{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.cm-it,.sb-pop button{position:relative;height:44px;padding:0 10px 0 8px;border-radius:14px;font-size:14.5px;font-weight:500;letter-spacing:-.005em;transition:background .15s,transform .12s}
+.sb-pop button{height:42px;padding:0 12px}
+.cm-pop .cm-it,.sb-pop button{animation:cmItem .28s var(--ease-spring) both}
+.cm-pop .cm-it:nth-child(2),.sb-pop button:nth-child(2){animation-delay:.03s}
+.cm-pop .cm-it:nth-child(3),.sb-pop button:nth-child(3){animation-delay:.06s}
+.cm-pop .cm-it:nth-child(4),.sb-pop button:nth-child(4){animation-delay:.09s}
+.cm-pop .cm-it:nth-child(5),.sb-pop button:nth-child(5){animation-delay:.12s}
+.cm-pop .cm-it:nth-child(n+6){animation-delay:.15s}
+.cm-it:hover,.sb-pop button:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+.cm-it:active,.sb-pop button:active{transform:scale(.98)}
+.cm-it>svg:first-child,.cm-it>.cm-em{box-sizing:border-box;width:30px;height:30px;padding:6px;border-radius:10px;background:color-mix(in oklab,var(--foreground) 8%,transparent);transition:background .15s,color .15s,transform .2s var(--ease-spring);display:grid;place-items:center;font-size:15px}
+.cm-it:hover>svg:first-child,.cm-it:hover>.cm-em{background:var(--foreground);color:var(--background);transform:scale(1.06) rotate(-4deg)}
+.cm-it.del>svg:first-child{background:rgba(221,51,51,.13)}
+.cm-it.del:hover{background:rgba(221,51,51,.1)}
+.cm-it.del:hover>svg:first-child{background:#d33;color:#fff}
+.cm-sep{margin:5px 10px;background:color-mix(in oklab,var(--foreground) 9%,transparent)}
+@media (prefers-reduced-motion:reduce){.cm-pop,.sb-pop,.pj-menu,.cm-pop .cm-it,.sb-pop button{animation:none}}
