@@ -1007,3 +1007,7 @@ input,textarea{caret-color:var(--foreground)}
 #plSheet .pl-big svg{width:32px;height:32px;stroke-width:1.7}
 #plSheet .pl-big span{display:block}
 #plSheet .pl-big button{height:auto;aspect-ratio:1/1;border-radius:10px}
+
+/* ikon saran ikut tampil di chat yang dipilih */
+.user .bubble .sg-ic{display:inline-flex;vertical-align:-3px;margin-right:8px;opacity:.85}
+.user .bubble .sg-ic svg{width:16px;height:16px}
