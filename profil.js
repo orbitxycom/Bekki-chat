@@ -172,7 +172,7 @@ var SCSS=".st-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;d
 +".st-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;font-size:14px}"
 +".st-line+.st-line{border-top:1px solid color-mix(in oklab,var(--border) 80%,transparent)}"
 +".st-line small{display:block;color:var(--muted-foreground);font-size:12px;margin-top:2px}"
-+".st-modes{display:flex;gap:6px}.st-msg{font-size:13px;color:var(--muted-foreground)}"
++".st-msg{font-size:13px;color:var(--muted-foreground)}"
 +"@media(max-width:700px){.st-back{align-items:flex-start;padding:56px 0 0}.st-box{flex-direction:column;height:auto;max-height:calc(100dvh - 56px);width:100%;border-radius:18px 18px 0 0}"
 +".st-side{width:auto;border-right:0;border-bottom:1px solid color-mix(in oklab,var(--border) 80%,transparent);padding:12px 56px 12px 12px}.st-who{display:none}.st-nav{flex-direction:row;flex-wrap:wrap}"
 +".st-main{padding:20px}.st-big{margin:0 auto;width:68px;height:68px}.st-row2{grid-template-columns:1fr}}"
@@ -510,10 +510,11 @@ h='<h2 class="st-h">Profile</h2><div class="st-card pf-open"><div class="pf-hero
 +((jd||rg)?'<div class="pf-meta pf-join pf-two">'+(jd?'<div class="pf-r"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Tanggal bergabung</span></span><span class="pf-jv">'+esc(jd)+'</span></div>':'')+(rg?'<div class="pf-r"><span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5S9.6 6 12 3.5z"/></svg><span>Wilayah akun</span></span><span class="pf-jv">'+esc(rg)+'</span></div>':'')+'</div>':'')
 +'</div>'+usageHTML()}
 else if(stTab==="pref"){
-h='<h2 class="st-h">Preferences</h2><div class="st-card"><div class="st-line"><div>Theme<small>Terang, gelap, atau ikuti sistem</small></div><div class="st-modes">'
-+'<button class="pf-mode" data-m="light" type="button" aria-label="Terang" aria-pressed="false">'+I.sun+'</button>'
-+'<button class="pf-mode" data-m="dark" type="button" aria-label="Gelap" aria-pressed="false">'+I.moon+'</button>'
-+'<button class="pf-mode" data-m="system" type="button" aria-label="Ikuti sistem" aria-pressed="false">'+I.pc+'</button></div></div></div>'+langHTML()+prefHTML()}
+h='<h2 class="st-h">Preferences</h2><div class="st-card th-card"><div class="th-t">Theme</div><div class="th-grid" role="group" aria-label="Tema">'
++'<button class="th-opt" data-m="system" type="button" aria-pressed="false"><span class="th-pv th-s"><i class="th-m l"><b class="th-is"></b><b class="th-b1"></b><b class="th-b2"></b><b class="th-b3"></b></i><i class="th-m d"><b class="th-is"></b><b class="th-b1"></b><b class="th-b2"></b><b class="th-b3"></b></i><svg class="th-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><span class="th-lb">System</span></button>'
++'<button class="th-opt" data-m="light" type="button" aria-pressed="false"><span class="th-pv"><i class="th-m l"><b class="th-is"></b><b class="th-b1"></b><b class="th-b2"></b><b class="th-b3"></b></i><svg class="th-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><span class="th-lb">Light</span></button>'
++'<button class="th-opt" data-m="dark" type="button" aria-pressed="false"><span class="th-pv"><i class="th-m d"><b class="th-is"></b><b class="th-b1"></b><b class="th-b2"></b><b class="th-b3"></b></i><svg class="th-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><span class="th-lb">Dark</span></button>'
++'</div></div>'+langHTML()+prefHTML()}
 else if(stTab==="sec"){
 var pv=(u.app_metadata&&u.app_metadata.provider)||"email";
 h='<h2 class="st-h">Security &amp; Access</h2><div class="st-card"><div class="st-line"><div>Metode masuk<small>'+(pv==="google"?"Google":"Kode lewat email")+' · '+esc(u.email||"")+'</small></div></div>'
@@ -542,7 +543,7 @@ bt.disabled=false;if(r&&r.error){ms.textContent="Gagal menyimpan";return}
 stUser=(r&&r.data&&r.data.user)||stUser;isi(stUser);stEl.querySelector(".st-big").textContent=inis(stUser);
 stEl.querySelector("#stWho").textContent=(f+" "+l).trim()||u.email;ms.textContent="Tersimpan"},function(){bt.disabled=false;ms.textContent="Gagal menyimpan"})}}
 if(stTab==="pref"){
-var m=mode();Array.prototype.forEach.call(box.querySelectorAll(".pf-mode"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===m));b.onclick=function(){setTheme(b.getAttribute("data-m"));stBody()}})}
+var m=mode();Array.prototype.forEach.call(box.querySelectorAll(".th-opt"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===m));b.onclick=function(){setTheme(b.getAttribute("data-m"));stBody()}})}
 if(stTab==="pref"){var ls=box.querySelector(".lg-sel"),lm=box.querySelector(".lg-menu");if(ls&&lm){var lc=function(){lm.hidden=true;ls.setAttribute("aria-expanded","false");ls.classList.remove("open");document.removeEventListener("pointerdown",lo,true);document.removeEventListener("keydown",lk,true)};
 var lo=function(e){if(!e.target.closest(".lg-dd"))lc()},lk=function(e){if(e.key==="Escape"){e.stopPropagation();lc()}};
 ls.onclick=function(){if(!lm.hidden){lc();return}lm.hidden=false;ls.setAttribute("aria-expanded","true");ls.classList.add("open");document.addEventListener("pointerdown",lo,true);document.addEventListener("keydown",lk,true)};
@@ -793,6 +794,7 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Cari chat","Search chats","搜索对话","ابحث في المحادثات","Поиск по чатам","Chats durchsuchen"],
 ["Gelap","Dark","深色","داكن","Тёмная","Dunkel"],
 ["Terang","Light","浅色","فاتح","Светлая","Hell"],
+["Sistem","System","系统","النظام","Система","System"],
 ["Ikuti sistem","Follow system","跟随系统","اتبع النظام","Как в системе","Wie System"],
 ["Tema","Theme","主题","المظهر","Тема","Design"],
 ["Ganti tema","Change theme","切换主题","تغيير المظهر","Сменить тему","Design wechseln"],
