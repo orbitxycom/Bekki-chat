@@ -133,17 +133,18 @@ $("pfOut").onclick=function(){tutup();var sb=window.bekkiSB;(window.bekkiLogout?
 
 function askName(u){
 var m=(u&&u.user_metadata)||{};
-if(!u||document.getElementById("nmGate")||m.name_set||m.first_name||m.last_name||m.full_name||m.name)return;
+if(!u||document.getElementById("nmGate")||m.name_set)return;
+var pre=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||"";
 var sb=window.bekkiSB;if(!sb)return;
 var g=document.createElement("div");g.className="nm-gate";g.id="nmGate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","nmT");
 g.innerHTML='<div class="nm-box"><h1 id="nmT">Siapa nama Anda?</h1><p class="nm-s">Bekki akan menggunakan nama ini untuk memanggil Anda</p>'
-+'<input id="nmIn" class="nm-in" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-label="Nama" value="">'
++'<input id="nmIn" class="nm-in" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-label="Nama">'
 +'<div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button>'
 +'<p class="nm-mail">Email terverifikasi sebagai<b>'+esc(u.email||"")+'</b></p><button type="button" class="nm-alt" id="nmAlt">Gunakan email lain</button></div>';
 document.body.appendChild(g);
-var inp=g.querySelector("#nmIn"),go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
+var inp=g.querySelector("#nmIn"),go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");inp.value=String(pre||"").trim();
 function ok(){go.disabled=!inp.value.trim()}
-inp.oninput=ok;
+inp.oninput=ok;ok();
 function kirim(){var v=inp.value.trim().replace(/\s+/g," ");if(!v||go.disabled)return;go.disabled=true;er.textContent="";var parts=v.split(" "),f=parts.shift(),l=parts.join(" ");
 sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:v,name_set:true}}).then(function(r){
 if(r&&r.error){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi";return}
