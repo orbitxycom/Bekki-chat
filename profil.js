@@ -137,13 +137,14 @@ if(!u||document.getElementById("nmGate")||m.name_set)return;
 var pre=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||"";
 var sb=window.bekkiSB;if(!sb)return;
 var g=document.createElement("div");g.className="nm-gate";g.id="nmGate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","nmT");
-g.innerHTML='<div class="nm-box"><h1 id="nmT">Siapa nama Anda?</h1><p class="nm-s">Bekki akan menggunakan nama ini untuk memanggil Anda</p>'
-+'<input id="nmIn" class="nm-in" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-label="Nama">'
-+'<div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button>'
+var lg=document.querySelector(".hm-logo svg");
+g.innerHTML='<div class="nm-box"><div class="nm-logo" aria-hidden="true">'+(lg?lg.outerHTML:"")+'</div><h1 id="nmT">Siapa nama Anda?</h1><p class="nm-s">Bekki akan menggunakan nama ini untuk memanggil Anda</p>'
++'<div class="nm-fw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><input id="nmIn" class="nm-in" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-label="Nama"></div>'
++'<p class="nm-pv" id="nmPv" aria-live="polite"></p><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button>'
 +'<p class="nm-mail">Email terverifikasi sebagai<b>'+esc(u.email||"")+'</b></p><button type="button" class="nm-alt" id="nmAlt">Gunakan email lain</button></div>';
 document.body.appendChild(g);
 var inp=g.querySelector("#nmIn"),go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");inp.value=String(pre||"").trim();
-function ok(){go.disabled=!inp.value.trim()}
+var pv=g.querySelector("#nmPv");function ok(){var t=inp.value.trim();go.disabled=!t;pv.textContent=t?"Halo, "+t.split(/\s+/)[0]+"!":"";pv.classList.toggle("on",!!t)}
 inp.oninput=ok;ok();
 function kirim(){var v=inp.value.trim().replace(/\s+/g," ");if(!v||go.disabled)return;go.disabled=true;er.textContent="";var parts=v.split(" "),f=parts.shift(),l=parts.join(" ");
 sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:v,name_set:true}}).then(function(r){
