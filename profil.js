@@ -152,6 +152,11 @@ var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}isi(nu);g.classList.a
 }).catch(function(){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi"})}
 go.onclick=kirim;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();kirim()}};
 g.querySelector("#nmAlt").onclick=function(){window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/")};
+var vv=window.visualViewport;
+function fit(){var h=vv?vv.height:innerHeight;g.style.setProperty("--nmh",h+"px");g.style.top=(vv?vv.offsetTop:0)+"px";g.classList.toggle("kb",h<innerHeight*.78||h<560)}
+fit();if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}addEventListener("resize",fit);
+inp.onfocus=function(){setTimeout(function(){fit();try{inp.scrollIntoView({block:"center"})}catch(e){}},300)};
+var rm=g.remove.bind(g);g.remove=function(){if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}removeEventListener("resize",fit);rm()};
 setTimeout(function(){try{inp.focus()}catch(e){}},350)}
 function isi(u){
 var m=(u&&u.user_metadata)||{},mail=(u&&u.email)||"";
