@@ -131,6 +131,27 @@ $("pfTerms").onclick=function(){go("terms")};
 $("pfPrivacy").onclick=function(){go("privacy")};
 $("pfOut").onclick=function(){tutup();var sb=window.bekkiSB;(window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/"))};
 
+function askName(u){
+var m=(u&&u.user_metadata)||{};
+if(!u||document.getElementById("nmGate")||m.name_set||m.first_name||m.last_name||m.full_name||m.name)return;
+var sb=window.bekkiSB;if(!sb)return;
+var g=document.createElement("div");g.className="nm-gate";g.id="nmGate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","nmT");
+g.innerHTML='<div class="nm-box"><h1 id="nmT">Siapa nama Anda?</h1><p class="nm-s">Bekki akan menggunakan nama ini untuk memanggil Anda</p>'
++'<input id="nmIn" class="nm-in" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-label="Nama" value="">'
++'<div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button>'
++'<p class="nm-mail">Email terverifikasi sebagai<b>'+esc(u.email||"")+'</b></p><button type="button" class="nm-alt" id="nmAlt">Gunakan email lain</button></div>';
+document.body.appendChild(g);
+var inp=g.querySelector("#nmIn"),go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
+function ok(){go.disabled=!inp.value.trim()}
+inp.oninput=ok;
+function kirim(){var v=inp.value.trim().replace(/\s+/g," ");if(!v||go.disabled)return;go.disabled=true;er.textContent="";var parts=v.split(" "),f=parts.shift(),l=parts.join(" ");
+sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:v,name_set:true}}).then(function(r){
+if(r&&r.error){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi";return}
+var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}isi(nu);g.classList.add("out");setTimeout(function(){g.remove()},260)
+}).catch(function(){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi"})}
+go.onclick=kirim;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();kirim()}};
+g.querySelector("#nmAlt").onclick=function(){window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/")};
+setTimeout(function(){try{inp.focus()}catch(e){}},350)}
 function isi(u){
 var m=(u&&u.user_metadata)||{},mail=(u&&u.email)||"";
 var nama=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||(mail?mail.split("@")[0]:"Akun saya");try{var fn=String(nama||"").trim().split(/\s+/)[0]||"";if(fn&&fn!=="Akun"){window.bekkiName=fn;window.bekkiGreet&&window.bekkiGreet()}}catch(e){}
@@ -599,7 +620,7 @@ $("pfSecurity").onclick=function(){stOpen("sec")};
 var pm=/^\?([^=&]{3,})=([a-z0-9]{12,})$/i.exec(location.search);if(pm&&pm[1]!=="c")setTimeout(function(){pktOpen(pm[2])},0);
 var pb=document.getElementById("pkBack");if(pb)pb.onclick=function(){pktClose()};
 var sb=window.bekkiSB;
-if(sb)sb.auth.getSession().then(function(r){isi(r&&r.data&&r.data.session?r.data.session.user:null)}).catch(function(){});
+if(sb)sb.auth.getSession().then(function(r){var uu=r&&r.data&&r.data.session?r.data.session.user:null;isi(uu);askName(uu)}).catch(function(){});
 ibFetch(true);setInterval(function(){ibFetch(true)},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)ibFetch(false)});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
@@ -795,6 +816,11 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Gelap","Dark","深色","داكن","Тёмная","Dunkel"],
 ["Terang","Light","浅色","فاتح","Светлая","Hell"],
 ["Sistem","System","系统","النظام","Система","System"],
+["Siapa nama Anda?","What's your name?","你叫什么名字？","ما اسمك؟","Как вас зовут?","Wie heißen Sie?"],
+["Bekki akan menggunakan nama ini untuk memanggil Anda","Bekki will use this name to address you","Bekki 将使用这个名字来称呼你","سيستخدم Bekki هذا الاسم لمناداتك","Bekki будет использовать это имя, чтобы обращаться к вам","Bekki verwendet diesen Namen, um Sie anzusprechen"],
+["Lanjutkan","Continue","继续","متابعة","Продолжить","Weiter"],
+["Email terverifikasi sebagai","Email verified as","邮箱已验证为","تم التحقق من البريد الإلكتروني باسم","Email подтверждён как","E-Mail bestätigt als"],
+["Gunakan email lain","Use a different email","使用其他邮箱","استخدم بريدًا إلكترونيًا آخر","Использовать другой email","Andere E-Mail verwenden"],
 ["Ikuti sistem","Follow system","跟随系统","اتبع النظام","Как в системе","Wie System"],
 ["Tema","Theme","主题","المظهر","Тема","Design"],
 ["Ganti tema","Change theme","切换主题","تغيير المظهر","Сменить тему","Design wechseln"],
