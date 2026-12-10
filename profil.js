@@ -134,11 +134,13 @@ $("pfOut").onclick=function(){tutup();var sb=window.bekkiSB;(window.bekkiLogout?
 function optStep(g,u,c){
 var sb=window.bekkiSB;if(!sb)return;
 g.classList.remove("kb");g.style.removeProperty("--nmh");g.style.top="0";
-g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">'+c.t+'</h1><p class="nm-s">'+c.s+'</p><div class="nm-ow"><button type="button" class="nm-ar l" aria-label="Sebelumnya" hidden><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="nm-opts" role="'+(c.multi?"group":"radiogroup")+'" aria-labelledby="nmT">'
-+c.L.map(function(x){return '<button type="button" class="nm-op" role="'+(c.multi?"checkbox":"radio")+'" aria-checked="false" data-v="'+x[0]+'"><i></i><span>'+x[1]+'</span></button>'}).join("")
-+'</div><button type="button" class="nm-ar r" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button><button type="button" class="nm-alt" id="nmSk">Lewati</button></div>';
+var h=Math.ceil(c.L.length/2),rows=[c.L.slice(0,h),c.L.slice(h)];
+function opHTML(x){return '<button type="button" class="nm-op" role="'+(c.multi?"checkbox":"radio")+'" aria-checked="false" data-v="'+x[0]+'"><i></i><span>'+x[1]+'</span></button>'}
+function rowHTML(r){return '<div class="nm-ow"><button type="button" class="nm-ar l" aria-label="Sebelumnya" hidden><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="nm-opts">'+r.map(opHTML).join("")+'</div><button type="button" class="nm-ar r" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>'}
+g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">'+c.t+'</h1><p class="nm-s">'+c.s+'</p><div class="nm-rows" role="'+(c.multi?"group":"radiogroup")+'" aria-labelledby="nmT">'+rows.map(rowHTML).join("")+'</div><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button><button type="button" class="nm-alt" id="nmSk">Lewati</button></div>';
 var val=c.multi?[]:"",go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
-var ow=g.querySelector(".nm-opts"),al=g.querySelector(".nm-ar.l"),ar=g.querySelector(".nm-ar.r");
+g.querySelectorAll(".nm-ow").forEach(function(wr){
+var ow=wr.querySelector(".nm-opts"),al=wr.querySelector(".nm-ar.l"),ar=wr.querySelector(".nm-ar.r");
 function ends(){var m=ow.scrollWidth-ow.clientWidth-2;al.hidden=ow.scrollLeft<=2;ar.hidden=ow.scrollLeft>=m}
 ow.addEventListener("scroll",ends,{passive:true});setTimeout(ends,50);addEventListener("resize",ends);
 al.onclick=function(){ow.scrollBy({left:-300,behavior:"smooth"})};ar.onclick=function(){ow.scrollBy({left:300,behavior:"smooth"})};
@@ -147,7 +149,7 @@ var dn=!1,sx=0,sl=0,mv=!1;
 ow.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0)return;dn=!0;mv=!1;sx=e.clientX;sl=ow.scrollLeft});
 addEventListener("pointermove",function(e){if(!dn)return;var d=e.clientX-sx;if(Math.abs(d)>5){mv=!0;ow.classList.add("drag")}if(mv)ow.scrollLeft=sl-d});
 addEventListener("pointerup",function(){if(!dn)return;dn=!1;ow.classList.remove("drag")});
-ow.addEventListener("click",function(e){if(mv){e.preventDefault();e.stopPropagation();mv=!1}},!0);
+ow.addEventListener("click",function(e){if(mv){e.preventDefault();e.stopPropagation();mv=!1}},!0)});
 g.querySelectorAll(".nm-op").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-v");
 if(c.multi){var k=val.indexOf(v);if(k<0)val.push(v);else val.splice(k,1);b.setAttribute("aria-checked",String(k<0));go.disabled=!val.length}
 else{val=v;g.querySelectorAll(".nm-op").forEach(function(o){o.setAttribute("aria-checked",String(o===b))});go.disabled=false}}});
