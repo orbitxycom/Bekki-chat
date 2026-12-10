@@ -137,8 +137,7 @@ if(!u||document.getElementById("nmGate")||m.name_set)return;
 var pre=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||"";
 var sb=window.bekkiSB;if(!sb)return;
 var g=document.createElement("div");g.className="nm-gate";g.id="nmGate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","nmT");
-var lg=document.querySelector(".hm-logo svg");
-g.innerHTML='<div class="nm-box"><div class="nm-logo" aria-hidden="true">'+(lg?lg.outerHTML:"")+'</div><h1 id="nmT">Siapa nama Anda?</h1><p class="nm-s">Bekki akan menggunakan nama ini untuk memanggil Anda</p>'
+g.innerHTML='<div class="nm-box"><h1 id="nmT">Siapa nama Anda?</h1><p class="nm-s">Bekki akan menggunakan nama ini untuk memanggil Anda</p>'
 +'<div class="nm-fw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><input id="nmIn" class="nm-in" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-label="Nama"></div>'
 +'<p class="nm-pv" id="nmPv" aria-live="polite"></p><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button>'
 +'<p class="nm-mail">Email terverifikasi sebagai<b>'+esc(u.email||"")+'</b></p><button type="button" class="nm-alt" id="nmAlt">Gunakan email lain</button></div>';
@@ -156,7 +155,7 @@ g.querySelector("#nmAlt").onclick=function(){window.bekkiLogout?window.bekkiLogo
 var vv=window.visualViewport;
 function fit(){var h=vv?vv.height:innerHeight;g.style.setProperty("--nmh",h+"px");g.style.top=(vv?vv.offsetTop:0)+"px";g.classList.toggle("kb",h<innerHeight*.78||h<560)}
 fit();if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}addEventListener("resize",fit);
-inp.onfocus=function(){setTimeout(function(){fit();try{inp.scrollIntoView({block:"center"})}catch(e){}},300)};
+inp.onfocus=function(){setTimeout(function(){fit();g.scrollTop=0},300)};
 var rm=g.remove.bind(g);g.remove=function(){if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}removeEventListener("resize",fit);rm()};
 setTimeout(function(){try{inp.focus()}catch(e){}},350)}
 function isi(u){
