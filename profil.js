@@ -131,9 +131,25 @@ $("pfTerms").onclick=function(){go("terms")};
 $("pfPrivacy").onclick=function(){go("privacy")};
 $("pfOut").onclick=function(){tutup();var sb=window.bekkiSB;(window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/"))};
 
+function heardStep(g,u){
+var sb=window.bekkiSB;if(!sb)return;
+var L=[["teman","Teman atau keluarga"],["tiktok","TikTok"],["instagram","Instagram"],["youtube","YouTube"],["google","Google / pencarian"],["x","X (Twitter)"],["facebook","Facebook"],["whatsapp","WhatsApp / Telegram"],["berita","Berita atau artikel"],["lainnya","Lainnya"]];
+g.classList.remove("kb");g.style.removeProperty("--nmh");g.style.top="0";
+g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">Tahu Bekki dari mana?</h1><p class="nm-s">Pilih satu, ini membantu kami berkembang</p><div class="nm-opts" role="radiogroup" aria-labelledby="nmT">'
++L.map(function(x){return '<button type="button" class="nm-op" role="radio" aria-checked="false" data-v="'+x[0]+'"><i></i><span>'+x[1]+'</span></button>'}).join("")
++'</div><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button><button type="button" class="nm-alt" id="nmSk">Lewati</button></div>';
+var val="",go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
+g.querySelectorAll(".nm-op").forEach(function(b){b.onclick=function(){val=b.getAttribute("data-v");g.querySelectorAll(".nm-op").forEach(function(o){o.setAttribute("aria-checked",String(o===b))});go.disabled=false}});
+function simpan(v){go.disabled=true;er.textContent="";var d={heard_set:true};if(v)d.heard_from=v;
+sb.auth.updateUser({data:d}).then(function(r){
+if(r&&r.error){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi";return}
+var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}g.classList.add("out");setTimeout(function(){g.remove()},260)
+}).catch(function(){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi"})}
+go.onclick=function(){if(val)simpan(val)};g.querySelector("#nmSk").onclick=function(){simpan("")}}
 function askName(u){
 var m=(u&&u.user_metadata)||{};
-if(!u||document.getElementById("nmGate")||m.name_set)return;
+if(!u||document.getElementById("nmGate"))return;
+if(m.name_set){if(!m.heard_set){var hg=document.createElement("div");hg.className="nm-gate";hg.id="nmGate";hg.setAttribute("role","dialog");hg.setAttribute("aria-modal","true");document.body.appendChild(hg);heardStep(hg,u)}return}
 var pre=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||"";
 var sb=window.bekkiSB;if(!sb)return;
 var g=document.createElement("div");g.className="nm-gate";g.id="nmGate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","nmT");
@@ -148,7 +164,7 @@ inp.oninput=ok;ok();
 function kirim(){var v=inp.value.trim().replace(/\s+/g," ");if(!v||go.disabled)return;go.disabled=true;er.textContent="";var parts=v.split(" "),f=parts.shift(),l=parts.join(" ");
 sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:v,name_set:true}}).then(function(r){
 if(r&&r.error){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi";return}
-var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}isi(nu);g.classList.add("out");setTimeout(function(){g.remove()},260)
+var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}isi(nu);if(!((nu.user_metadata||{}).heard_set)){heardStep(g,nu);return}g.classList.add("out");setTimeout(function(){g.remove()},260)
 }).catch(function(){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi"})}
 go.onclick=kirim;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();kirim()}};
 g.querySelector("#nmAlt").onclick=function(){window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/")};
@@ -827,6 +843,9 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Lanjutkan","Continue","继续","متابعة","Продолжить","Weiter"],
 ["Email terverifikasi sebagai","Email verified as","邮箱已验证为","تم التحقق من البريد الإلكتروني باسم","Email подтверждён как","E-Mail bestätigt als"],
 ["Gunakan email lain","Use a different email","使用其他邮箱","استخدم بريدًا إلكترونيًا آخر","Использовать другой email","Andere E-Mail verwenden"],
+["Tahu Bekki dari mana?","How did you hear about Bekki?","你是从哪里知道 Bekki 的？","كيف سمعت عن Bekki؟","Как вы узнали о Bekki?","Wie haben Sie von Bekki erfahren?"],
+["Pilih satu, ini membantu kami berkembang","Pick one, it helps us grow","选一个，这能帮助我们成长","اختر واحدًا، فهذا يساعدنا على النمو","Выберите один вариант, это помогает нам расти","Wählen Sie eine Option, das hilft uns zu wachsen"],
+["Lewati","Skip","跳过","تخطي","Пропустить","Überspringen"],
 ["Ikuti sistem","Follow system","跟随系统","اتبع النظام","Как в системе","Wie System"],
 ["Tema","Theme","主题","المظهر","Тема","Design"],
 ["Ganti tema","Change theme","切换主题","تغيير المظهر","Сменить тему","Design wechseln"],
