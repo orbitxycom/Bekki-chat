@@ -131,14 +131,13 @@ $("pfTerms").onclick=function(){go("terms")};
 $("pfPrivacy").onclick=function(){go("privacy")};
 $("pfOut").onclick=function(){tutup();var sb=window.bekkiSB;(window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/"))};
 
-function heardStep(g,u){
+function optStep(g,u,c){
 var sb=window.bekkiSB;if(!sb)return;
-var L=[["teman","Teman atau keluarga"],["tiktok","TikTok"],["instagram","Instagram"],["youtube","YouTube"],["google","Google / pencarian"],["x","X (Twitter)"],["facebook","Facebook"],["whatsapp","WhatsApp / Telegram"],["berita","Berita atau artikel"],["lainnya","Lainnya"]];
 g.classList.remove("kb");g.style.removeProperty("--nmh");g.style.top="0";
-g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">Tahu Bekki dari mana?</h1><p class="nm-s">Pilih satu, ini membantu kami berkembang</p><div class="nm-ow"><button type="button" class="nm-ar l" aria-label="Sebelumnya" hidden><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="nm-opts" role="radiogroup" aria-labelledby="nmT">'
-+L.map(function(x){return '<button type="button" class="nm-op" role="radio" aria-checked="false" data-v="'+x[0]+'"><i></i><span>'+x[1]+'</span></button>'}).join("")
+g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">'+c.t+'</h1><p class="nm-s">'+c.s+'</p><div class="nm-ow"><button type="button" class="nm-ar l" aria-label="Sebelumnya" hidden><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="nm-opts" role="'+(c.multi?"group":"radiogroup")+'" aria-labelledby="nmT">'
++c.L.map(function(x){return '<button type="button" class="nm-op" role="'+(c.multi?"checkbox":"radio")+'" aria-checked="false" data-v="'+x[0]+'"><i></i><span>'+x[1]+'</span></button>'}).join("")
 +'</div><button type="button" class="nm-ar r" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button><button type="button" class="nm-alt" id="nmSk">Lewati</button></div>';
-var val="",go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
+var val=c.multi?[]:"",go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
 var ow=g.querySelector(".nm-opts"),al=g.querySelector(".nm-ar.l"),ar=g.querySelector(".nm-ar.r");
 function ends(){var m=ow.scrollWidth-ow.clientWidth-2;al.hidden=ow.scrollLeft<=2;ar.hidden=ow.scrollLeft>=m}
 ow.addEventListener("scroll",ends,{passive:true});setTimeout(ends,50);addEventListener("resize",ends);
@@ -149,17 +148,25 @@ ow.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.butt
 addEventListener("pointermove",function(e){if(!dn)return;var d=e.clientX-sx;if(Math.abs(d)>5){mv=!0;ow.classList.add("drag")}if(mv)ow.scrollLeft=sl-d});
 addEventListener("pointerup",function(){if(!dn)return;dn=!1;ow.classList.remove("drag")});
 ow.addEventListener("click",function(e){if(mv){e.preventDefault();e.stopPropagation();mv=!1}},!0);
-g.querySelectorAll(".nm-op").forEach(function(b){b.onclick=function(){val=b.getAttribute("data-v");g.querySelectorAll(".nm-op").forEach(function(o){o.setAttribute("aria-checked",String(o===b))});go.disabled=false}});
-function simpan(v){go.disabled=true;er.textContent="";var d={heard_set:true};if(v)d.heard_from=v;
+g.querySelectorAll(".nm-op").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-v");
+if(c.multi){var k=val.indexOf(v);if(k<0)val.push(v);else val.splice(k,1);b.setAttribute("aria-checked",String(k<0));go.disabled=!val.length}
+else{val=v;g.querySelectorAll(".nm-op").forEach(function(o){o.setAttribute("aria-checked",String(o===b))});go.disabled=false}}});
+function simpan(v){go.disabled=true;er.textContent="";var d={};d[c.flag]=true;if(v&&v.length)d[c.key]=v;
 sb.auth.updateUser({data:d}).then(function(r){
 if(r&&r.error){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi";return}
-var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}g.classList.add("out");setTimeout(function(){g.remove()},260)
+var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}
+if(c.next&&c.next(nu))return;g.classList.add("out");setTimeout(function(){g.remove()},260)
 }).catch(function(){go.disabled=false;er.textContent="Gagal menyimpan, coba lagi"})}
-go.onclick=function(){if(val)simpan(val)};g.querySelector("#nmSk").onclick=function(){simpan("")}}
+go.onclick=function(){if(c.multi?val.length:val)simpan(val)};g.querySelector("#nmSk").onclick=function(){simpan(c.multi?[]:"")}}
+function heardStep(g,u){optStep(g,u,{t:"Tahu Bekki dari mana?",s:"Pilih satu, ini membantu kami berkembang",multi:!1,key:"heard_from",flag:"heard_set",
+L:[["teman","Teman atau keluarga"],["tiktok","TikTok"],["instagram","Instagram"],["youtube","YouTube"],["google","Google / pencarian"],["x","X (Twitter)"],["facebook","Facebook"],["whatsapp","WhatsApp / Telegram"],["berita","Berita atau artikel"],["lainnya","Lainnya"]],
+next:function(nu){if(!((nu.user_metadata||{}).use_set)){useStep(g,nu);return!0}}})}
+function useStep(g,u){optStep(g,u,{t:"Mau dipakai untuk apa?",s:"Boleh pilih lebih dari satu",multi:!0,key:"use_for",flag:"use_set",
+L:[["belajar","Belajar dan sekolah"],["coding","Coding"],["menulis","Menulis"],["kerja","Pekerjaan"],["riset","Riset"],["bisnis","Bisnis"],["ngobrol","Ngobrol santai"],["kreatif","Ide kreatif"],["lainnya","Lainnya"]]})}
 function askName(u){
 var m=(u&&u.user_metadata)||{};
 if(!u||document.getElementById("nmGate"))return;
-if(m.name_set){if(!m.heard_set){var hg=document.createElement("div");hg.className="nm-gate";hg.id="nmGate";hg.setAttribute("role","dialog");hg.setAttribute("aria-modal","true");document.body.appendChild(hg);heardStep(hg,u)}return}
+if(m.name_set){if(!m.heard_set||!m.use_set){var hg=document.createElement("div");hg.className="nm-gate";hg.id="nmGate";hg.setAttribute("role","dialog");hg.setAttribute("aria-modal","true");document.body.appendChild(hg);m.heard_set?useStep(hg,u):heardStep(hg,u)}return}
 var pre=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||"";
 var sb=window.bekkiSB;if(!sb)return;
 var g=document.createElement("div");g.className="nm-gate";g.id="nmGate";g.setAttribute("role","dialog");g.setAttribute("aria-modal","true");g.setAttribute("aria-labelledby","nmT");
@@ -856,6 +863,20 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Tahu Bekki dari mana?","How did you hear about Bekki?","你是从哪里知道 Bekki 的？","كيف سمعت عن Bekki؟","Как вы узнали о Bekki?","Wie haben Sie von Bekki erfahren?"],
 ["Pilih satu, ini membantu kami berkembang","Pick one, it helps us grow","选一个，这能帮助我们成长","اختر واحدًا، فهذا يساعدنا على النمو","Выберите один вариант, это помогает нам расти","Wählen Sie eine Option, das hilft uns zu wachsen"],
 ["Lewati","Skip","跳过","تخطي","Пропустить","Überspringen"],
+["Teman atau keluarga","Friends or family","朋友或家人","الأصدقاء أو العائلة","Друзья или семья","Freunde oder Familie"],
+["Google / pencarian","Google / search","Google / 搜索","Google / بحث","Google / поиск","Google / Suche"],
+["Berita atau artikel","News or articles","新闻或文章","أخبار أو مقالات","Новости или статьи","Nachrichten oder Artikel"],
+["Lainnya","Other","其他","أخرى","Другое","Sonstiges"],
+["Mau dipakai untuk apa?","What will you use it for?","你打算用它做什么？","فيمَ ستستخدمه؟","Для чего вы будете это использовать?","Wofür möchten Sie es nutzen?"],
+["Boleh pilih lebih dari satu","You can pick more than one","可以多选","يمكنك اختيار أكثر من واحد","Можно выбрать несколько","Mehrfachauswahl möglich"],
+["Belajar dan sekolah","Learning and school","学习和上学","التعلّم والدراسة","Учёба и школа","Lernen und Schule"],
+["Coding","Coding","编程","البرمجة","Программирование","Programmieren"],
+["Menulis","Writing","写作","الكتابة","Письмо","Schreiben"],
+["Pekerjaan","Work","工作","العمل","Работа","Arbeit"],
+["Riset","Research","研究","البحث","Исследования","Recherche"],
+["Bisnis","Business","商业","الأعمال","Бизнес","Business"],
+["Ngobrol santai","Casual chat","轻松聊天","دردشة عادية","Неформальное общение","Lockeres Plaudern"],
+["Ide kreatif","Creative ideas","创意灵感","أفكار إبداعية","Творческие идеи","Kreative Ideen"],
 ["Ikuti sistem","Follow system","跟随系统","اتبع النظام","Как в системе","Wie System"],
 ["Tema","Theme","主题","المظهر","Тема","Design"],
 ["Ganti tema","Change theme","切换主题","تغيير المظهر","Сменить тему","Design wechseln"],
