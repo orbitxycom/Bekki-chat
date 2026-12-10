@@ -1173,3 +1173,4 @@ input,textarea{caret-color:var(--foreground)}
 .nm-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .nm-ar:active{transform:scale(.92)}
 @media (hover:hover) and (pointer:fine){.nm-ar:not([hidden]){display:grid}.nm-opts{cursor:grab}}
+@media (hover:hover) and (pointer:fine) and (min-width:640px){.nm-ar.l{left:-54px}.nm-ar.r{right:-54px}}
