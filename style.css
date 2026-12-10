@@ -1150,3 +1150,16 @@ input,textarea{caret-color:var(--foreground)}
 .nm-gate{--background:#141414;--foreground:#f5f5f5;--muted-foreground:#9b9b9b;color-scheme:dark;overflow:hidden;overscroll-behavior:none;touch-action:none}
 .nm-gate .nm-in{touch-action:auto}
 .nm-box{height:100%;min-height:0}
+
+/* halaman "Tahu Bekki dari mana?" */
+.nm-hd{padding-top:calc(env(safe-area-inset-top) + max(24px,min(11dvh,96px)))}
+.nm-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.nm-op{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border-radius:16px;border:1.5px solid color-mix(in oklab,var(--foreground) 18%,transparent);background:color-mix(in oklab,var(--foreground) 4%,transparent);color:var(--foreground);font-size:15px;font-weight:500;line-height:1.2;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.nm-op:active{transform:scale(.97)}
+.nm-op i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in oklab,var(--foreground) 35%,transparent);position:relative;transition:background .15s,border-color .15s}
+.nm-op[aria-checked=true]{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.nm-op[aria-checked=true] i{background:var(--background);border-color:var(--background)}
+.nm-op[aria-checked=true] i::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid var(--foreground);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.nm-hd .nm-s{margin-bottom:24px}
+.nm-hd .nm-alt{margin-top:14px}
+.nm-op span{text-align:left}
