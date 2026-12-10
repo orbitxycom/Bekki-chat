@@ -1153,7 +1153,7 @@ input,textarea{caret-color:var(--foreground)}
 
 /* halaman "Tahu Bekki dari mana?" */
 .nm-hd{padding-top:calc(env(safe-area-inset-top) + max(24px,min(11dvh,96px)))}
-.nm-opts{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,64px);grid-auto-columns:158px;gap:10px;text-align:left;margin:0 -24px;padding:0 24px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scroll-snap-type:x proximity;scroll-padding:0 24px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
+.nm-opts{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,64px);grid-auto-columns:158px;gap:10px;text-align:left;margin:0;padding:0 24px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scroll-snap-type:x proximity;scroll-padding:0 24px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
 .nm-opts::-webkit-scrollbar{display:none}
 .nm-op{scroll-snap-align:start}
 .nm-op{display:flex;align-items:center;gap:10px;min-height:0;padding:8px 14px;border-radius:16px;border:1.5px solid color-mix(in oklab,var(--foreground) 18%,transparent);background:color-mix(in oklab,var(--foreground) 4%,transparent);color:var(--foreground);font-size:15px;font-weight:500;line-height:1.2;transition:background .15s,color .15s,border-color .15s,transform .12s}
@@ -1165,3 +1165,11 @@ input,textarea{caret-color:var(--foreground)}
 .nm-hd .nm-s{margin-bottom:24px}
 .nm-hd .nm-alt{margin-top:14px}
 .nm-op span{text-align:left}
+
+.nm-ow{position:relative;margin:0 -24px}
+.nm-opts.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.nm-ar{display:none;position:absolute;top:50%;z-index:2;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--foreground);color:var(--background);place-items:center;transition:transform .12s,opacity .15s}
+.nm-ar.l{left:6px}.nm-ar.r{right:6px}
+.nm-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nm-ar:active{transform:scale(.92)}
+@media (hover:hover) and (pointer:fine){.nm-ar:not([hidden]){display:grid}.nm-opts{cursor:grab}}
