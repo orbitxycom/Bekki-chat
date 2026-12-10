@@ -135,10 +135,20 @@ function heardStep(g,u){
 var sb=window.bekkiSB;if(!sb)return;
 var L=[["teman","Teman atau keluarga"],["tiktok","TikTok"],["instagram","Instagram"],["youtube","YouTube"],["google","Google / pencarian"],["x","X (Twitter)"],["facebook","Facebook"],["whatsapp","WhatsApp / Telegram"],["berita","Berita atau artikel"],["lainnya","Lainnya"]];
 g.classList.remove("kb");g.style.removeProperty("--nmh");g.style.top="0";
-g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">Tahu Bekki dari mana?</h1><p class="nm-s">Pilih satu, ini membantu kami berkembang</p><div class="nm-opts" role="radiogroup" aria-labelledby="nmT">'
+g.innerHTML='<div class="nm-box nm-hd"><h1 id="nmT">Tahu Bekki dari mana?</h1><p class="nm-s">Pilih satu, ini membantu kami berkembang</p><div class="nm-ow"><button type="button" class="nm-ar l" aria-label="Sebelumnya" hidden><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="nm-opts" role="radiogroup" aria-labelledby="nmT">'
 +L.map(function(x){return '<button type="button" class="nm-op" role="radio" aria-checked="false" data-v="'+x[0]+'"><i></i><span>'+x[1]+'</span></button>'}).join("")
-+'</div><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button><button type="button" class="nm-alt" id="nmSk">Lewati</button></div>';
++'</div><button type="button" class="nm-ar r" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="nm-sp"></div><p class="nm-err" id="nmErr" role="status"></p><button type="button" class="nm-go" id="nmGo" disabled>Lanjutkan</button><button type="button" class="nm-alt" id="nmSk">Lewati</button></div>';
 var val="",go=g.querySelector("#nmGo"),er=g.querySelector("#nmErr");
+var ow=g.querySelector(".nm-opts"),al=g.querySelector(".nm-ar.l"),ar=g.querySelector(".nm-ar.r");
+function ends(){var m=ow.scrollWidth-ow.clientWidth-2;al.hidden=ow.scrollLeft<=2;ar.hidden=ow.scrollLeft>=m}
+ow.addEventListener("scroll",ends,{passive:true});setTimeout(ends,50);addEventListener("resize",ends);
+al.onclick=function(){ow.scrollBy({left:-300,behavior:"smooth"})};ar.onclick=function(){ow.scrollBy({left:300,behavior:"smooth"})};
+ow.addEventListener("wheel",function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ow.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+var dn=!1,sx=0,sl=0,mv=!1;
+ow.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0)return;dn=!0;mv=!1;sx=e.clientX;sl=ow.scrollLeft});
+addEventListener("pointermove",function(e){if(!dn)return;var d=e.clientX-sx;if(Math.abs(d)>5){mv=!0;ow.classList.add("drag")}if(mv)ow.scrollLeft=sl-d});
+addEventListener("pointerup",function(){if(!dn)return;dn=!1;ow.classList.remove("drag")});
+ow.addEventListener("click",function(e){if(mv){e.preventDefault();e.stopPropagation();mv=!1}},!0);
 g.querySelectorAll(".nm-op").forEach(function(b){b.onclick=function(){val=b.getAttribute("data-v");g.querySelectorAll(".nm-op").forEach(function(o){o.setAttribute("aria-checked",String(o===b))});go.disabled=false}});
 function simpan(v){go.disabled=true;er.textContent="";var d={heard_set:true};if(v)d.heard_from=v;
 sb.auth.updateUser({data:d}).then(function(r){
