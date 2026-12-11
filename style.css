@@ -1161,3 +1161,28 @@ input,textarea{caret-color:var(--foreground)}
 .at-toast.out{opacity:1;transition:none}
 @keyframes bkToast{0%{opacity:0;transform:translateX(40px)}12%{opacity:1;transform:none}84%{opacity:1;transform:none}100%{opacity:0;transform:translateX(70px)}}
 @media(prefers-reduced-motion:reduce){.at-toast,.tt-toast,.pf-toast{animation-duration:2.4s}}
+
+/* lembar masukan (dislike): tata letak baru */
+.dk-sheet{padding:4px 18px 0;max-height:80dvh;display:flex;flex-direction:column;overflow:hidden}
+.dk-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:2px 2px 14px;flex:none}
+.dk-sheet h3{margin:0;font-size:19px;font-weight:650;letter-spacing:-.01em}
+.dk-tt p{margin:3px 0 0;font-size:13px;color:var(--muted-foreground)}
+.dk-x{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklab,var(--foreground) 8%,transparent);color:var(--foreground);transition:background .15s,transform .15s}
+.dk-x:hover{background:color-mix(in oklab,var(--foreground) 14%,transparent)}
+.dk-x:active{transform:scale(.92)}
+.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dk-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 12px;flex:1 1 auto;min-height:0}
+.fb-chip{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;border-radius:14px;text-align:left;font-size:13.5px;line-height:1.25;border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent);background:transparent;transition:background .15s,border-color .15s,transform .12s}
+.fb-chip:active{transform:scale(.97)}
+.fb-chip span{min-width:0}
+.fb-chip .fb-ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.6px solid color-mix(in oklab,var(--foreground) 35%,transparent);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.fb-chip .fb-ck svg{width:12px;height:12px;fill:none;stroke:var(--background);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s ease .05s}
+.fb-chip.on{background:color-mix(in oklab,var(--foreground) 7%,transparent);border-color:var(--foreground)}
+.fb-chip.on .fb-ck{background:var(--foreground);border-color:var(--foreground)}
+.fb-chip.on .fb-ck svg{stroke-dashoffset:0}
+.dk-chips .fb-chip:last-child:nth-child(odd){grid-column:1/-1}
+.dk-act{flex:none;margin:0 -18px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:var(--background);border-top:1px solid color-mix(in oklab,var(--foreground) 9%,transparent);display:block}
+.dk-act .btn-dark{width:100%;height:50px;border-radius:14px;font-size:15px;font-weight:600}
+.dk-act .btn-dark:disabled{opacity:.35}
+@media(max-width:380px){.dk-chips{grid-template-columns:1fr}}
+.dk-act .btn-dark{background:var(--foreground);color:var(--background);border:0}
