@@ -20,7 +20,7 @@ function AB(r,m){const bb=r&&r.querySelector(".bubble");if(!bb||!m||bb.querySele
 const mk=(c,i,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML=i;return x};
 const up=mk("a-up",AI.up,"Suka"),dn=mk("a-dn",AI.dn,"Tidak suka"),cp=mk("a-cp",AI.cp,"Salin");
 const st=()=>{up.setAttribute("aria-pressed",String(m.fb==="up"));dn.setAttribute("aria-pressed",String(m.fb==="down"))};st();
-up.onclick=()=>{m.fb=m.fb==="up"?null:"up";st();b()};dn.onclick=()=>{m.fb=m.fb==="down"?null:"down";st();b();m.fb==="down"&&DK(m)};
+const FBT=()=>window.bekkiToast&&window.bekkiToast("Terima kasih atas masukannya!");up.onclick=()=>{m.fb=m.fb==="up"?null:"up";st();b();FBT()};dn.onclick=()=>{m.fb=m.fb==="down"?null:"down";st();b();FBT();m.fb==="down"&&DK(m)};
 cp.onclick=()=>{CPY(m.content||"").then(()=>{cp.innerHTML=AI.ck;setTimeout(()=>{cp.innerHTML=AI.cp},1500)})};
 const ee0=T();if(Array.isArray(m.vs)&&m.vs.length>1&&ee0&&ee0.msgs[ee0.msgs.length-1]===m){const pg=document.createElement("span");pg.className="vp";const mb=(c,p,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML='<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';return x};const pv=mb("vp-b","m15 6-6 6 6 6","Jawaban sebelumnya"),nx=mb("vp-b","m9 6 6 6-6 6","Jawaban berikutnya"),tx=document.createElement("span");tx.className="vp-t";tx.textContent=(m.vi+1)+"/"+m.vs.length;pv.disabled=m.vi<=0;nx.disabled=m.vi>=m.vs.length-1;pv.onclick=()=>VSW(r,m,-1);nx.onclick=()=>VSW(r,m,1);pg.append(pv,tx,nx);d.appendChild(pg)}
 d.appendChild(up),d.appendChild(dn),d.appendChild(cp);
@@ -226,6 +226,7 @@ const MI={pin:'<svg viewBox="0 0 24 24"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11
 let TMN=null;
 function TCL(){TMN&&(TMN.remove(),TMN=null,TB.setAttribute("aria-expanded","false"))}
 function TT(x){const o=document.querySelector(".tt-toast");o&&o.remove();const e=document.createElement("div");e.className="tt-toast";e.textContent=x;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+window.bekkiToast=TT;
 function TO(){if(TMN){TCL();return}const c=T()||{},em=!c.id||!c.msgs||!c.msgs.length;
 const d=document.createElement("div");d.className="tt-menu";d.setAttribute("role","menu");
 const it=(ic,lb,fn,cls)=>{const x=document.createElement("button");x.type="button";x.className="tt-item"+(cls?" "+cls:"");x.setAttribute("role","menuitem");x.innerHTML=ic+"<span>"+lb+"</span>";em?(x.disabled=!0):x.onclick=()=>{TCL();fn()};d.appendChild(x)};
