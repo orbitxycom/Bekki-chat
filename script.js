@@ -20,7 +20,7 @@ function AB(r,m){const bb=r&&r.querySelector(".bubble");if(!bb||!m||bb.querySele
 const mk=(c,i,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML=i;return x};
 const up=mk("a-up",AI.up,"Suka"),dn=mk("a-dn",AI.dn,"Tidak suka"),cp=mk("a-cp",AI.cp,"Salin");
 const st=()=>{up.setAttribute("aria-pressed",String(m.fb==="up"));dn.setAttribute("aria-pressed",String(m.fb==="down"))};st();
-const FBT=()=>window.bekkiToast&&window.bekkiToast("Terima kasih atas masukannya!");up.onclick=()=>{m.fb=m.fb==="up"?null:"up";st();b();FBT()};dn.onclick=()=>{m.fb=m.fb==="down"?null:"down";st();b();FBT();m.fb==="down"&&DK(m)};
+up.onclick=()=>{m.fb=m.fb==="up"?null:"up";st();b()};dn.onclick=()=>{m.fb=m.fb==="down"?null:"down";st();b();m.fb==="down"&&DK(m)};
 cp.onclick=()=>{CPY(m.content||"").then(()=>{cp.innerHTML=AI.ck;setTimeout(()=>{cp.innerHTML=AI.cp},1500)})};
 const ee0=T();if(Array.isArray(m.vs)&&m.vs.length>1&&ee0&&ee0.msgs[ee0.msgs.length-1]===m){const pg=document.createElement("span");pg.className="vp";const mb=(c,p,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML='<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';return x};const pv=mb("vp-b","m15 6-6 6 6 6","Jawaban sebelumnya"),nx=mb("vp-b","m9 6 6 6-6 6","Jawaban berikutnya"),tx=document.createElement("span");tx.className="vp-t";tx.textContent=(m.vi+1)+"/"+m.vs.length;pv.disabled=m.vi<=0;nx.disabled=m.vi>=m.vs.length-1;pv.onclick=()=>VSW(r,m,-1);nx.onclick=()=>VSW(r,m,1);pg.append(pv,tx,nx);d.appendChild(pg)}
 d.appendChild(up),d.appendChild(dn),d.appendChild(cp);
@@ -74,7 +74,7 @@ gr.addEventListener("mousedown",e=>{e.preventDefault();y0=e.clientY;const m1=ev=
 gr.addEventListener("click",()=>{});
 sd.onclick=()=>{const why=[...pick];m.fbWhy=why;b();
 try{fetch(G+"/rest/v1/laporan_bug",{method:"POST",headers:{"Content-Type":"application/json",apikey:W,Authorization:"Bearer "+W,Prefer:"return=minimal"},body:JSON.stringify({kategori:("Dislike: "+why.join(", ")).slice(0,200),detail:null,layar:innerWidth+"x"+innerHeight,perangkat:navigator.userAgent.slice(0,300)})}).catch(()=>{})}catch(e){}
-cl()}}
+window.bekkiToast&&window.bekkiToast("Terima kasih atas masukannya!");cl()}}
 function ES(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function SP(c,x){return String(x).split("\n").map(p=>p?'<i class="'+c+'">'+ES(p)+'</i>':"").join("\n")}
 const KW=/^(?:const|let|var|function|return|if|else|for|while|do|switch|case|break|continue|new|this|class|extends|import|export|from|default|try|catch|finally|throw|async|await|typeof|instanceof|in|of|null|undefined|true|false|void|delete)$/;
