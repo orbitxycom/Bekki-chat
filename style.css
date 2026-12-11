@@ -1151,4 +1151,6 @@ input,textarea{caret-color:var(--foreground)}
 .composer textarea,.main.home .composer textarea{order:2;flex:1;min-width:0;width:auto;min-height:40px;max-height:140px;padding:10px 6px;font-size:15px;line-height:1.4}
 .composer .model{order:3;flex:none}
 .composer .send{order:4;flex:none}
+.composer,.main.home .composer{flex-wrap:wrap}
+.composer .att-tray{order:0;flex:0 0 100%;padding:4px 6px 6px;min-width:0}
 }
