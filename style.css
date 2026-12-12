@@ -1250,3 +1250,61 @@ input,textarea{caret-color:var(--foreground)}
 .plg-x:active{transform:scale(.88)}
 .plg-x svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .plg-bar{padding-top:8px}
+
+/* Proyek: menu di atas Plugin, buka untuk melihat daftar / buat proyek */
+#prjSec{display:none!important}
+.prj-em{display:none}
+.prjacc{flex-shrink:0}
+.sidebar.closed .prjacc .ctx-sub{display:none}
+.sidebar:not(.closed) #prjAccBtn{height:40px;border-radius:10px;padding:0 14px;gap:12px;font-size:14px;font-weight:500;margin-top:2px!important;min-height:40px;flex:none;color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
+.sidebar.closed #prjAccBtn{color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
+.prjacc .ctx-sub .prj-list{max-height:34vh;padding:0}
+.prjacc .ctx-sub .hist-row{margin:0}
+#prjMk::before{content:"+";font-size:16px;line-height:1;margin-right:2px;opacity:.7}
+#prjMk{justify-content:flex-start;gap:8px}
+
+/* buat proyek langsung di dalam menu Proyek */
+.prj-inl{padding:4px 2px 8px;display:flex;flex-direction:column;gap:8px}
+.prj-inl[hidden],#prjMk[hidden]{display:none}
+.prj-inl.in{animation:ctxIt .3s cubic-bezier(.22,1,.36,1) both}
+.pi-row{display:flex;align-items:center;gap:6px}
+.pi-ic{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);font-size:18px;line-height:1;display:grid;place-items:center}
+.pi-ic:hover{background:color-mix(in oklab,var(--foreground) 7%,transparent)}
+.pi-in{flex:1;min-width:0;height:38px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);background:transparent;color:var(--foreground);font-size:14px;outline:0}
+.pi-in:focus{border-color:var(--foreground)}
+.pi-go{flex:none;height:38px;padding:0 14px;border-radius:10px;background:var(--foreground);color:var(--background);font-size:13.5px;font-weight:600}
+.pi-go:disabled{opacity:.3}
+.pi-eg{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;border-radius:12px;border:1px solid color-mix(in oklab,var(--foreground) 12%,transparent)}
+.pi-eg[hidden]{display:none}
+.pi-eg button{height:34px;border-radius:8px;font-size:18px}
+.pi-eg button:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+.pi-ch{display:flex;flex-wrap:wrap;gap:6px}
+.pi-chip{height:30px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent);font-size:12.5px;color:var(--foreground)}
+.pi-chip:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+
+/* halaman Proyek */
+.pj-page .plg-top{position:relative}
+.pj-new{margin-left:auto;height:36px;padding:0 14px;border-radius:10px;background:var(--foreground);color:var(--background);font-size:13.5px;font-weight:600}
+.pj-new[hidden]{display:none}
+.pj-body{display:flex;flex-direction:column}
+.pj-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:0 10px 60px;min-height:55vh}
+.pj-eic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:color-mix(in oklab,var(--foreground) 8%,transparent);margin-bottom:6px}
+.pj-eic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pj-mk{font-size:20px;font-weight:650;letter-spacing:-.01em;padding:6px 14px;border-radius:10px}
+.pj-mk:hover{background:var(--accent)}
+.pj-es{margin:0;font-size:14px;color:var(--muted-foreground);max-width:300px}
+.pj-form{width:100%;max-width:440px;text-align:left;margin-top:6px}
+.pj-body>.pj-form{max-width:none;margin:0 0 16px}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pj-card{position:relative;border-radius:16px;border:1px solid color-mix(in oklab,var(--foreground) 13%,transparent);animation:plgIn .3s both;transition:border-color .15s,background .15s}
+.pj-card:hover{border-color:color-mix(in oklab,var(--foreground) 35%,transparent);background:color-mix(in oklab,var(--foreground) 3%,transparent)}
+.pj-open{display:flex;align-items:center;gap:13px;width:100%;padding:16px 46px 16px 16px;text-align:left;border-radius:16px}
+.pj-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+.pj-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pj-tx b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-tx i{font-style:normal;font-size:12.5px;color:var(--muted-foreground)}
+.pj-del{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted-foreground);opacity:.7}
+.pj-del:hover{background:var(--accent);color:var(--foreground);opacity:1}
+.pj-del svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sidebar:not(.closed) #prjBtn{height:40px;border-radius:10px;padding:0 14px;gap:12px;font-size:14px;font-weight:500;margin-top:2px!important;min-height:40px;flex:none;color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
+.sidebar.closed #prjBtn{color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
