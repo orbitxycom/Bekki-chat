@@ -1339,3 +1339,50 @@ input,textarea{caret-color:var(--foreground)}
 .plg-ic.lg .plg-lg{display:block}
 .plg-ic.lg svg{display:none}
 .plg-card .plg-ic.lg,.plg-card.on .plg-ic.lg{background:#fff}
+
+/* Plugin: tata letak baru + halaman detail */
+.plg-card{cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+.plg-card:hover{background:color-mix(in oklab,var(--foreground) 4%,transparent)}
+.plg-card:active{transform:scale(.985)}
+.plg-card:focus-visible{outline:2px solid var(--foreground);outline-offset:2px}
+.plg-ic{width:48px;height:48px;border-radius:14px}
+.plg-ic svg{width:23px;height:23px}
+.plg-card{padding:14px 14px 14px 14px;gap:14px}
+.plg-tx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plg-rt{display:flex;align-items:center;gap:6px;flex:none}
+.plg-rt .plg-st{margin:0;align-self:auto}
+.plg-ch{width:18px;height:18px;fill:none;stroke:var(--muted-foreground);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.plg-det{z-index:76}
+.plg-det .plg-body{max-width:640px}
+.pd-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 22px}
+.pd-hero .plg-ic{width:84px;height:84px;border-radius:22px;margin-bottom:6px}
+.pd-hero .plg-ic svg{width:34px;height:34px}
+.pd-hero h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}
+.pd-hero p{margin:0;max-width:420px;font-size:14.5px;line-height:1.5;color:var(--muted-foreground)}
+.pd-pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;margin-top:6px;border-radius:999px;border:1px solid color-mix(in oklab,var(--foreground) 22%,transparent);font-size:12.5px;font-weight:600;color:var(--muted-foreground)}
+.pd-pill.on{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.pd-sec{padding:16px;margin-bottom:12px;border-radius:16px;border:1px solid color-mix(in oklab,var(--foreground) 13%,transparent);animation:plgIn .32s both}
+.pd-sec:nth-of-type(2){animation-delay:.05s}
+.pd-sec:nth-of-type(3){animation-delay:.1s}
+.pd-sec h3{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted-foreground)}
+.pd-sec>p{margin:0;font-size:14.5px;line-height:1.6}
+.pd-fx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.pd-fx li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.pd-fx svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--foreground);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pd-ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:14px}
+.pd-ol li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.pd-ol li>div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pd-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--foreground);color:var(--background)}
+.pd-lk{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--foreground);font-size:13px;font-weight:600;color:var(--foreground);text-decoration:none}
+.pd-lk:hover{background:var(--accent)}
+.pd-soon{margin:0 0 14px;font-size:14px;color:var(--muted-foreground)}
+.pd-panel .kf-in{display:block}
+.pd-panel .kf-er{margin:10px 0 0;color:#ef4444;font-size:13px}
+.pd-go{display:block;width:100%;height:50px;margin-top:12px;border-radius:12px;border:0;background:var(--foreground);color:var(--background);font-size:15px;font-weight:600;cursor:pointer}
+.pd-go:disabled{opacity:.35;cursor:default}
+.pd-key{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px}
+.pd-key i{font-style:normal;color:var(--muted-foreground)}
+.pd-key code{padding:2px 8px;border-radius:8px;background:color-mix(in oklab,var(--foreground) 9%,transparent);font-size:13px}
+.pd-panel .plg-ac{margin-top:0}
+.pd-note{margin:2px 4px 0;font-size:12.5px;line-height:1.5;color:var(--muted-foreground)}
+@media(min-width:760px){.plg-body{max-width:900px}}
