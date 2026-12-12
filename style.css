@@ -1236,3 +1236,5 @@ input,textarea{caret-color:var(--foreground)}
 .plg-tx{flex:1;padding-right:0}
 .plg-cn,.plg-st{position:static;align-self:center;margin-left:auto;flex:none}
 .plg-card{align-items:center}
+.sidebar:not(.closed) #plgSb{height:40px;border-radius:10px;padding:0 14px;gap:12px;font-size:14px;font-weight:500;margin-top:2px!important;min-height:40px;flex:none;color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
+.sidebar.closed #plgSb{color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
