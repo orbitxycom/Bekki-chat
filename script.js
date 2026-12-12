@@ -794,6 +794,35 @@ const end=()=>{if(!on)return;on=!1;wr.style.transition="";if(mv){bar._drag=!0;se
 wr.addEventListener("pointerup",end);wr.addEventListener("pointercancel",end);
 document.addEventListener("visibilitychange",()=>{!document.hidden&&chk()});chk()}
 function initSb(){const c=document.getElementById("ctx");if(!c||document.getElementById("plgSb"))return;const x=document.createElement("button");x.type="button";x.className="new-chat ctx-h";x.id="plgSb";x.style.cssText="border:0;margin-top:2px";x.innerHTML='<svg viewBox="0 0 24 24" style="font-size:16px"><path d="M9 3v3M15 3v3M7 6h10v5a5 5 0 0 1-10 0zM12 16v5"/></svg>Plugin';x.onclick=()=>{const sb=document.getElementById("sidebar"),tg=document.getElementById("toggle");matchMedia("(max-width:768px)").matches&&sb&&!sb.classList.contains("closed")&&tg&&tg.click();open()};c.parentNode.insertBefore(x,c)}
-function boot(){init();initSb()}
+function initPrj(){const pl=document.getElementById("plgSb");if(!pl||document.getElementById("prjBtn"))return;
+const b=document.createElement("button");b.type="button";b.className="new-chat ctx-h";b.id="prjBtn";b.style.cssText="border:0;margin-top:2px";b.innerHTML='<svg viewBox="0 0 24 24" style="font-size:16px"><path d="M8.5 4h7M6 7.5h12M5.5 11h13l-1.2 8.5H6.7z"/></svg>Proyek';pl.parentNode.insertBefore(b,pl);
+const EMO=["\u{1F4C1}","\u{1F4DA}","\u{1F4A1}","\u{1F680}","\u{1F3AF}","\u{1F3A8}","\u{1F3B5}","\u{1F3E0}","\u{1F4B0}","\u{1F30D}","\u{1F373}","✈️"],SG=[["Belajar","\u{1F4D9}"],["Riset","\u{1F50E}"],["Coding","\u{1F4BB}"],["Kerja","\u{1F4BC}"],["Kesehatan","\u{1F9E1}"],["Menulis","\u{1F58A}️"]];
+const SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4h7M6 7.5h12M5.5 11h13l-1.2 8.5H6.7z"/></svg>';
+let pg=null,body=null,formOpen=!1;
+const el=(t,c,x)=>{const e=document.createElement(t);c&&(e.className=c);x!=null&&(e.textContent=x);return e};
+const list=()=>window.bekkiPrjAPI?window.bekkiPrjAPI.get():[];
+const close=()=>{if(!pg)return;const x=pg;pg=null;body=null;formOpen=!1;x.classList.add("out");document.removeEventListener("keydown",kd);setTimeout(()=>x.remove(),220)};
+const kd=e=>{if(e.key==="Escape"){if(formOpen){formOpen=!1;render()}else close()}};
+function form(){const f=el("div","prj-inl pj-form in");f.innerHTML='<div class="pi-row"><button type="button" class="pi-ic" aria-label="Pilih ikon"></button><input class="pi-in" type="text" maxlength="40" placeholder="Nama proyek" autocomplete="off" aria-label="Nama proyek"><button type="button" class="pi-go" disabled>Buat</button></div><div class="pi-eg" hidden></div><div class="pi-ch"></div>';
+const ib=f.querySelector(".pi-ic"),inp=f.querySelector(".pi-in"),go=f.querySelector(".pi-go"),eg=f.querySelector(".pi-eg"),ch=f.querySelector(".pi-ch");let ic=EMO[0];
+const setIc=e=>{ic=e;ib.textContent=e};setIc(ic);
+EMO.forEach(e=>{const x=el("button",null,e);x.type="button";x.onclick=()=>{setIc(e);eg.hidden=!0;inp.focus()};eg.appendChild(x)});
+const upd=()=>{go.disabled=!inp.value.trim()};inp.addEventListener("input",upd);ib.onclick=()=>{eg.hidden=!eg.hidden};
+SG.forEach(g=>{const x=el("button","pi-chip",g[1]+" "+g[0]);x.type="button";x.onclick=()=>{setIc(g[1]);inp.value=g[0];upd();inp.focus()};ch.appendChild(x)});
+const make=()=>{const n=inp.value.trim(),A=window.bekkiPrjAPI;if(!n||!A)return;A.get().unshift({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,icon:ic||"\u{1F4C1}",u:Date.now()});A.save();formOpen=!1;window.bekkiPrjR&&window.bekkiPrjR();render()};
+go.onclick=make;inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();make()}});setTimeout(()=>inp.focus(),60);return f}
+function render(){if(!body)return;body.textContent="";const P=list(),nb=pg.querySelector(".pj-new");nb&&(nb.hidden=!P.length||formOpen);
+if(!P.length){const em=el("div","pj-empty");const ic=el("div","pj-eic");ic.innerHTML=SVG;em.appendChild(ic);
+if(formOpen){em.appendChild(form())}else{const t=el("button","pj-mk","Buat proyek");t.type="button";t.onclick=()=>{formOpen=!0;render()};em.appendChild(t);em.appendChild(el("p","pj-es","Kelompokkan obrolan dan catatan dalam satu tempat."))}body.appendChild(em);return}
+if(formOpen)body.appendChild(form());
+const g=el("div","pj-grid"),cs=window.bekkiChats?window.bekkiChats():[];
+P.forEach(p=>{const n=cs.filter(c=>c.pid===p.id&&!c.arc&&c.msgs&&c.msgs.length).length;const c=el("div","pj-card");const m=el("button","pj-open");m.type="button";m.innerHTML='<span class="pj-ic"></span><span class="pj-tx"><b></b><i></i></span>';m.querySelector(".pj-ic").textContent=p.icon||"\u{1F4C1}";m.querySelector("b").textContent=p.name;m.querySelector("i").textContent=n?n+" obrolan":"Belum ada obrolan";m.onclick=()=>{close();window.bekkiPrjOpen&&window.bekkiPrjOpen(p.id)};
+const d=el("button","pj-del");d.type="button";d.setAttribute("aria-label","Hapus proyek");d.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';d.onclick=e=>{e.stopPropagation();window.bekkiPrjAPI&&window.bekkiPrjAPI.del(p)};c.append(m,d);g.appendChild(c)});body.appendChild(g)}
+function open(){if(pg)return;pg=el("div","plg-page pj-page");pg.id="prjListPage";pg.setAttribute("role","dialog");pg.setAttribute("aria-modal","true");pg.setAttribute("aria-label","Proyek");
+pg.innerHTML='<div class="plg-top"><button class="plg-back" type="button" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h2>Proyek</h2><button type="button" class="pj-new" hidden>+ Buat proyek</button></div><div class="plg-body pj-body"></div>';
+body=pg.querySelector(".pj-body");document.body.appendChild(pg);pg.querySelector(".plg-back").onclick=close;pg.querySelector(".pj-new").onclick=()=>{formOpen=!0;render()};document.addEventListener("keydown",kd);render()}
+const o=window.bekkiPrjR;if(o)window.bekkiPrjR=function(){const r=o.apply(this,arguments);pg&&render();return r};
+b.onclick=()=>{const sb=document.getElementById("sidebar"),tg=document.getElementById("toggle");matchMedia("(max-width:768px)").matches&&sb&&!sb.classList.contains("closed")&&tg&&tg.click();open()}}
+function boot(){init();initSb();initPrj()}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot):boot();
 })();
