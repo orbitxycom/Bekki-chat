@@ -1238,3 +1238,15 @@ input,textarea{caret-color:var(--foreground)}
 .plg-card{align-items:center}
 .sidebar:not(.closed) #plgSb{height:40px;border-radius:10px;padding:0 14px;gap:12px;font-size:14px;font-weight:500;margin-top:2px!important;min-height:40px;flex:none;color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
 .sidebar.closed #plgSb{color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
+
+/* tombol Plugin: bisa disembunyikan (X / geser kiri), muncul lagi setelah 2 jam */
+.plg-bar[hidden]{display:none}
+.plg-cw{position:relative;display:inline-block;touch-action:pan-y;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s}
+.plg-cw.out{transform:translateX(-130%)!important;opacity:0!important;pointer-events:none}
+.plg-cw.in{animation:plgPop .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes plgPop{from{opacity:0;transform:translateX(-24px) scale(.9)}to{opacity:1;transform:none}}
+.plg-x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--background);color:var(--muted-foreground);border:1px solid color-mix(in oklab,var(--foreground) 20%,transparent);box-shadow:0 2px 6px -2px rgba(0,0,0,.35);transition:color .15s,transform .12s}
+.plg-x:hover{color:var(--foreground)}
+.plg-x:active{transform:scale(.88)}
+.plg-x svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.plg-bar{padding-top:8px}
