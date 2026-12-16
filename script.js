@@ -138,23 +138,6 @@ fb:'<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M13.
 mail:'<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M4 5h16a2 2 0 0 1 2 2v.4l-10 6.2L2 7.4V7a2 2 0 0 1 2-2zm18 4.7V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.7l10 6.2z"/></svg>',
 sms:'<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9.5L5.6 21.4a.8.8 0 0 1-1.3-.6V18A3 3 0 0 1 2 15V6a3 3 0 0 1 3-3zm3 7.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
 dl:'<svg viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 20h14"/></svg>',pv:'<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>',nx:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'};
-function LGC(){return[BM[2],BM[1],BM[0]]}
-const SBG=[["#3a3a3f","#111114"],["#22c55e","#a7f3d0"],["#2563eb","#a855f7"]];
-function RR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function mkImg(i,title){return new Promise(res=>{const W=1200,H=630,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
-const g=c.createLinearGradient(0,0,W,H),bg=SBG[i]||SBG[0];g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
-const cw=760,ch=370,cx=(W-cw)/2,cy=(H-ch)/2;
-c.save();c.shadowColor="rgba(0,0,0,.4)";c.shadowBlur=50;c.shadowOffsetY=18;RR(c,cx,cy,cw,ch,48);c.fillStyle="#000";c.fill();c.restore();
-RR(c,cx,cy,cw,ch,48);c.strokeStyle="rgba(255,255,255,.14)";c.lineWidth=2;c.stroke();
-const im=new Image();im.onload=im.onerror=()=>{const L=130,tw=(()=>{c.font="800 96px Geist,system-ui,sans-serif";try{c.letterSpacing="8px"}catch(e){}return c.measureText("BEKKI").width})(),gap=30,x0=(W-(L+gap+tw))/2,y0=cy+60;
-c.save();RR(c,x0,y0,L,L,22);c.clip();try{c.drawImage(im,x0,y0,L,L)}catch(e){}c.restore();
-c.fillStyle="#fff";c.textBaseline="middle";c.textAlign="left";c.fillText("BEKKI",x0+L+gap,y0+L/2+4);
-c.font="500 38px Geist,system-ui,sans-serif";try{c.letterSpacing="0px"}catch(e){}c.fillStyle="rgba(255,255,255,.65)";c.textAlign="center";
-let t=String(title||"");while(t.length>1&&c.measureText(t).width>cw-80)t=t.slice(0,-1);if(t!==String(title||""))t=t.trimEnd()+"…";
-c.fillText(t,W/2,cy+ch-62);
-cv.toBlob(b=>res(b),"image/png")};
-im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(CATC(LGC()[i]?LGC()[i].c:LGC()[0].c))})}
-function DLB(b,n){const u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 const sid62=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);const c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";return Array.from(a,x=>c[x%62]).join("")};
 const SBT=async()=>"Bearer "+await(window.bekkiToken?window.bekkiToken():Promise.resolve(W));
 window.bekkiUnshare=async id=>{if(!id)return;try{await fetch(G+"/rest/v1/shared_chats?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{apikey:W,Authorization:await SBT()}})}catch(e){}};
@@ -184,14 +167,8 @@ window.bekkiUnshare&&c.sid&&window.bekkiUnshare(c.sid);c.shared=!0;c.sid=id;b();
 catch(e){TT(e.ok?e.message:"Gagal membuat tautan. Periksa koneksi lalu coba lagi.");gt.textContent="Buat tautan publik";paint()}};}
 function SH(c,sid){const old=document.getElementById("sh");old&&old.remove();
 const ti=c.title||"Percakapan",txt=ti+" - Bekki",et=encodeURIComponent(txt),bs=location.origin+location.pathname.replace(/index\.html$/,""),U=()=>sid?bs+"bagikan.html?id="+sid:bs+(ci?"s"+(ci+1)+"/":"")+"?"+encodeURIComponent(c.id),EU=()=>encodeURIComponent(U());
-const bgs=["linear-gradient(135deg,#3a3a3f,#111114)","linear-gradient(135deg,#22c55e,#a7f3d0)","linear-gradient(135deg,#2563eb,#a855f7)"];
-const slides=bgs.map((b,k)=>'<div class="sh-sl" style="background:'+b+'"><div class="sh-cd"><div class="sh-br"><span class="sh-lg">'+CATC(LGC()[k].c)+'</span><b>BEKKI</b></div><div class="sh-ct">'+ES(ti)+'</div></div></div>').join("");
 let ci=0;
-const shareImg=async fb=>{const bl=await mkImg(ci,ti),f=new File([bl],"bekki.png",{type:"image/png"}),d={files:[f],text:txt+"\n"+U()};
-if(navigator.canShare&&navigator.canShare(d)){try{await navigator.share(d)}catch(e){}return}
-let ok=!1;try{await navigator.clipboard.write([new ClipboardItem({"image/png":bl})]);ok=!0;TT("Gambar disalin, tempel di chat")}catch(e){}
-if(!ok){DLB(bl,"bekki.png");TT("Gambar disimpan")}
-fb&&window.open(fb,"_blank","noopener")};
+const shareImg=async()=>{try{await navigator.share({title:ti,text:txt,url:U()})}catch(e){}};
 const apps=[["WhatsApp",SHI.wa,"linear-gradient(145deg,#4ce27f,#14a44d)","#fff",()=>"https://wa.me/?text="+et+"%20"+EU()],
 ["Telegram",SHI.tg,"linear-gradient(145deg,#46bdf0,#1d8fd0)","#fff",()=>"https://t.me/share/url?url="+EU()+"&text="+et],
 ["Facebook",SHI.fb,"linear-gradient(145deg,#3b8bff,#0f56d6)","#fff",()=>"https://www.facebook.com/sharer/sharer.php?u="+EU()],
@@ -200,27 +177,16 @@ const apps=[["WhatsApp",SHI.wa,"linear-gradient(145deg,#4ce27f,#14a44d)","#fff",
 ["Pesan",SHI.sms,"linear-gradient(145deg,#4fdc72,#1fa63f)","#fff",()=>"sms:?&body="+et+"%20"+EU()]];
 if(navigator.share)apps.push(["Lainnya",SHI.more,"rgba(128,128,128,.22)","var(--foreground)",()=>shareImg("")]);
 const w=document.createElement("div");w.className="dk-back";w.id="sh";
-w.innerHTML='<div class="dk-sheet sh-sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="dk-grab" aria-hidden="true"><span></span></div><h3 id="shT" class="sh-h">Bagikan percakapan</h3><p class="sh-s">Siapa pun yang memiliki tautan dapat melihat pesan yang kamu pilih.</p><div class="sh-lk"><span class="sh-url">'+ES(U().replace(/^https?:\/\//,""))+'</span><button type="button" class="sh-cp">Salin</button></div><div class="sh-wrap"><button type="button" class="sh-nav l" aria-label="Sebelumnya">'+SHI.pv+'</button><div class="sh-car">'+slides+'</div><button type="button" class="sh-nav r" aria-label="Berikutnya">'+SHI.nx+'</button></div><div class="sh-dots"><i class="on"></i><i></i><i></i></div><div class="sh-line"></div><div class="sh-apps"></div></div>';
+w.innerHTML='<div class="dk-sheet sh-sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="dk-grab" aria-hidden="true"><span></span></div><h3 id="shT" class="sh-h">Bagikan percakapan</h3><p class="sh-s">Siapa pun yang memiliki tautan dapat melihat pesan yang kamu pilih.</p><div class="sh-lk"><span class="sh-url">'+ES(U().replace(/^https?:\/\//,""))+'</span><button type="button" class="sh-cp">Salin</button></div><div class="sh-line"></div><div class="sh-apps"></div></div>';
 document.body.appendChild(w);
 const cpb=w.querySelector(".sh-cp");const cpOk=()=>{cpb.textContent="Tersalin";cpb.classList.add("ok");TT("Tautan disalin");setTimeout(()=>{cpb.textContent="Salin";cpb.classList.remove("ok")},1800)};
 const cpOld=x=>{const a=document.createElement("textarea");a.value=x;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";w.appendChild(a);a.focus();a.select();a.setSelectionRange(0,x.length);let ok=!1;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok};
 cpb.onclick=()=>{const x=U();let d=!1;const f=()=>{if(d)return;d=!0;cpOld(x)?cpOk():prompt("Salin tautan ini:",x)};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(()=>{if(!d){d=!0;cpOk()}},f);return}}catch(e){}f()};
-const sh=w.querySelector(".dk-sheet"),car=w.querySelector(".sh-car"),dots=w.querySelectorAll(".sh-dots i"),ap=w.querySelector(".sh-apps");
+const sh=w.querySelector(".dk-sheet"),ap=w.querySelector(".sh-apps");
 let gone=!1;const cl=()=>{if(gone)return;gone=!0;document.removeEventListener("keydown",kd,!0);w.classList.add("out");sh.style.transition="transform .22s ease";sh.style.transform="translateY(105%)";setTimeout(()=>w.remove(),230)};
 function kd(e){e.key==="Escape"&&(e.stopPropagation(),cl())}document.addEventListener("keydown",kd,!0);
 apps.forEach(a=>{const x=document.createElement("button");x.type="button";x.className="sh-app";x.innerHTML='<span class="sh-ic" style="background:'+a[2]+';color:'+a[3]+'">'+a[1]+'</span><span>'+a[0]+'</span>';
 x.onclick=()=>{const r=typeof a[4]==="function"?a[4]():a[4];typeof r==="string"&&(/^https?:/.test(r)?window.open(r,"_blank","noopener"):location.href=r);cl()};ap.appendChild(x)});
-const slides0=bgs.length;
-const go=i=>{i=Math.max(0,Math.min(slides0-1,i));car.scrollTo({left:i*(car.firstChild.offsetWidth+12),behavior:"smooth"})};
-w.querySelector(".sh-nav.l").onclick=()=>go(ci-1);w.querySelector(".sh-nav.r").onclick=()=>go(ci+1);
-dots.forEach((d,k)=>{d.onclick=()=>go(k)});
-let dn=!1,sx=0,sl=0,lx=0;
-car.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;dn=!0;sx=lx=e.clientX;sl=car.scrollLeft;car.style.scrollSnapType="none";car.classList.add("drag");try{car.setPointerCapture(e.pointerId)}catch(x){}});
-car.addEventListener("pointermove",e=>{dn&&(lx=e.clientX,car.scrollLeft=sl-(e.clientX-sx))});
-const upd=()=>{if(!dn)return;dn=!1;car.classList.remove("drag");const sw=car.firstChild.offsetWidth+12,si=Math.round(sl/sw),d=lx-sx,i=d<-50?si+1:d>50?si-1:si;car.style.scrollSnapType="";go(i)};
-car.addEventListener("pointerup",upd);car.addEventListener("pointercancel",upd);
-document.addEventListener("keydown",function ka(e){if(!document.getElementById("sh")){document.removeEventListener("keydown",ka);return}if(e.key==="ArrowLeft")go(ci-1);else if(e.key==="ArrowRight")go(ci+1)});
-car.addEventListener("scroll",()=>{const i=Math.round(car.scrollLeft/(car.firstChild.offsetWidth+12));ci=i,dots.forEach((d,k)=>d.classList.toggle("on",k===i))},{passive:!0});
 w.onclick=e=>{e.target===w&&cl()};
 let y0=0,drag=!1,can=!1;const mv=y=>{const d=Math.max(0,y-y0);sh.style.transition="none";sh.style.transform="translateY("+d+"px)";return d};
 const fin=d=>{drag=!1;if(d>90)cl();else{sh.style.transition="transform .2s ease";sh.style.transform=""}};
