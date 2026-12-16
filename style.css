@@ -1367,3 +1367,36 @@ input,textarea{caret-color:var(--foreground)}
 .pd-panel .plg-ac{margin-top:0}
 .pd-note{margin:2px 4px 0;font-size:12.5px;line-height:1.5;color:var(--muted-foreground)}
 @media(min-width:760px){.plg-body{max-width:900px}}
+
+/* pilih pesan untuk dibagikan (halaman penuh) */
+.shp-pg{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--background);color:var(--foreground);animation:shpIn .18s ease}
+.shp-pg.out{opacity:0;transition:opacity .18s}
+@keyframes shpIn{from{opacity:0}to{opacity:1}}
+.shp-hd{flex:none;height:56px;display:flex;align-items:center;padding:0 clamp(16px,4vw,20px);border-bottom:1px solid color-mix(in oklab,var(--foreground) 10%,transparent);font-weight:600;font-size:16px}
+.shp-ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shp-sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.shp-in{max-width:860px;margin:0 auto;padding:12px clamp(12px,4vw,24px) 28px;display:flex;flex-direction:column;gap:6px}
+.shp-tn{display:flex;flex-direction:column;gap:10px;padding:12px 8px;border-radius:14px;cursor:pointer;outline:0;transition:background .15s}
+.shp-tn:hover,.shp-tn:focus-visible{background:color-mix(in oklab,var(--foreground) 4%,transparent)}
+.shp-tn[aria-checked=true]{background:color-mix(in oklab,var(--foreground) 6%,transparent)}
+.shp-r{display:flex;align-items:flex-start;gap:12px}
+.shp-r.u{flex-direction:row;align-items:center}.shp-r.u .shp-ck{margin-top:0}
+.shp-r.u .shp-m{margin-left:auto;max-width:min(78%,640px);padding:10px 16px;border-radius:20px;background:color-mix(in oklab,var(--foreground) 10%,transparent)}
+.shp-r.a .shp-m{flex:1;min-width:0;padding-top:1px}
+.shp-m{font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.shp-ck{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;display:grid;place-items:center;border:1.7px solid color-mix(in oklab,var(--foreground) 40%,transparent);transition:background .15s,border-color .15s}
+.shp-ck svg{width:15px;height:15px;fill:none;stroke:var(--background);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .12s}
+[aria-checked=true]>.shp-ck,[aria-checked=true] .shp-r .shp-ck{background:var(--foreground);border-color:var(--foreground)}
+[aria-checked=true]>.shp-ck svg,[aria-checked=true] .shp-r .shp-ck svg{opacity:1}
+.shp-bt{flex:none;border-top:1px solid color-mix(in oklab,var(--foreground) 12%,transparent);background:var(--background);padding:12px clamp(12px,4vw,24px) calc(12px + env(safe-area-inset-bottom))}
+.shp-bi{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.shp-all{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:var(--foreground);cursor:pointer}
+.shp-all .shp-ck{margin-top:0}
+.shp-n{font-size:14px;color:var(--muted-foreground);padding-left:14px;border-left:1px solid color-mix(in oklab,var(--foreground) 18%,transparent)}
+.shp-n b{color:var(--foreground)}
+.shp-bs{margin-left:auto;display:flex;gap:10px}
+.shp-cn,.shp-go{height:44px;padding:0 22px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.shp-cn{background:transparent;color:var(--foreground);border:1px solid color-mix(in oklab,var(--foreground) 25%,transparent)}
+.shp-go{background:var(--foreground);color:var(--background);border:0}
+.shp-go:disabled{opacity:.35;cursor:default}
+@media(max-width:560px){.shp-bi{gap:10px 12px}.shp-n{border:0;padding:0;margin-left:auto}.shp-bs{width:100%;margin:0}.shp-cn,.shp-go{flex:1}}
