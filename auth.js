@@ -20,6 +20,9 @@ try{sb.rpc("status_ban",{p_email:email}).then(function(r){clearTimeout(t);var d=
 var H=location.hash,M1=/[#&]bk_at=([^&]+)/.exec(H),M2=/[#&]bk_rt=([^&]+)/.exec(H),ready=Promise.resolve();
 var sb=window.supabase&&window.supabase.createClient?window.supabase.createClient(URL_,KEY):null;
 if(!sb){toLogin();return}
+/* login ditolak karena akun di-ban: Supabase mengembalikan error lewat alamat (? atau #) */
+try{var EQ=decodeURIComponent(((location.search||"")+"&"+(location.hash||"")).replace(/\+/g," "));
+if(/error_code=user_banned/i.test(EQ)||/error_description=[^&]*banned/i.test(EQ)){history.replaceState(null,"",location.pathname);toSuspended(lastEmail(),true);return}}catch(e){}
 window.bekkiSB=sb;var userOut=false;
 
 /* ===== simpan data per AKUN (server), bukan per browser ===== */
@@ -102,7 +105,10 @@ b.onclick=logout;foot.appendChild(b)}
 ready.then(function(){return sb.auth.getSession()}).then(function(r){
 if(!(r&&r.data&&r.data.session)){if(isBan(r&&r.error)){toSuspended(lastEmail(),true);return}toLogin();return}
 var uid=r.data.session.user.id;try{if(r.data.session.user.email)localStorage.setItem(EK,r.data.session.user.email)}catch(e){}
-return Promise.race([pullSync(uid),new Promise(function(x){setTimeout(function(){x(false)},4000)})]).then(function(rl){if(rl)return;devBeat();setInterval(devBeat,120000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")devBeat()});document.documentElement.classList.add("auth-ok");
+var em=r.data.session.user.email||"";
+return Promise.race([em?sb.rpc("status_ban",{p_email:em}).then(function(x){return !!(x&&x.data&&x.data[0])},function(){return false}):Promise.resolve(false),new Promise(function(x){setTimeout(function(){x(false)},2500)})]).then(function(banned){
+if(banned){toSuspended(em,true);return true}
+return Promise.race([pullSync(uid),new Promise(function(x){setTimeout(function(){x(false)},4000)})])}).then(function(rl){if(rl)return;devBeat();setInterval(devBeat,120000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")devBeat()});document.documentElement.classList.add("auth-ok");
 if(location.search.indexOf("code=")>-1)history.replaceState(null,"",location.pathname);else if(location.href.indexOf("#")>-1)history.replaceState(null,"",location.pathname+location.search);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()
 })}).catch(function(e){isBan(e)?toSuspended(lastEmail(),true):toLogin()});
