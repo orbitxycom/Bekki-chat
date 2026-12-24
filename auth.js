@@ -9,7 +9,7 @@ function isBan(e){return !!e&&(e.code==="user_banned"||/banned/i.test(e.message|
 function lastEmail(){try{return localStorage.getItem(EK)||""}catch(e){return""}}
 function toSuspended(email,force){
 var done=false;
-function go(a,p){if(done)return;done=true;clearLocal();var u=new URL(SUSP);u.searchParams.set("alasan",a||"ditangguhkan");if(p)u.searchParams.set("pulih",p);location.replace(u.toString())}
+function go(a,p){if(done)return;done=true;clearLocal();var u=new URL(SUSP);u.searchParams.set("alasan",a||"ditangguhkan");if(p)u.searchParams.set("pulih",p);if(email&&email.length<255)u.searchParams.set("email",email);location.replace(u.toString())}
 function no(){if(done)return;force?go():(done=true,toLogin())}
 var t=setTimeout(no,3000);
 if(!email){clearTimeout(t);no();return}
