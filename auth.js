@@ -3,13 +3,24 @@
 var URL_="https://adxyijyerblmosdzsbyp.supabase.co",KEY="sb_publishable_bCG2DJjBfLAMp2ME9Pe3cQ_jbPmlnnX";
 var LOGIN="https://orbitxy.com/";
 function toLogin(){location.replace(LOGIN)}
+/* akun ditangguhkan (banned): arahkan ke halaman Account-Suspended dengan alasan & tanggal pulih */
+var SUSP="https://orbitxy.com/Account-Suspended/",EK="bekki_last_email";
+function isBan(e){return !!e&&(e.code==="user_banned"||/banned/i.test(e.message||""))}
+function lastEmail(){try{return localStorage.getItem(EK)||""}catch(e){return""}}
+function toSuspended(email,force){
+var done=false;
+function go(a,p){if(done)return;done=true;clearLocal();var u=new URL(SUSP);u.searchParams.set("alasan",a||"ditangguhkan");if(p)u.searchParams.set("pulih",p);location.replace(u.toString())}
+function no(){if(done)return;force?go():(done=true,toLogin())}
+var t=setTimeout(no,3000);
+if(!email){clearTimeout(t);no();return}
+try{sb.rpc("status_ban",{p_email:email}).then(function(r){clearTimeout(t);var d=r&&r.data;d&&d[0]?go(d[0].alasan,d[0].sampai||""):no()},function(){clearTimeout(t);no()})}catch(e){clearTimeout(t);no()}}
 /* buang sisa tanda # di alamat (ditinggalkan library login setelah memproses sesi) */
 (function(){var n=0,iv=setInterval(function(){if(location.href.slice(-1)==="#")history.replaceState(null,"",location.pathname+location.search);if(++n>24)clearInterval(iv)},250)})();
 /* serah-terima sesi dari halaman login (orbitxy.com) lewat tanda di bagian # alamat */
 var H=location.hash,M1=/[#&]bk_at=([^&]+)/.exec(H),M2=/[#&]bk_rt=([^&]+)/.exec(H),ready=Promise.resolve();
 var sb=window.supabase&&window.supabase.createClient?window.supabase.createClient(URL_,KEY):null;
 if(!sb){toLogin();return}
-window.bekkiSB=sb;
+window.bekkiSB=sb;var userOut=false;
 
 /* ===== simpan data per AKUN (server), bukan per browser ===== */
 var SYNC=["bekki_riwayat_v2","bekki_proyek_v1","bekki_skills_v1","bekki_conn_v1","bekki_mem_v1","bekki_gi_v1","bekki_fb_v1","bekki_use_v1","bekki_av_v1","bekki_av_t","bekki_pref_v1"],UK="bekki_uid",syncOn=false,frozen=false,syncUid=null,syncTimer=null;
@@ -79,7 +90,7 @@ function clearLocal(){try{clearSyncLocal();[localStorage,sessionStorage].forEach
 window.bekkiLogout=function(scope){
 var done=false,t0=Promise.race([Promise.all([push(),devDel()]),new Promise(function(r){setTimeout(r,2000)})]);t0.then(function(){syncOn=false;go(scope)});};
 function go(scope){
-var done=false;function fin(){if(done)return;done=true;try{sb.auth.signOut({scope:"local"}).catch(function(){})}catch(e){}clearLocal();toLogin()}
+userOut=true;var done=false;function fin(){if(done)return;done=true;try{sb.auth.signOut({scope:"local"}).catch(function(){})}catch(e){}clearLocal();toLogin()}
 var t=setTimeout(fin,scope==="global"?3500:1500);
 try{sb.auth.signOut({scope:scope==="global"?"global":"local"}).then(function(){clearTimeout(t);fin()},function(){clearTimeout(t);fin()})}catch(e){clearTimeout(t);fin()}}
 function logout(){window.bekkiLogout("local")}
@@ -89,12 +100,12 @@ var b=document.createElement("button");b.className="new-chat";b.id="logoutBtn";b
 b.innerHTML='<svg viewBox="0 0 24 24" style="font-size:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar';
 b.onclick=logout;foot.appendChild(b)}
 ready.then(function(){return sb.auth.getSession()}).then(function(r){
-if(!(r&&r.data&&r.data.session)){toLogin();return}
-var uid=r.data.session.user.id;
+if(!(r&&r.data&&r.data.session)){if(isBan(r&&r.error)){toSuspended(lastEmail(),true);return}toLogin();return}
+var uid=r.data.session.user.id;try{if(r.data.session.user.email)localStorage.setItem(EK,r.data.session.user.email)}catch(e){}
 return Promise.race([pullSync(uid),new Promise(function(x){setTimeout(function(){x(false)},4000)})]).then(function(rl){if(rl)return;devBeat();setInterval(devBeat,120000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")devBeat()});document.documentElement.classList.add("auth-ok");
 if(location.search.indexOf("code=")>-1)history.replaceState(null,"",location.pathname);else if(location.href.indexOf("#")>-1)history.replaceState(null,"",location.pathname+location.search);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()
-})}).catch(toLogin);
-sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT")toLogin()});
+})}).catch(function(e){isBan(e)?toSuspended(lastEmail(),true):toLogin()});
+sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"&&!userOut)toSuspended(lastEmail(),false)});
 setTimeout(function(){if(!document.documentElement.classList.contains("auth-ok"))toLogin()},8000);
 })();
