@@ -1422,3 +1422,4 @@ html .pf-sidebar-card::after,html .sidebar:not(.closed) .pf-card::after{content:
 #toggle svg,header #toggle2 svg{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html #pfMenu #pfOut:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
 html #pfMenu #pfOut:hover>svg:first-child{background:none;color:var(--foreground)}
+#sbSearch svg{font-size:20px!important;stroke-width:1.7;stroke-linecap:round}
