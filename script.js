@@ -381,7 +381,7 @@ if(p.tone&&TI[p.tone])o+="[Nada jawaban]\n"+TI[p.tone]+"\n\n";
 if(p.ins&&p.ins.trim())o+="[Instruksi proyek \u201C"+p.name+"\u201D]\n"+p.ins.trim()+"\n\n";
 if(p.ctx!==!1){const cur=window.bekkiCur&&window.bekkiCur();const l=(window.bekkiChats?window.bekkiChats():[]).filter(c=>c.pid===p.id&&c.id!==cur&&c.msgs&&c.msgs.length).sort((x,y)=>(y.u||0)-(x.u||0)).slice(0,5).map(c=>{const f=c.msgs.find(m=>m.role==="user");return"- "+c.title+(f?": "+String(f.content).replace(/\s+/g," ").slice(0,120):"")});if(l.length)o+="[Obrolan lain di proyek ini]\n"+l.join("\n")+"\n\n"}
 return o?o+"[Pesan pengguna]\n":""};
-const SVG='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
+const SVG='<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M9 4.5v15"/></svg>';
 const dt=u=>{if(!u)return"";const d=new Date(u),n=new Date();if(d.toDateString()===n.toDateString())return"Hari ini";return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})};
 function open(id){const a=API();if(!a||!a.get().some(p=>p.id===id))return;close();cur=id;window.bekkiPrjPage=id;let tab=0;
 if(matchMedia("(max-width:768px)").matches&&SB)SB.classList.add("closed");
@@ -513,7 +513,7 @@ let pg=null;function closeP(){pg&&(pg.remove(),pg=null)}
 const o1=window.bekkiOpen,o2=window.bekkiNew,o3=window.bekkiPrjOpen;
 window.bekkiOpen=t=>{closeP();setActive(null);return o1(t)};window.bekkiNew=()=>{closeP();setActive(null);return o2()};window.bekkiPrjOpen=id=>{closeP();o3&&o3(id)};
 [$("newChat"),$("hist")].forEach(x=>x&&x.addEventListener("click",e=>{if(x.id==="newChat"||e.target.closest(".hist-item")){closeP();setActive(null)}},!0));
-const SVG='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
+const SVG='<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M9 4.5v15"/></svg>';
 window.bekkiSkClose=closeP;function openP(){window.bekkiPrjClose&&window.bekkiPrjClose();window.bekkiCnClose&&window.bekkiCnClose();window.bekkiMmClose&&window.bekkiMmClose();window.bekkiGiClose&&window.bekkiGiClose();closeP();if(matchMedia("(max-width:768px)").matches&&SB)SB.classList.add("closed");
 pg=el("div","pj");pg.id="skPage";
 const top=el("div","pj-top"),tg=el("button","icon-btn");tg.type="button";tg.setAttribute("aria-label","Sidebar");tg.style.color="var(--foreground)";tg.innerHTML=SVG;tg.onclick=e=>{e.stopPropagation();SB&&SB.classList.toggle("closed")};top.appendChild(tg);
@@ -568,7 +568,7 @@ let pg=null;function closeP(){pg&&(pg.remove(),pg=null)}window.bekkiCnClose=clos
 const o1=window.bekkiOpen,o2=window.bekkiNew,o3=window.bekkiPrjOpen,o4=window.bekkiSkills;
 window.bekkiOpen=t=>{closeP();return o1(t)};window.bekkiNew=()=>{closeP();return o2()};window.bekkiPrjOpen=id=>{closeP();o3&&o3(id)};window.bekkiSkills=()=>{closeP();o4&&o4()};
 [$("newChat"),$("hist")].forEach(x=>x&&x.addEventListener("click",e=>{(x.id==="newChat"||e.target.closest(".hist-item"))&&closeP()},!0));
-const SVG='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
+const SVG='<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M9 4.5v15"/></svg>';
 const fmt=n=>n.toLocaleString("id-ID"),LD=new Set();
 function openP(){window.bekkiPrjClose&&window.bekkiPrjClose();window.bekkiSkClose&&window.bekkiSkClose();window.bekkiMmClose&&window.bekkiMmClose();window.bekkiGiClose&&window.bekkiGiClose();closeP();if(matchMedia("(max-width:768px)").matches&&SB)SB.classList.add("closed");
 pg=el("div","pj");pg.id="cnPage";
@@ -639,7 +639,7 @@ let pg=null;function closeP(){pg&&(pg.remove(),pg=null)}window.bekkiMmClose=clos
 const o1=window.bekkiOpen,o2=window.bekkiNew,o3=window.bekkiPrjOpen,o4=window.bekkiSkills;
 window.bekkiOpen=t=>{closeP();return o1(t)};window.bekkiNew=()=>{closeP();return o2()};window.bekkiPrjOpen=id=>{closeP();o3&&o3(id)};window.bekkiSkills=()=>{closeP();o4&&o4()};
 [$("newChat"),$("hist")].forEach(x=>x&&x.addEventListener("click",e=>{(x.id==="newChat"||e.target.closest(".hist-item"))&&closeP()},!0));
-const SVG='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
+const SVG='<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M9 4.5v15"/></svg>';
 const dts=u=>u?new Date(u).toLocaleDateString("id-ID",{day:"numeric",month:"short"}):"";
 function skel(ls,n){ls.textContent="";ls.setAttribute("aria-busy","true");const b=(st,c)=>{const i=document.createElement("i");i.className="sh-b "+(c||"");i.style.cssText=st;return i};for(let k=0;k<n;k++){const c=el("div","sk-card sh-card");c.setAttribute("aria-hidden","true");const bt=el("div","sk-btns");bt.append(b("width:64px;height:36px;border-radius:10px"),b("width:64px;height:36px;border-radius:10px"));c.append(b("width:92%;height:13px"),b("width:"+(40+(k*17)%40)+"%;height:13px;margin-top:9px"),bt);ls.appendChild(c)}}
 function openP(){window.bekkiPrjClose&&window.bekkiPrjClose();window.bekkiSkClose&&window.bekkiSkClose();window.bekkiCnClose&&window.bekkiCnClose();window.bekkiGiClose&&window.bekkiGiClose();closeP();if(matchMedia("(max-width:768px)").matches&&SB)SB.classList.add("closed");
@@ -682,7 +682,7 @@ let pg=null;function closeP(){pg&&(pg.remove(),pg=null)}window.bekkiGiClose=clos
 const o1=window.bekkiOpen,o2=window.bekkiNew,o3=window.bekkiPrjOpen,o4=window.bekkiSkills;
 window.bekkiOpen=t=>{closeP();return o1(t)};window.bekkiNew=()=>{closeP();return o2()};window.bekkiPrjOpen=id=>{closeP();o3&&o3(id)};window.bekkiSkills=()=>{closeP();o4&&o4()};
 [$("newChat"),$("hist")].forEach(x=>x&&x.addEventListener("click",e=>{(x.id==="newChat"||e.target.closest(".hist-item"))&&closeP()},!0));
-const SVG='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>';
+const SVG='<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M9 4.5v15"/></svg>';
 const IC='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="1.6"/></svg>';
 function openP(){window.bekkiPrjClose&&window.bekkiPrjClose();window.bekkiSkClose&&window.bekkiSkClose();window.bekkiCnClose&&window.bekkiCnClose();window.bekkiMmClose&&window.bekkiMmClose();closeP();if(matchMedia("(max-width:768px)").matches&&SB)SB.classList.add("closed");
 pg=el("div","pj");pg.id="giPage";let tone=G.tone;
