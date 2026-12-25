@@ -1406,7 +1406,6 @@ html:not(.dark) .sidebar:not(.closed) .hist-item.active{background:color-mix(in 
 .sidebar:not(.closed) .hist-label{font-size:13px;padding:12px 16px 6px}
 html #pfMenu.pf-menu{background:color-mix(in oklab,var(--foreground) 16%,var(--background));border:0;border-radius:18px;padding:8px;box-shadow:0 14px 40px -8px rgba(0,0,0,.55)}
 html:not(.dark) #pfMenu.pf-menu{background:var(--background);border:1px solid color-mix(in oklab,var(--foreground) 9%,transparent);box-shadow:0 14px 36px -10px rgba(0,0,0,.22)}
-html #pfMenu .pf-head,html #pfMenu .pf-head+.pf-sep{display:none}
 html #pfMenu .pf-item{height:50px;gap:16px;padding:0 14px;font-size:16px;border-radius:12px}
 html #pfMenu .pf-item>svg:first-child{width:24px;height:24px;padding:0;border-radius:0;background:none;font-size:24px;opacity:.92;transform:none}
 html #pfMenu .pf-item:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
