@@ -15,24 +15,16 @@ var CSS=".sb-foot{position:relative}"
 +".pf-menu{position:fixed;overflow-y:auto;background:var(--popover);color:var(--popover-foreground);border:1px solid color-mix(in oklab,var(--border) 80%,transparent);border-radius:16px;padding:8px;box-shadow:var(--shadow-float);z-index:80;animation:pf-in .16s var(--ease-spring) both}"
 +".pf-menu[hidden]{display:none}"
 +"@keyframes pf-in{0%{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}"
-+".pf-head{display:flex;align-items:center;gap:12px;padding:8px}"
-+".pf-head .pf-av{width:44px;height:44px;border-radius:12px;font-size:15px}"
-+".pf-head .pf-name{font-size:15px;font-weight:600}"
-+".pf-sep{height:1px;background:color-mix(in oklab,var(--border) 80%,transparent);margin:6px 4px}"
 +".pf-item{display:flex;align-items:center;gap:12px;width:100%;height:42px;padding:0 10px;border-radius:10px;font-size:14px;color:var(--foreground);text-align:left;transition:background .15s}"
 +".pf-item:hover{background:var(--sidebar-accent)}"
 +".ib-badge{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--foreground);color:var(--background);font-size:12px;font-weight:700;display:inline-grid;place-items:center;line-height:1}.pf-item .ib-badge{margin-left:auto}.ib-badge[hidden]{display:none}"
 +".pf-item svg{font-size:18px;opacity:.85;flex:none}"
 +".pf-item .pf-r{margin-left:auto;font-size:13px;color:var(--muted-foreground)}"
 +".pf-item .pf-chev{margin-left:auto;font-size:16px;opacity:.6}"
-+".pf-modes{display:flex;gap:6px;padding:6px 8px 2px}"
 +".pf-mode{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid transparent;color:var(--foreground);transition:background .15s}"
 +".pf-mode svg{font-size:18px}"
 +".pf-mode:hover{background:var(--sidebar-accent)}"
 +".pf-mode[aria-pressed=true]{border-color:color-mix(in oklab,var(--foreground) 35%,transparent);background:var(--sidebar-accent)}"
-+".pf-foot{padding:8px 10px 4px;font-size:13px;color:var(--muted-foreground);display:flex;flex-direction:column;gap:6px}"
-+".pf-foot a{color:var(--muted-foreground);text-decoration:none;cursor:pointer}"
-+".pf-foot a:hover{color:var(--foreground);text-decoration:underline}"
 +".pf-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:10px;font-size:13px;z-index:60;animation:fade-up .2s var(--ease-spring) both}";
 var I={
 mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>',
@@ -55,32 +47,19 @@ var st=document.createElement("style");st.textContent=CSS;document.head.appendCh
 var card=document.createElement("button");card.className="pf-card";card.id="pfCard";card.type="button";card.setAttribute("aria-haspopup","menu");card.setAttribute("aria-expanded","false");
 card.innerHTML='<span class="pf-av" id="pfAv">?</span><span class="pf-txt"><span class="pf-name" id="pfName">Akun saya</span><span class="pf-sub" id="pfSub">Akun saya</span></span>';
 var menu=document.createElement("div");menu.className="pf-menu";menu.id="pfMenu";menu.hidden=true;menu.setAttribute("role","menu");
-menu.innerHTML='<div class="pf-head"><span class="pf-av" id="pfAv2">?</span><span class="pf-txt"><span class="pf-name" id="pfName2"></span><span class="pf-sub" id="pfMail"></span></span></div>'
-+'<div class="pf-sep"></div>'
-+item("pfSettings",I.gear,"Settings")
-+item("pfSecurity",I.lock,"Security &amp; Access")
-+item("pfLimits",I.up,"Tingkatkan paket")
-+item("pfInbox",I.mail,"Inbox",'<span class="ib-badge" id="pfIbB" hidden></span>')
-+item("pfOut",I.out,"Log out")
-+'<div class="pf-sep"></div>'
-+'<div class="pf-modes" role="group" aria-label="Tema">'
-+'<button class="pf-mode" data-m="light" type="button" aria-label="Terang" aria-pressed="false">'+I.sun+'</button>'
-+'<button class="pf-mode" data-m="dark" type="button" aria-label="Gelap" aria-pressed="false">'+I.moon+'</button>'
-+'<button class="pf-mode" data-m="system" type="button" aria-label="Ikuti sistem" aria-pressed="false">'+I.pc+'</button></div>'
-+'<div class="pf-foot"><span>'+APP+' ©'+new Date().getFullYear()+'</span><span><a id="pfTerms">Terms</a> · <a id="pfPrivacy">Privacy policy</a></span></div>';
+menu.innerHTML=item("pfSettings",I.gear,"Settings",'<span class="ib-badge" id="pfIbB" hidden></span>')+item("pfOut",I.out,"Log out");
 document.body.appendChild(menu);foot.appendChild(card);
 
 function mode(){try{var n=localStorage.getItem("bekki_tema");return n==="dark"||n==="light"||n==="system"?n:"dark"}catch(e){return "dark"}}
 function dark(){return document.documentElement.classList.contains("dark")}
-function mark(){var m=mode();Array.prototype.forEach.call(menu.querySelectorAll(".pf-mode"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===m))})}
 function setTheme(m){
 try{localStorage.setItem("bekki_tema",m)}catch(e){}
-document.documentElement.classList.toggle("dark",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches));mark()}
+document.documentElement.classList.toggle("dark",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(mode()==="system")setTheme("system")})}catch(e){}
-(function(){var m=mode();document.documentElement.classList.toggle("dark",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches));mark()})();
+(function(){var m=mode();document.documentElement.classList.toggle("dark",m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))})();
 function toast(t){var o=document.querySelector(".pf-toast");if(o)o.remove();var e=document.createElement("div");e.className="pf-toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2200)}
 function pos(){var r=card.getBoundingClientRect();if(r.width<120){menu.style.width=Math.min(280,innerWidth-16)+"px";menu.style.left=Math.max(8,Math.min(r.right+8,innerWidth-Math.min(280,innerWidth-16)-8))+"px";menu.style.bottom=Math.max(8,innerHeight-r.bottom)+"px";menu.style.maxHeight=Math.max(200,innerHeight-16)+"px";return}var w=Math.min(r.width,innerWidth-16),l=Math.max(8,Math.min(r.left,innerWidth-w-8));menu.style.width=w+"px";menu.style.left=l+"px";menu.style.bottom=(innerHeight-r.top+8)+"px";menu.style.maxHeight=Math.max(200,r.top-16)+"px"}
-function buka(){mark();menu.hidden=false;pos();card.setAttribute("aria-expanded","true")}
+function buka(){menu.hidden=false;pos();card.setAttribute("aria-expanded","true")}
 addEventListener("resize",function(){if(!menu.hidden)pos()});
 function tutup(){menu.hidden=true;card.setAttribute("aria-expanded","false")}
 var PK=null,PKS=false;
@@ -122,13 +101,7 @@ function go(k){tutup();if(k==="upgrade"){pktOpen();return}var u=LINKS[k];if(!u){
 card.onclick=function(e){e.stopPropagation();menu.hidden?buka():tutup()};
 document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))tutup()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")tutup()});
-Array.prototype.forEach.call(menu.querySelectorAll(".pf-mode"),function(b){b.onclick=function(){setTheme(b.getAttribute("data-m"))}});
 $("pfSettings").onclick=function(){go("settings")};
-$("pfSecurity").onclick=function(){go("security")};
-$("pfLimits").onclick=function(){go("upgrade")};
-$("pfInbox").onclick=function(){tutup();stOpen("inbox")};
-$("pfTerms").onclick=function(){go("terms")};
-$("pfPrivacy").onclick=function(){go("privacy")};
 $("pfOut").onclick=function(){tutup();var sb=window.bekkiSB;(window.bekkiLogout?window.bekkiLogout("local"):location.replace("https://orbitxy.com/"))};
 
 function optStep(g,u,c){
@@ -198,8 +171,8 @@ var m=(u&&u.user_metadata)||{},mail=(u&&u.email)||"";
 var nama=m.full_name||((m.first_name||m.last_name)?((m.first_name||"")+" "+(m.last_name||"")).trim():"")||m.name||(mail?mail.split("@")[0]:"Akun saya");try{var fn=String(nama||"").trim().split(/\s+/)[0]||"";if(fn&&fn!=="Akun"){window.bekkiName=fn;window.bekkiGreet&&window.bekkiGreet()}}catch(e){}
 var w=String(nama).replace(/[._-]+/g," ").trim().split(/\s+/);
 var ini=(w.length>1?w[0][0]+w[1][0]:String(nama).replace(/[^A-Za-z0-9]/g,"").slice(0,2)||"?").toUpperCase();
-var foto=m.avatar_url||m.picture||"";setTimeout(applyAv,0);window.addEventListener("bekki-av",function(){applyAv()});if(!/^https:\/\//i.test(foto))foto="";["pfAv","pfAv2"].forEach(function(id){var e=$(id);e.textContent=ini;e.style.backgroundImage=foto?"url(\""+foto.replace(/["\\()\s]/g,encodeURIComponent)+"\")":"";e.style.backgroundSize="cover";e.style.backgroundPosition="center";e.style.color=foto?"transparent":""});
-$("pfName").textContent=nama;$("pfName2").textContent=nama;$("pfMail").textContent=mail;
+var foto=m.avatar_url||m.picture||"";setTimeout(applyAv,0);window.addEventListener("bekki-av",function(){applyAv()});if(!/^https:\/\//i.test(foto))foto="";["pfAv"].forEach(function(id){var e=$(id);e.textContent=ini;e.style.backgroundImage=foto?"url(\""+foto.replace(/["\\()\s]/g,encodeURIComponent)+"\")":"";e.style.backgroundSize="cover";e.style.backgroundPosition="center";e.style.color=foto?"transparent":""});
+$("pfName").textContent=nama;
 $("pfSub").textContent=mail||"Akun saya"}
 /* ===== Jendela Settings ===== */
 var SCSS=".st-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;display:flex;align-items:center;justify-content:center;padding:12px;animation:fade-up .18s var(--ease-spring) both}"
@@ -466,7 +439,7 @@ return '<div class="st-card us-card'+(full?" us-still":"")+'"><div class="st-in"
 +'<div class="us-tiles"><div><small>Hari ini</small><b>'+today+'</b></div><div><small>7 hari</small><b>'+sum7+'</b></div><div><small>Rata-rata/hari</small><b>'+(tot/n).toFixed(1).replace(/\.0$/,"")+'</b></div><div><small>Tertinggi</small><b>'+mx+'</b></div></div>'
 +'<p class="us-note">Dihitung dari pesan yang kamu kirim di akun ini selama 14 hari terakhir. Batas harian hanya sebagai panduan.</p></div></div>'}
 function applyAv(){var a="";try{a=localStorage.getItem("bekki_av_v1")||""}catch(e){}if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(a))return;
-Array.prototype.forEach.call(document.querySelectorAll("#pfAv,#pfAv2,.st-who .pf-av,.st-big"),function(e){e.style.backgroundImage='url("'+a+'")';e.style.backgroundSize="cover";e.style.backgroundPosition="center";e.style.color="transparent"})}
+Array.prototype.forEach.call(document.querySelectorAll("#pfAv,.st-who .pf-av,.st-big"),function(e){e.style.backgroundImage='url("'+a+'")';e.style.backgroundSize="cover";e.style.backgroundPosition="center";e.style.color="transparent"})}
 var CL=[["def","Bawaan","var(--secondary)",null],["inv","Hitam / Putih","var(--foreground)","var(--background)"],["blue","Biru","linear-gradient(135deg,#3b82f6,#2563eb)","#fff"],["violet","Ungu","linear-gradient(135deg,#8b5cf6,#6d28d9)","#fff"],["pink","Pink","linear-gradient(135deg,#f472b6,#db2777)","#fff"]];
 var FSZ=[["s","Kecil",.9],["m","Normal",1],["l","Besar",1.14],["xl","Sangat besar",1.3]];
 function getPref(){try{var o=JSON.parse(localStorage.getItem("bekki_pref_v1")||"{}")||{};return{c:o.c||"def",s:o.s||"m",l:o.l||"",ib:Array.isArray(o.ib)?o.ib:[]}}catch(e){return{c:"def",s:"m",l:"",ib:[]}}}
@@ -657,7 +630,6 @@ back.querySelector("#stWho").textContent=full||stUser.email||"Akun saya";back.qu
 fill(null);
 if(sb)sb.auth.getSession().then(function(r){if(stEl===back)fill(r&&r.data&&r.data.session?r.data.session.user:null)}).catch(function(){})}
 $("pfSettings").onclick=function(){stOpen("profile")};
-$("pfSecurity").onclick=function(){stOpen("sec")};
 var pm=/^\?([^=&]{3,})=([a-z0-9]{12,})$/i.exec(location.search);if(pm&&pm[1]!=="c")setTimeout(function(){pktOpen(pm[2])},0);
 var pb=document.getElementById("pkBack");if(pb)pb.onclick=function(){pktClose()};
 var sb=window.bekkiSB;
