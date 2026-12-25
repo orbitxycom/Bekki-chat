@@ -847,7 +847,7 @@ const rail=w.querySelector(".bk-nv-r"),list=w.querySelector(".bk-nv-l"),nb=w.que
 const go=e=>{const c=ch.getBoundingClientRect(),t=e.getBoundingClientRect().top-c.top+ch.scrollTop-76;ch.scrollTo({top:Math.max(0,t)})};
 function build(){us=[...inn.querySelectorAll(":scope > .msg.user")];rail.textContent="";list.textContent="";ds=[];its=[];map=[];cur=-1;
 if(!mq.matches||us.length<2){w.hidden=!0;return}w.hidden=!1;
-const n=us.length,m=Math.min(n,14);for(let i=0;i<m;i++){const k=m===1?0:Math.round(i*(n-1)/(m-1));map.push(k);const d=document.createElement("i");d.className="bk-nv-d";rail.appendChild(d);ds.push(d)}
+const n=us.length,m=Math.min(n,5);for(let i=0;i<m;i++){const k=m===1?0:Math.round(i*(n-1)/(m-1));map.push(k);const d=document.createElement("i");d.className="bk-nv-d";rail.appendChild(d);ds.push(d)}
 us.forEach((e,i)=>{const b=e.querySelector(".bubble"),t=((b?b.textContent:e.textContent)||"").replace(/\s+/g," ").trim()||"…",it=document.createElement("button");it.type="button";it.className="bk-nv-i";it.textContent=t.slice(0,90);it.title=t;it.onclick=()=>go(e);list.appendChild(it);its.push(it)});
 nb.lastChild.textContent=(nc.textContent||"Chat baru").trim();upd()}
 function upd(){if(w.hidden||!us.length)return;const c=ch.getBoundingClientRect(),lim=c.top+c.height*.35;let a=0;us.forEach((e,i)=>{if(e.getBoundingClientRect().top<=lim)a=i});if(ch.scrollTop+ch.clientHeight>=ch.scrollHeight-6)a=us.length-1;
