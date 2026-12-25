@@ -1414,3 +1414,11 @@ html #pfMenu #pfOut,html #pfMenu #pfOut>svg:first-child{color:var(--foreground);
 html .pf-card{border-radius:16px;background:color-mix(in oklab,var(--foreground) 7%,var(--sidebar))}
 html .pf-card .pf-av{border-radius:50%}
 html .pf-sidebar-card::after,html .sidebar:not(.closed) .pf-card::after{content:"···";margin-left:auto;font-size:22px;font-weight:700;line-height:.5;letter-spacing:1px;opacity:.7;padding-bottom:6px}
+
+/* ikon sidebar: tertutup = garis pemisah penuh, terbuka = batang pendek */
+#toggle .sb-b,header #toggle2 .sb-b{display:none}
+.sidebar:not(.closed) #toggle .sb-d{display:none}
+.sidebar:not(.closed) #toggle .sb-b{display:block}
+#toggle svg,header #toggle2 svg{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html #pfMenu #pfOut:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
+html #pfMenu #pfOut:hover>svg:first-child{background:none;color:var(--foreground)}
