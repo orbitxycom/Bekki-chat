@@ -1388,7 +1388,7 @@ html:has(#sidebar:not(.closed)) header #toggle2{display:none!important}
 .app{position:relative;overflow:hidden;background:var(--sidebar)}
 .sidebar{position:fixed;left:0;top:0;bottom:0;height:auto;width:var(--sbw);margin-left:0!important;z-index:1;box-shadow:none!important;visibility:visible;opacity:1;transform:none;transition:opacity .28s ease,transform .38s cubic-bezier(.22,1,.36,1)}
 .sidebar.closed{visibility:hidden;opacity:0;transform:translateX(-14%);pointer-events:none;transition:opacity .28s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility 0s linear .38s}
-.main{position:relative;z-index:2;transform-origin:100% 50%;transition:transform .38s cubic-bezier(.22,1,.36,1),border-radius .38s,box-shadow .38s}
+.main{position:relative;z-index:2;transform-origin:100% 50%;backface-visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),border-radius .38s,box-shadow .38s}
 .sidebar:not(.closed)+.main{transform:translateX(var(--sbw)) scale(.95);border-radius:28px 0 0 28px;box-shadow:-10px 0 26px -14px rgba(0,0,0,.18);overflow:hidden}
 html.dark .sidebar:not(.closed)+.main{box-shadow:-10px 0 26px -14px rgba(0,0,0,.55)}
 .sidebar:not(.closed)+.main>*{pointer-events:none}
