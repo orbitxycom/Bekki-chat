@@ -24,8 +24,7 @@ var CSS=".sb-foot{position:relative}"
 +".pf-mode{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid transparent;color:var(--foreground);transition:background .15s}"
 +".pf-mode svg{font-size:18px}"
 +".pf-mode:hover{background:var(--sidebar-accent)}"
-+".pf-mode[aria-pressed=true]{border-color:color-mix(in oklab,var(--foreground) 35%,transparent);background:var(--sidebar-accent)}"
-+".pf-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:10px;font-size:13px;z-index:60;animation:fade-up .2s var(--ease-spring) both}";
++".pf-mode[aria-pressed=true]{border-color:color-mix(in oklab,var(--foreground) 35%,transparent);background:var(--sidebar-accent)}";
 var I={
 mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>',
 bug:'<svg viewBox="0 0 24 24"><path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>',
@@ -1030,4 +1029,17 @@ st.textContent=L<0?"":".msg .bubble{unicode-bidi:plaintext;text-align:start}"+(L
 window.bkLang=function(){L=curL();if(L>=0)hadL=true;document.documentElement.lang=L>=0?Z[L]:"id";sty();run()};
 new MutationObserver(function(ms){if(busy)return;if(L<0&&!hadL)return;for(var i=0;i<ms.length;i++){var t=ms[i].target,el=t.nodeType===1?t:t.parentElement;if(el&&el.closest&&el.closest(".chat-inner .bubble"))continue;sch();return}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
 window.bkLang();
+})();
+;(function(){
+var box=null,IC={success:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></svg>',error:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',warning:'<svg viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></svg>',info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'};
+function kind(t){if(/gagal|error|tidak bisa|periksa|salah|ditolak|terlambat|failed/i.test(t))return"error";if(/belum|harap|pilih dulu|kosong|minimal|maksimal|batas|limit/i.test(t))return"warning";if(/tersalin|disalin|terhubung|tersimpan|disimpan|dihapus|diperbarui|dibuat|berhasil|terima kasih|dikirim|ditambah|diputuskan|kembali|aktif|copied|saved|deleted/i.test(t))return"success";return"info"}
+function host(){if(box&&box.isConnected)return box;box=document.createElement("div");box.id="bkToasts";box.setAttribute("aria-live","polite");document.body.appendChild(box);return box}
+function show(text){text=String(text||"").trim();if(!text)return;var h=host(),i,o;for(i=0;i<h.children.length;i++){o=h.children[i];if(o.dataset.t===text&&!o.classList.contains("bye")){clearTimeout(o._tm);o._tm=setTimeout(o._bye,2800);return}}
+var k=kind(text),e=document.createElement("div");e.className="bk-tst";e.dataset.kind=k;e.dataset.t=text;e.setAttribute("role","status");
+e.innerHTML='<i class="bk-tst-i" aria-hidden="true">'+IC[k]+'</i><div class="bk-tst-t"></div><button class="bk-tst-x" type="button" aria-label="Tutup">\u00d7</button>';
+e.querySelector(".bk-tst-t").textContent=text;
+function bye(){if(e.classList.contains("bye"))return;e.classList.add("bye");setTimeout(function(){e.remove()},320)}
+e._bye=bye;e.querySelector(".bk-tst-x").onclick=bye;h.insertBefore(e,h.firstChild);while(h.children.length>3)h.lastChild.remove();e._tm=setTimeout(bye,2800)}
+function go(){new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&/(^|\s)(at-toast|tt-toast|pf-toast)(\s|$)/.test(n.className))show(n.textContent)})})}).observe(document.body,{childList:true})}
+if(document.body)go();else document.addEventListener("DOMContentLoaded",go)
 })();
