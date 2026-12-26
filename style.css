@@ -1375,6 +1375,9 @@ html:not(.dark) .bk-tst{background:#fff;color:#17181a;box-shadow:0 0 0 1px rgba(
 
 /* animasi berpikir: bola titik kecil berputar + teks (kanvas digambar di script.js; tetap jalan walau HP mematikan animasi) */
 .orb-w{display:inline-flex;align-items:center;gap:8px;color:var(--foreground);vertical-align:middle}
-.orb{width:28px;height:28px;display:block;flex:none;color:var(--foreground)}
+.orb{width:24px;height:24px;display:block;flex:none;color:var(--foreground)}
 .shimmer-text{background:linear-gradient(90deg,var(--muted-foreground) 40%,var(--foreground) 50%,var(--muted-foreground) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 2s linear infinite;font-size:13px}
 @keyframes shimmer{0%{background-position:-200% 0}to{background-position:200% 0}}
+
+/* sidebar sedang terbuka: tombol sidebar di header chat disembunyikan (tombolnya sudah ada di dalam sidebar) */
+html:has(#sidebar:not(.closed)) header #toggle2{display:none!important}
