@@ -1423,3 +1423,13 @@ html .pf-sidebar-card::after,html .sidebar:not(.closed) .pf-card::after{content:
 html #pfMenu #pfOut:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
 html #pfMenu #pfOut:hover>svg:first-child{background:none;color:var(--foreground)}
 #sbSearch svg{font-size:20px!important;stroke-width:1.7;stroke-linecap:round}
+
+/* Kotak chat dua baris: teks di atas, tombol + kiri & kirim kanan (tanpa kaca) */
+html .main .composer,html .main.home .composer{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"inp inp inp" "plus mdl send";align-items:center;gap:6px 8px;padding:10px 12px 10px 14px;border-radius:26px;min-height:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html .main .composer .att-tray{grid-area:auto;grid-column:1/-1;order:0}
+html .main .composer textarea,html .main.home .composer textarea{grid-column:1/-1;grid-row:2;width:100%;min-height:48px;max-height:180px;padding:6px 4px 2px;font-size:15px}
+html .main .composer .c-foot,html .main .composer .c-left{display:contents}
+html .main .composer .plus{grid-row:3;grid-column:1;width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);background:transparent}
+html .main .composer .model{grid-row:3;grid-column:2;justify-self:start}
+html .main .composer .send{grid-row:3;grid-column:3;width:36px;height:36px;border-radius:50%}
+html .main .composer .plus:hover{background:var(--sidebar-accent)}
