@@ -113,5 +113,8 @@ if(location.search.indexOf("code=")>-1)history.replaceState(null,"",location.pat
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()
 })}).catch(function(e){isBan(e)?toSuspended(lastEmail(),true):toLogin()});
 sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"&&!userOut)toSuspended(lastEmail(),false)});
-setTimeout(function(){if(!document.documentElement.classList.contains("auth-ok"))toLogin()},8000);
+setTimeout(function(){var h=document.documentElement;if(h.classList.contains("auth-ok"))return;
+/* terlambat (jaringan lambat): jangan tendang akun yang sudah punya sesi, cukup tampilkan aplikasinya */
+Promise.race([sb.auth.getSession(),new Promise(function(r){setTimeout(function(){r(null)},3000)})]).then(function(r){
+if(r&&r.data&&r.data.session){h.classList.add("auth-ok");if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()}else toLogin()}).catch(function(){toLogin()})},9000);
 })();
