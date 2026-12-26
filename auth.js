@@ -2,7 +2,13 @@
 (function(){"use strict";
 var URL_="https://adxyijyerblmosdzsbyp.supabase.co",KEY="sb_publishable_bCG2DJjBfLAMp2ME9Pe3cQ_jbPmlnnX";
 var LOGIN="https://orbitxy.com/";
-function toLogin(){location.replace(LOGIN)}
+/* catatan diagnosa login: tersimpan di browser, dibaca lewat chat.orbitxy.com/?dbg=1 */
+var T0=Date.now(),DBG=/[?&]dbg=1/.test(location.search),BKDBG="bk_dbg";
+function L(m){try{var l=JSON.parse(localStorage.getItem(BKDBG)||"[]");l.push(((Date.now()-T0)/1000).toFixed(2)+"s "+m);localStorage.setItem(BKDBG,JSON.stringify(l.slice(-70)))}catch(e){}}
+function showLog(){try{var p=document.createElement("pre");p.style.cssText="position:fixed;inset:0;z-index:99999;margin:0;padding:12px;overflow:auto;background:#000;color:#7CFC9A;font:11px/1.45 monospace;white-space:pre-wrap";p.textContent=JSON.parse(localStorage.getItem(BKDBG)||"[]").join("\n");document.documentElement.appendChild(p)}catch(e){}}
+function toLogin(why){L("KE LOGIN: "+(why||"?"));if(DBG){showLog();return}location.replace(LOGIN)}
+L("--- buka "+new Date().toISOString()+" online="+navigator.onLine+" hash="+(location.hash||"").replace(/=[^&]*/g,"=_")+" search="+(location.search||"").replace(/=[^&]*/g,"=_"));
+try{var EQ0=decodeURIComponent(((location.search||"")+"&"+(location.hash||"")).replace(/\+/g," "));var em0=/error(_description|_code)?=[^&]*/g.exec(EQ0);if(em0)L("ERROR di alamat: "+em0[0].slice(0,160))}catch(e){}
 /* akun ditangguhkan (banned): arahkan ke halaman Account-Suspended dengan alasan & tanggal pulih */
 var SUSP="https://orbitxy.com/Account-Suspended/",EK="bekki_last_email";
 function isBan(e){return !!e&&(e.code==="user_banned"||/banned/i.test(e.message||""))}
@@ -10,7 +16,7 @@ function lastEmail(){try{return localStorage.getItem(EK)||""}catch(e){return""}}
 function toSuspended(email,force){
 var done=false;
 function go(a,p){if(done)return;done=true;clearLocal();var u=new URL(SUSP);u.searchParams.set("alasan",a||"ditangguhkan");if(p)u.searchParams.set("pulih",p);if(email&&email.length<255)u.searchParams.set("email",email);location.replace(u.toString())}
-function no(){if(done)return;force?go():(done=true,toLogin())}
+function no(){if(done)return;force?go():(done=true,toLogin("cek-ban"))}
 var t=setTimeout(no,3000);
 if(!email){clearTimeout(t);no();return}
 try{sb.rpc("status_ban",{p_email:email}).then(function(r){clearTimeout(t);var d=r&&r.data;d&&d[0]?go(d[0].alasan,d[0].sampai||""):no()},function(){clearTimeout(t);no()})}catch(e){clearTimeout(t);no()}}
@@ -19,7 +25,7 @@ try{sb.rpc("status_ban",{p_email:email}).then(function(r){clearTimeout(t);var d=
 /* serah-terima sesi dari halaman login (orbitxy.com) lewat tanda di bagian # alamat */
 var H=location.hash,M1=/[#&]bk_at=([^&]+)/.exec(H),M2=/[#&]bk_rt=([^&]+)/.exec(H),ready=Promise.resolve();
 var sb=window.supabase&&window.supabase.createClient?window.supabase.createClient(URL_,KEY):null;
-if(!sb){toLogin();return}
+if(!sb){toLogin("library supabase tidak termuat");return}
 /* login ditolak karena akun di-ban: Supabase mengembalikan error lewat alamat (? atau #) */
 try{var EQ=decodeURIComponent(((location.search||"")+"&"+(location.hash||"")).replace(/\+/g," "));
 if(/error_code=user_banned/i.test(EQ)||/error_description=[^&]*banned/i.test(EQ)){history.replaceState(null,"",location.pathname);toSuspended(lastEmail(),true);return}}catch(e){}
@@ -93,7 +99,7 @@ function clearLocal(){try{clearSyncLocal();[localStorage,sessionStorage].forEach
 window.bekkiLogout=function(scope){
 var done=false,t0=Promise.race([Promise.all([push(),devDel()]),new Promise(function(r){setTimeout(r,2000)})]);t0.then(function(){syncOn=false;go(scope)});};
 function go(scope){
-userOut=true;var done=false;function fin(){if(done)return;done=true;try{sb.auth.signOut({scope:"local"}).catch(function(){})}catch(e){}clearLocal();toLogin()}
+userOut=true;var done=false;function fin(){if(done)return;done=true;try{sb.auth.signOut({scope:"local"}).catch(function(){})}catch(e){}clearLocal();toLogin("keluar")}
 var t=setTimeout(fin,scope==="global"?3500:1500);
 try{sb.auth.signOut({scope:scope==="global"?"global":"local"}).then(function(){clearTimeout(t);fin()},function(){clearTimeout(t);fin()})}catch(e){clearTimeout(t);fin()}}
 function logout(){window.bekkiLogout("local")}
@@ -102,19 +108,20 @@ var foot=document.querySelector(".sb-foot");if(!foot||document.getElementById("l
 var b=document.createElement("button");b.className="new-chat";b.id="logoutBtn";b.style.border="0";
 b.innerHTML='<svg viewBox="0 0 24 24" style="font-size:16px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar';
 b.onclick=logout;foot.appendChild(b)}
-ready.then(function(){return sb.auth.getSession()}).then(function(r){
-if(!(r&&r.data&&r.data.session)){if(isBan(r&&r.error)){toSuspended(lastEmail(),true);return}toLogin();return}
+ready.then(function(){L("ready selesai");return sb.auth.getSession()}).then(function(r){
+L("getSession: sesi="+!!(r&&r.data&&r.data.session)+(r&&r.error?" error="+r.error.message:""));
+if(!(r&&r.data&&r.data.session)){if(isBan(r&&r.error)){toSuspended(lastEmail(),true);return}toLogin("tidak ada sesi");return}
 var uid=r.data.session.user.id;try{if(r.data.session.user.email)localStorage.setItem(EK,r.data.session.user.email)}catch(e){}
 var em=r.data.session.user.email||"";
 return Promise.race([em?sb.rpc("status_ban",{p_email:em}).then(function(x){return !!(x&&x.data&&x.data[0])},function(){return false}):Promise.resolve(false),new Promise(function(x){setTimeout(function(){x(false)},2500)})]).then(function(banned){
-if(banned){toSuspended(em,true);return true}
-return Promise.race([pullSync(uid),new Promise(function(x){setTimeout(function(){x(false)},4000)})])}).then(function(rl){if(rl)return;devBeat();setInterval(devBeat,120000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")devBeat()});document.documentElement.classList.add("auth-ok");
+L("cek ban selesai banned="+banned);if(banned){toSuspended(em,true);return true}
+return Promise.race([pullSync(uid),new Promise(function(x){setTimeout(function(){x(false)},4000)})])}).then(function(rl){L("sinkron data selesai muat-ulang="+!!rl);if(rl)return;devBeat();setInterval(devBeat,120000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")devBeat()});document.documentElement.classList.add("auth-ok");L("auth-ok");
 if(location.search.indexOf("code=")>-1)history.replaceState(null,"",location.pathname);else if(location.href.indexOf("#")>-1)history.replaceState(null,"",location.pathname+location.search);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()
-})}).catch(function(e){isBan(e)?toSuspended(lastEmail(),true):toLogin()});
-sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"&&!userOut)toSuspended(lastEmail(),false)});
-setTimeout(function(){var h=document.documentElement;if(h.classList.contains("auth-ok"))return;
+})}).catch(function(e){L("exception: "+(e&&e.message));isBan(e)?toSuspended(lastEmail(),true):toLogin("exception")});
+sb.auth.onAuthStateChange(function(ev){L("event "+ev);if(ev==="SIGNED_OUT"&&!userOut)toSuspended(lastEmail(),false)});
+setTimeout(function(){var h=document.documentElement;if(h.classList.contains("auth-ok"))return;L("batas waktu 9 dtk terlewati");
 /* terlambat (jaringan lambat): jangan tendang akun yang sudah punya sesi, cukup tampilkan aplikasinya */
 Promise.race([sb.auth.getSession(),new Promise(function(r){setTimeout(function(){r(null)},3000)})]).then(function(r){
-if(r&&r.data&&r.data.session){h.classList.add("auth-ok");if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()}else toLogin()}).catch(function(){toLogin()})},9000);
+if(r&&r.data&&r.data.session){h.classList.add("auth-ok");if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()}else toLogin("batas waktu, sesi kosong")}).catch(function(){toLogin("batas waktu, error")})},9000);
 })();
