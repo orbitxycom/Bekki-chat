@@ -949,9 +949,11 @@ input,textarea{caret-color:var(--foreground)}
 @media (prefers-reduced-motion:reduce){#pfMenu.pf-menu,#pfMenu .pf-item{animation:none}}
 
 /* tarik-untuk-refresh */
-.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:60;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--background);color:var(--foreground);border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translate(-50%,-40px);transition:opacity .2s,transform .25s var(--ease-spring);pointer-events:none}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:60;height:38px;padding:0 16px 0 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--background);color:var(--foreground);border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translate(-50%,-40px);transition:opacity .2s,transform .25s var(--ease-spring);pointer-events:none}
 .ptr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ptr svg{flex:none}
 .ptr.spin svg{animation:ptrSp .8s linear infinite}
+.ptr.ok svg{stroke:var(--foreground)}
 @keyframes ptrSp{to{transform:rotate(360deg)}}
 
 /* Pengaturan > Tema: tiga pilihan berupa pratinjau layar */
@@ -1431,3 +1433,6 @@ html.dark .sb-kbd kbd{background:oklch(.25 0 0);border-color:oklch(.3 0 0)}
 .plg-back.plg-tg svg{width:22px;height:22px;stroke-width:1.7}
 html:has(#sidebar:not(.closed)) .plg-tg{display:none!important}
 .sidebar .new-chat,.sidebar .hist-item,.sidebar .hist-item *,.sidebar #theme{color:var(--foreground)}
+
+/* garis navigasi chat tidak muncul di halaman PluginList dan Proyek */
+.main:has(>.plg-page) .bk-nv{display:none!important}
