@@ -282,7 +282,7 @@ document.addEventListener("touchend",end,{passive:!0});document.addEventListener
 /* pencarian obrolan: jendela cari (ikon kaca pembesar di sidebar, atau Ctrl/Cmd+K) */
 (()=>{const E=document.getElementById("sidebar"),hd=E&&E.querySelector(".sb-head"),tg=document.getElementById("toggle");if(!hd||!tg)return;
 const bt=document.createElement("button");bt.className="icon-btn sb-sbtn";bt.id="sbSearch";bt.type="button";bt.title="Cari obrolan";bt.setAttribute("aria-label","Cari obrolan");
-bt.innerHTML='<svg viewBox="0 0 24 24" style="font-size:16px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';hd.insertBefore(bt,tg);
+bt.innerHTML='<svg viewBox="0 0 24 24" style="font-size:16px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const IC={s:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',n:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'};
 let bk=null,inp=null,lst=null,pin=null,act=-1,items=[];
 const el=(t,c,x)=>{const e=document.createElement(t);c&&(e.className=c);x!=null&&(e.textContent=x);return e};
@@ -307,7 +307,7 @@ const cx=el("button","srch-x");cx.type="button";cx.setAttribute("aria-label","Tu
 hdr.append(si,inp,cx,bt2);pin=el("div","srch-pin");lst=el("div","srch-l");pn.append(hdr,pin,lst);bk.appendChild(pn);document.body.appendChild(bk);
 bk.addEventListener("mousedown",e=>{e.target===bk&&close()});inp.addEventListener("input",render);document.addEventListener("keydown",kd,!0);render();setTimeout(()=>inp.focus(),30)};
 bt.onclick=e=>{e.stopPropagation();open()};
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();bk?close():open()}})})();
+})();
 /* menu Context di sidebar */
 (()=>{const b=document.getElementById("ctxBtn"),sub=document.getElementById("ctxSub");if(!b||!sub)return;let T=null;
 const set=o=>{sub.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");b.classList.toggle("open",o);try{localStorage.setItem("bekki_ctx",o?"1":"0")}catch{}};
