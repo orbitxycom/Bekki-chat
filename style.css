@@ -1445,3 +1445,9 @@ html.dark .sb-search{background:oklch(.19 0 0);border-color:oklch(.27 0 0)}
 html.dark .sb-search:focus-within{border-color:oklch(.42 0 0)}
 html.dark .sb-kbd kbd{background:oklch(.25 0 0);border-color:oklch(.3 0 0)}
 .sb-brand{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--foreground)}
+
+/* Halaman Plugin dan Proyek hidup di dalam area utama, ikut bergeser bersama sidebar */
+.main>.plg-page{position:absolute;inset:0;z-index:6}
+.plg-back.plg-tg{width:40px;height:40px;border-radius:10px;margin-left:-6px}
+.plg-back.plg-tg svg{width:22px;height:22px;stroke-width:1.7}
+html:has(#sidebar:not(.closed)) .plg-tg{display:none!important}
