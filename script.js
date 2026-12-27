@@ -339,7 +339,7 @@ const delPrj=p=>{window.bekkiConfirm("Hapus proyek ini?","Proyek â€œ"+p.name+"â€
 const setChats=o=>{hist.hidden=!o;tog.setAttribute("aria-expanded",o?"true":"false");tog.classList.toggle("shut",!o);try{localStorage.setItem(OK,o?"1":"0")}catch{}};
 let co=!0;try{co=localStorage.getItem(OK)!=="0"}catch{}setChats(co);tog.onclick=()=>setChats(hist.hidden);
 $("chAdd").onclick=()=>{window.bekkiNew&&window.bekkiNew()};
-$("chFilter").onclick=()=>{const b=$("sbSearch");b&&b.click()};
+$("chFilter").onclick=()=>{const q=document.getElementById("sbQ");q?q.focus():0};
 /* menu kecil (titik tiga) */
 let pop=null;const pk=e=>{e.key==="Escape"&&closePop()};const closePop=()=>{pop&&pop.remove();pop=null;document.removeEventListener("pointerdown",outside,!0);document.removeEventListener("keydown",pk,!0)};
 const outside=e=>{pop&&!pop.contains(e.target)&&closePop()};
@@ -880,3 +880,7 @@ Array.prototype.forEach.call(l,function(c){c.dataset.on="1";live.add(c);if(!raf)
 function go(){new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)start(n)})})}).observe(document.body,{childList:true,subtree:true});start(document.body)}
 if(document.body)go();else document.addEventListener("DOMContentLoaded",go)
 })();
+
+(function(){const i=document.getElementById("sbQ");if(!i)return;let t=0;i.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>window.bekkiSetQ&&window.bekkiSetQ(i.value),120)});i.addEventListener("keydown",e=>{if(e.key==="Escape"){i.value="";window.bekkiSetQ&&window.bekkiSetQ("");i.blur()}});
+addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const sb=document.getElementById("sidebar");sb&&sb.classList.contains("closed")&&document.getElementById("toggle")&&document.getElementById("toggle").click();setTimeout(()=>{i.focus();i.select()},60)}});
+const kb=document.querySelector(".sb-kbd");if(kb&&!/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)){kb.firstChild.textContent="Ctrl";kb.firstChild.className="w"}})();
