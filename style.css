@@ -1423,4 +1423,6 @@ html.dark .sidebar:not(.closed)+.main{box-shadow:-10px 0 26px -14px rgba(0,0,0,.
 
 #newChat{position:relative}
 #newChat .sb-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+#newChat .sb-kbd{opacity:0;pointer-events:none;transition:opacity .2s ease}
+#newChat.kb-show .sb-kbd{opacity:1}
 .sidebar.closed #newChat .sb-kbd{display:none}
