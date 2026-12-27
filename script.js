@@ -886,7 +886,7 @@ addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
 })();
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="j"){e.preventDefault();window.bekkiNew&&window.bekkiNew()}});
 (function(){const nb=document.getElementById("newChat");if(!nb)return;let tm=0,raf=0,lp=0,held=0,sx=0,sy=0;
-const hide=()=>{clearTimeout(tm);tm=setTimeout(()=>nb.classList.remove("kb-show"),5000)};
+const hide=()=>{clearTimeout(tm);nb.classList.remove("kb-show")};
 nb.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;sx=e.clientX;sy=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{held=1;clearTimeout(tm);nb.classList.add("kb-show");navigator.vibrate&&navigator.vibrate(12)},420)});
 nb.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||held)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(lp)});
 ["pointerup","pointercancel"].forEach(n=>nb.addEventListener(n,e=>{if(e.pointerType==="mouse")return;clearTimeout(lp);if(held)hide()}));
