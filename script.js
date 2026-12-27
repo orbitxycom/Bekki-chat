@@ -883,4 +883,4 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go)
 
 (function(){const i=document.getElementById("sbQ");if(!i)return;let t=0;i.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>window.bekkiSetQ&&window.bekkiSetQ(i.value),120)});i.addEventListener("keydown",e=>{if(e.key==="Escape"){i.value="";window.bekkiSetQ&&window.bekkiSetQ("");i.blur()}});
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const sb=document.getElementById("sidebar");sb&&sb.classList.contains("closed")&&document.getElementById("toggle")&&document.getElementById("toggle").click();setTimeout(()=>{i.focus();i.select()},60)}});
-const kb=document.querySelector(".sb-kbd");if(kb&&!/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)){kb.firstChild.textContent="Ctrl";kb.firstChild.className="w"}})();
+})();
