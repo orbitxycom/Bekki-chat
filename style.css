@@ -1419,5 +1419,4 @@ html.dark .sidebar:not(.closed)+.main{box-shadow:-10px 0 26px -14px rgba(0,0,0,.
 .sb-kbd{display:flex;gap:4px;flex:none}
 .sb-kbd kbd{min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--sidebar-border);background:color-mix(in oklab,var(--sidebar-foreground) 8%,transparent);font:600 11.5px/1 system-ui,sans-serif;color:color-mix(in oklab,var(--sidebar-foreground) 70%,transparent)}
 .sb-kbd kbd.w{font-size:10px}
-@media (hover:none),(max-width:768px){.sb-kbd{display:none}}
 .sidebar.closed .sb-search{display:none}
