@@ -885,3 +885,7 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go)
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const sb=document.getElementById("sidebar");sb&&sb.classList.contains("closed")&&document.getElementById("toggle")&&document.getElementById("toggle").click();setTimeout(()=>{i.focus();i.select()},60)}});
 })();
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="j"){e.preventDefault();window.bekkiNew&&window.bekkiNew()}});
+(function(){const nb=document.getElementById("newChat");if(!nb)return;let tm=0,raf=0;
+document.addEventListener("click",e=>{if(!matchMedia("(hover:none)").matches)return;const t=e.target;if(!t.closest||t.closest("#newChat")!==nb||!t.closest("svg"))return;e.preventDefault();e.stopImmediatePropagation();nb.classList.add("kb-show");clearTimeout(tm);tm=setTimeout(()=>nb.classList.remove("kb-show"),5000)},true);
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(raf)return;const x=e.clientX,y=e.clientY;raf=requestAnimationFrame(()=>{raf=0;const r=nb.getBoundingClientRect();if(!r.width){nb.classList.remove("kb-show");return}const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);nb.classList.toggle("kb-show",Math.hypot(dx,dy)<70)})},{passive:true});
+document.addEventListener("pointerleave",()=>nb.classList.remove("kb-show"));})();
