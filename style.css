@@ -487,21 +487,10 @@ button,.hist-item,.sug,.avatar,.icon-btn{-webkit-user-select:none;user-select:no
 .srch-l{padding-top:4px}
 .main.home>header{order:-1!important}
 .ctx-h{position:relative}
-.ctx-chev{width:14px;height:14px;margin-left:auto;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .2s}
-.ctx-h.open .ctx-chev{transform:rotate(180deg)}
-.ctx-sub{margin:2px 0 4px 20px;padding-left:10px;display:flex;flex-direction:column;gap:1px}
-.ctx-sub[hidden]{display:none}
-.ctx-it{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:34px;padding:0 8px;border-radius:8px;font-size:13.5px;text-align:left;color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
-.ctx-it:hover{background:color-mix(in oklab,var(--sidebar-foreground) 7%,transparent)}
-.ctx-it em{font-style:normal;font-size:10.5px;font-weight:500;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--sidebar-foreground) 9%,transparent);color:color-mix(in oklab,var(--sidebar-foreground) 65%,transparent);white-space:nowrap}
 @media (min-width:769px){.sidebar.closed .ctx{display:none}}
-.sidebar .new-chat,.sidebar .ctx-it,.sidebar .ctx-it span,.sidebar .hist-item,.sidebar .hist-item *,.sidebar #theme{color:var(--foreground)}
 .sidebar .new-chat:disabled{opacity:.4}
 .sidebar .hist-label{color:color-mix(in oklab,var(--foreground) 55%,transparent)}
-.sidebar .ctx-it em{color:color-mix(in oklab,var(--foreground) 70%,transparent)}
-.sidebar .ctx-chev{opacity:.7}
 .sidebar .sb-sbtn,.sidebar #toggle{color:var(--foreground)}
-.ctx-sub{border-left:2px solid transparent;border-image:linear-gradient(to bottom,#5bb4f6 0%,#5ed88f 50%,#6446da 100%) 1}
 .sb-sec-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 6px 2px 12px;flex:none}
 .sb-sec-t{font-size:12.5px;font-weight:500;letter-spacing:.01em;color:color-mix(in oklab,var(--foreground) 78%,transparent)}
 .sb-tog{display:inline-flex;align-items:center;gap:4px;padding:4px 0;cursor:pointer}
@@ -809,7 +798,6 @@ header #toggle2 svg{font-size:22px!important}
 .sidebar:not(.closed) .hist-item{height:40px;align-items:center;padding:0 38px 0 14px;font-size:14px;border-radius:10px}
 .sidebar:not(.closed) .hist-item.active{font-weight:600;background:color-mix(in oklab,var(--sidebar-foreground) 10%,transparent)}
 .sidebar:not(.closed) .sb-foot{padding-top:8px}
-.sidebar:not(.closed) .ctx-it{height:38px}
 .sidebar:not(.closed) .hist-item{display:block;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sidebar:not(.closed) .prj-list>.hist-label,.sidebar:not(.closed) .prj-empty{padding-left:14px}
 .sidebar:not(.closed) .sb-foot{margin-top:auto!important}
@@ -823,15 +811,9 @@ header #toggle2 svg{font-size:22px!important}
 .sidebar:not(.closed) .sb-sec,.sidebar:not(.closed) .sb-sec-h,.sidebar:not(.closed) .sb-foot{flex:none}
 .sidebar:not(.closed) .hist{overflow-y:auto;overscroll-behavior:contain}
 .sidebar .sb-foot,.sidebar:not(.closed) .sb-foot{border-top:0!important}
-.ctx-sub.opening{animation:ctxOpen .32s cubic-bezier(.22,1,.36,1) both;transform-origin:top;overflow:hidden}
-.ctx-sub.opening .ctx-it{animation:ctxIt .34s cubic-bezier(.22,1,.36,1) both}
-.ctx-sub.opening .ctx-it:nth-child(2){animation-delay:.04s}
-.ctx-sub.opening .ctx-it:nth-child(3){animation-delay:.08s}
-.ctx-sub.opening .ctx-it:nth-child(4){animation-delay:.12s}
-.ctx-sub.closing{animation:ctxClose .2s ease both;overflow:hidden;pointer-events:none}
-@keyframes ctxOpen{from{opacity:0;max-height:0;transform:translateY(-6px)}to{opacity:1;max-height:160px;transform:none}}
-@keyframes ctxClose{from{opacity:1;max-height:160px}to{opacity:0;max-height:0;transform:translateY(-6px)}}
-@keyframes ctxIt{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+
+
+
 .acts .a-rg.spin svg{animation:rgSpin .6s ease-in-out}
 @keyframes rgSpin{to{transform:rotate(360deg)}}
 @keyframes thOrbit{to{transform:rotate(360deg)}}
@@ -1128,11 +1110,8 @@ input,textarea{caret-color:var(--foreground)}
 #prjSec{display:none!important}
 .prj-em{display:none}
 .prjacc{flex-shrink:0}
-.sidebar.closed .prjacc .ctx-sub{display:none}
 .sidebar:not(.closed) #prjAccBtn{height:40px;border-radius:10px;padding:0 14px;gap:12px;font-size:14px;font-weight:500;margin-top:2px!important;min-height:40px;flex:none;color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
 .sidebar.closed #prjAccBtn{color:color-mix(in oklab,var(--sidebar-foreground) 85%,transparent)}
-.prjacc .ctx-sub .prj-list{max-height:34vh;padding:0}
-.prjacc .ctx-sub .hist-row{margin:0}
 #prjMk::before{content:"+";font-size:16px;line-height:1;margin-right:2px;opacity:.7}
 #prjMk{justify-content:flex-start;gap:8px}
 
@@ -1451,3 +1430,4 @@ html.dark .sb-kbd kbd{background:oklch(.25 0 0);border-color:oklch(.3 0 0)}
 .plg-back.plg-tg{width:40px;height:40px;border-radius:10px;margin-left:-6px}
 .plg-back.plg-tg svg{width:22px;height:22px;stroke-width:1.7}
 html:has(#sidebar:not(.closed)) .plg-tg{display:none!important}
+.sidebar .new-chat,.sidebar .hist-item,.sidebar .hist-item *,.sidebar #theme{color:var(--foreground)}
