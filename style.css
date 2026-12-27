@@ -1436,3 +1436,12 @@ html.dark .sidebar:not(.closed)+.main{box-shadow:-10px 0 26px -14px rgba(0,0,0,.
 .sb-search{padding-left:13px}
 @media (min-width:769px){.main.home .hm-logo,.main.home .greet-t,.main.home .sugs{padding-left:16px;padding-right:16px}}
 @media (max-width:768px){.main.home .hm-logo{padding-left:16px}}
+
+/* Warna hitam putih netral */
+:root{--background:oklch(1 0 0);--foreground:oklch(.14 0 0);--card:oklch(1 0 0);--popover:oklch(1 0 0);--primary:oklch(.14 0 0);--secondary:oklch(.97 0 0);--muted:oklch(.96 0 0);--muted-foreground:oklch(.5 0 0);--accent:oklch(.96 0 0);--border:oklch(.92 0 0);--input:oklch(.92 0 0);--sidebar:oklch(.985 0 0);--sidebar-foreground:oklch(.3 0 0);--sidebar-border:oklch(.92 0 0);--sidebar-accent:oklch(.14 0 0 / .06)}
+.dark{--background:oklch(.145 0 0);--foreground:oklch(.97 0 0);--card:oklch(.185 0 0);--popover:oklch(.2 0 0);--primary:oklch(.97 0 0);--primary-foreground:oklch(.145 0 0);--secondary:oklch(.23 0 0);--muted:oklch(.19 0 0);--muted-foreground:oklch(.68 0 0);--accent:oklch(.235 0 0);--border:oklch(.25 0 0);--input:oklch(.25 0 0);--sidebar:oklch(.115 0 0);--sidebar-foreground:oklch(.86 0 0);--sidebar-border:oklch(.22 0 0);--sidebar-accent:oklch(1 0 0 / .08)}
+.sb-search{background:color-mix(in oklab,var(--sidebar-foreground) 5%,transparent)}
+html.dark .sb-search{background:oklch(.19 0 0);border-color:oklch(.27 0 0)}
+html.dark .sb-search:focus-within{border-color:oklch(.42 0 0)}
+html.dark .sb-kbd kbd{background:oklch(.25 0 0);border-color:oklch(.3 0 0)}
+.sb-brand{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--foreground)}
