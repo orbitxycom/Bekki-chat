@@ -1428,3 +1428,11 @@ html.dark .sidebar:not(.closed)+.main{box-shadow:-10px 0 26px -14px rgba(0,0,0,.
 .sidebar.closed #newChat .sb-kbd{display:none}
 
 #newChat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+/* Rapikan: sejajarkan tepi dan kolom ikon */
+#toggle{margin-right:-5px}
+.acts{margin-left:-8px}
+.plg-bar{padding-left:0}
+.sb-search{padding-left:13px}
+@media (min-width:769px){.main.home .hm-logo,.main.home .greet-t,.main.home .sugs{padding-left:16px;padding-right:16px}}
+@media (max-width:768px){.main.home .hm-logo{padding-left:16px}}
