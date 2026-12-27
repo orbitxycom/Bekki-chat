@@ -885,7 +885,12 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go)
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const sb=document.getElementById("sidebar");sb&&sb.classList.contains("closed")&&document.getElementById("toggle")&&document.getElementById("toggle").click();setTimeout(()=>{i.focus();i.select()},60)}});
 })();
 addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="j"){e.preventDefault();window.bekkiNew&&window.bekkiNew()}});
-(function(){const nb=document.getElementById("newChat");if(!nb)return;let tm=0,raf=0;
-document.addEventListener("click",e=>{if(!matchMedia("(hover:none)").matches)return;const t=e.target;if(!t.closest||t.closest("#newChat")!==nb||!t.closest("svg"))return;e.preventDefault();e.stopImmediatePropagation();nb.classList.add("kb-show");clearTimeout(tm);tm=setTimeout(()=>nb.classList.remove("kb-show"),5000)},true);
+(function(){const nb=document.getElementById("newChat");if(!nb)return;let tm=0,raf=0,lp=0,held=0,sx=0,sy=0;
+const hide=()=>{clearTimeout(tm);tm=setTimeout(()=>nb.classList.remove("kb-show"),5000)};
+nb.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;sx=e.clientX;sy=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{held=1;clearTimeout(tm);nb.classList.add("kb-show");navigator.vibrate&&navigator.vibrate(12)},420)});
+nb.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||held)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(lp)});
+["pointerup","pointercancel"].forEach(n=>nb.addEventListener(n,e=>{if(e.pointerType==="mouse")return;clearTimeout(lp);if(held)hide()}));
+nb.addEventListener("contextmenu",e=>{if(matchMedia("(hover:none)").matches)e.preventDefault()});
+document.addEventListener("click",e=>{if(held&&e.target.closest&&e.target.closest("#newChat")===nb){e.preventDefault();e.stopImmediatePropagation();held=0}},true);
 document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(raf)return;const x=e.clientX,y=e.clientY;raf=requestAnimationFrame(()=>{raf=0;const r=nb.getBoundingClientRect();if(!r.width){nb.classList.remove("kb-show");return}const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);nb.classList.toggle("kb-show",Math.hypot(dx,dy)<70)})},{passive:true});
-document.addEventListener("pointerleave",()=>nb.classList.remove("kb-show"));})();
+document.addEventListener("pointerleave",e=>{e.pointerType==="mouse"&&nb.classList.remove("kb-show")});})();
