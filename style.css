@@ -1513,3 +1513,21 @@ html:not(.dark) .bk-tst{color:var(--foreground)}
 .sb-pop,.cm-pop,.bk-nv-p,.as-sheet,.pd,.dlg,.st-box,.srch,.bk-tst{background:var(--popover)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .as-back.in,.dlg-back,.pd-back,.st-back,.srch-back{-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sb-pop,.cm-pop,.bk-nv-p,.as-sheet,.pd,.dlg,.st-box,.srch,.bk-tst{background:var(--popover)!important}}
+
+/* ===== Liquid Glass di seluruh halaman: latar lembut + sidebar, navbar, kolom chat, kartu ===== */
+.app{background:radial-gradient(60% 55% at 12% 8%,rgba(255,255,255,.11),transparent 70%),radial-gradient(55% 50% at 92% 88%,rgba(255,206,160,.08),transparent 70%),radial-gradient(45% 40% at 70% 20%,rgba(255,255,255,.05),transparent 70%),var(--sidebar)}
+html:not(.dark) .app{background:radial-gradient(60% 55% at 12% 8%,rgba(255,255,255,.9),transparent 70%),radial-gradient(55% 50% at 92% 88%,rgba(255,196,150,.35),transparent 70%),radial-gradient(45% 40% at 70% 20%,rgba(214,214,226,.55),transparent 70%),var(--sidebar)}
+.sidebar{background:color-mix(in oklab,var(--sidebar) 62%,transparent)!important;-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%)}
+.main{background:color-mix(in oklab,var(--background) 70%,transparent)!important;-webkit-backdrop-filter:blur(40px) saturate(160%);backdrop-filter:blur(40px) saturate(160%)}
+.main>header{background:color-mix(in oklab,var(--background) 45%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 -1px 0 color-mix(in oklab,var(--foreground) 8%,transparent)}
+.main:not(.home)>.composer-wrap{background:none!important}
+.composer{background:var(--lg-bg)!important;-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--lg-bd)!important;box-shadow:var(--lg-hi),var(--lg-sh)!important}
+.msg.user .bubble{background:color-mix(in oklab,var(--foreground) 11%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:var(--lg-hi)}
+.hist-item.active,.hist-item:hover{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sb-search,.pf-card{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:var(--lg-hi)}
+#pfMenu.pf-menu{background:var(--lg-bg)!important;-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--lg-bd)!important;box-shadow:var(--lg-hi),var(--lg-sh)!important}
+.plg-page,.pj-page{-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+.plg-card,.st-card,.th-card,.pj-card,.pj-box,.pj-item{background:color-mix(in oklab,var(--foreground) 5%,transparent)!important;border:1px solid var(--lg-bd)!important;box-shadow:var(--lg-hi);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+.sidebar,.main,.main>header,.composer,.msg.user .bubble,#pfMenu.pf-menu{-webkit-backdrop-filter:none;backdrop-filter:none}
+.sidebar{background:var(--sidebar)!important}.main,.main>header{background:var(--background)!important}.composer,#pfMenu.pf-menu{background:var(--popover)!important}}
