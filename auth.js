@@ -108,7 +108,10 @@ return sb.auth.setSession({access_token:t.at,refresh_token:t.rt})}).then(functio
 if(!r||r.error||!r.data||!r.data.session){acctDrop(id);userOut=false;syncOn=true;return false}
 acctSave(r.data.session);location.reload();return true}).catch(function(){acctDrop(id);userOut=false;syncOn=true;return false})}
 function acctAdd(){return curSession().then(function(s){acctSave(s)}).then(function(){return Promise.race([push(),new Promise(function(r){setTimeout(r,2000)})])}).then(function(){syncOn=false;userOut=true;clearLocal();toLogin("tambah-akun")})}
-window.bekkiAccts={list:function(){return acctAll().filter(function(x){return x.id!==syncUid}).map(function(x){return{id:x.id,name:x.name,email:x.email}})},switchTo:acctSwitch,add:acctAdd};
+function acctAddVia(pv){return curSession().then(function(s){acctSave(s)}).then(function(){return Promise.race([push(),new Promise(function(r){setTimeout(r,2000)})])}).then(function(){
+var o={redirectTo:location.origin+"/"};if(pv==="google")o.queryParams={prompt:"select_account"};if(pv==="discord")o.queryParams={prompt:"consent"};
+return sb.auth.signInWithOAuth({provider:pv,options:o})}).then(function(r){if(r&&r.error)throw r.error;return true}).catch(function(){return false})}
+window.bekkiAccts={addVia:acctAddVia,list:function(){return acctAll().filter(function(x){return x.id!==syncUid}).map(function(x){return{id:x.id,name:x.name,email:x.email}})},switchTo:acctSwitch,add:acctAdd};
 /* keluar: hapus sesi di browser ini pasti (tanpa bergantung pada jaringan), lalu ke halaman login */
 function clearLocal(){try{clearSyncLocal();[localStorage,sessionStorage].forEach(function(st){Object.keys(st).forEach(function(k){if(/^sb-.*-auth-token/.test(k)||/^sb-.*-code-verifier/.test(k))st.removeItem(k)})})}catch(e){}}
 window.bekkiLogout=function(scope){
