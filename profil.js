@@ -486,6 +486,17 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".sx-card h3{margin:16px 0 8px;font-size:18px;font-weight:600}.sx-card p{margin:0;font-size:15px;line-height:1.6;color:color-mix(in oklab,var(--foreground) 55%,transparent)}"
 +".sx-sw{position:relative;flex:none;width:52px;height:32px;padding:0;border:0;border-radius:16px;background:color-mix(in oklab,var(--foreground) 22%,transparent);cursor:pointer;transition:background .2s}"
 +".sx-sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.2,.8,.2,1)}.sx-sw.on{background:var(--foreground)}.sx-sw.on i{transform:translateX(20px);background:var(--background)}"
++".sx-ak{display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}"
++".sx-acard{display:flex;align-items:center;gap:16px;width:100%;padding:16px;border:0;border-radius:20px;background:color-mix(in oklab,var(--foreground) 6%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .15s}.sx-acard:active{background:color-mix(in oklab,var(--foreground) 10%,transparent)}"
++".sx-aav{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:color-mix(in oklab,var(--foreground) 88%,transparent);color:var(--background);font-size:22px;font-weight:600;background-size:cover;background-position:center}"
++".sx-an{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.sx-an b{font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sx-an small{font-size:14px;color:color-mix(in oklab,var(--foreground) 55%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
++".sx-rv.lnk{color:var(--foreground);font-weight:600;text-decoration:underline;text-underline-offset:3px}.sx-ri.gg{background:#fff;color:#222;font-size:17px;font-weight:700}.sx-ph .sx-save{width:100%;margin-top:24px}.sx-ph select{margin-right:4px}.sx-ri.gg img{width:20px;height:20px;pointer-events:none}"
++".sx-sw-l{display:flex;flex-direction:column}.sx-ar{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:0 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative}.sx-ar+.sx-ar::before{content:'';position:absolute;top:0;left:88px;right:0;height:1px;background:color-mix(in oklab,var(--foreground) 9%,transparent)}"
++".sx-ar .sx-aav{width:48px;height:48px;font-size:19px}.sx-ar .sx-rl{flex:1;font-size:17px}.sx-ar .sx-ck{width:26px;height:26px;padding:4px;border-radius:50%;background:var(--foreground);stroke:var(--background)}"
++".sx-addc{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);color:color-mix(in oklab,var(--foreground) 55%,transparent)}.sx-addc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}"
++".sx-ph{max-width:480px;margin:0 auto;padding-top:12px}.sx-ph h3{margin:8px 0 28px;font-size:22px;font-weight:600;line-height:1.3}"
++".sx-phf{display:flex;align-items:center;height:52px;padding:0 14px;border-radius:14px;background:color-mix(in oklab,var(--foreground) 8%,transparent)}.sx-phf select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:17px;font-weight:600;padding:0 22px 0 0;outline:0;cursor:pointer}.sx-phf select option{color:#000}"
++".sx-phf input{flex:1;min-width:0;margin-left:12px;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:17px}.sx-phf input::placeholder{color:color-mix(in oklab,var(--foreground) 45%,transparent)}"
 +"@media(max-width:700px){"
 +".sx-box{height:min(88dvh,720px);border-radius:24px 24px 0 0}"
 +".sx-head{padding:18px 16px 0 22px}.sx-head h2{font-size:18px}.sx-x,.sx-bk{width:36px;height:36px}.sx-x svg,.sx-bk svg{width:20px;height:20px}"
@@ -513,6 +524,8 @@ soon:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M32 18v1
 db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
 brain:'<svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M12 6.5A3.5 3.5 0 0 0 5.6 8 3.2 3.2 0 0 0 4 11a3.2 3.2 0 0 0 1.4 2.7A3.4 3.4 0 0 0 8.5 19a3.5 3.5 0 0 0 3.5-1.5"/><path d="M12 6.5A3.5 3.5 0 0 1 18.4 8 3.2 3.2 0 0 1 20 11a3.2 3.2 0 0 1-1.4 2.7A3.4 3.4 0 0 1 15.5 19a3.5 3.5 0 0 1-3.5-1.5"/></svg>',
 out:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+idc:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2M14.5 10h3.5M14.5 14h3.5"/></svg>',
+phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
 plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
 ch:'<svg class="sx-ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
 bk:'<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>',
@@ -547,6 +560,29 @@ if(!document.getElementById("sxCss")){var st=document.createElement("style");st.
 var body=back.querySelector(".sx-body"),inp=back.querySelector("input");
 function row(it){return '<button class="sx-row" type="button" data-k="'+it.k+'"><span class="sx-ri">'+it.i+'</span><span class="sx-rl">'+it.l+'</span><span class="sx-rv">'+esc(it.val?it.val():"")+'</span>'+SXI.ch+'</button>'}
 function empty(){return '<div class="sx-emp">'+SXI.emp+'<span>Tidak ditemukan</span></div>'}
+function chev(){return SXI.ch}
+function mask(m){var a=String(m||"").split("@");return a.length<2||!a[0]?"":a[0][0]+"***"+(a[0].length>1?a[0].slice(-1):"")+"@"+a[1]}
+function akun(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya";
+var pv=(u.app_metadata&&u.app_metadata.provider)||"",ids=u.identities||[],gg=pv==="google"||ids.some(function(x){return x.provider==="google"});
+body.innerHTML='<div class="sx-ak"><button class="sx-acard" type="button" data-a="switch"><span class="sx-aav st-big">'+esc(inis(u))+'</span><span class="sx-an"><b>'+esc(full)+'</b><small>'+esc(u.email||"")+'</small></span>'+SXI.ch+'</button>'
++'<div class="sx-grp"><button class="sx-row" type="button" data-a="profil"><span class="sx-ri">'+SXI.idc+'</span><span class="sx-rl">Profil</span><span class="sx-rv"></span>'+SXI.ch+'</button></div>'
++'<div class="sx-grp"><button class="sx-row" type="button" data-a="phone"><span class="sx-ri">'+SXI.phone+'</span><span class="sx-rl">Nomor telepon</span><span class="sx-rv lnk">Tautkan</span>'+SXI.ch+'</button>'
++'<button class="sx-row" type="button" data-a="google"><span class="sx-ri gg"><img src="Google.png" alt="" draggable="false"></span><span class="sx-rl">Google</span><span class="sx-rv'+(gg?'':' lnk')+'">'+(gg?esc(mask(u.email)):"Tautkan")+'</span>'+SXI.ch+'</button></div></div>';
+applyAv();var gi=body.querySelector(".sx-ri.gg img");if(gi)gi.onerror=function(){this.parentNode.textContent="G"};
+body.onclick=function(e){var r=e.target.closest("[data-a]");if(!r)return;var a=r.getAttribute("data-a");
+if(a==="profil"){tab="profil";render()}else if(a==="switch"||a==="phone"){sub=a;render();body.scrollTop=0}else if(a==="google")fail()}}
+function fail(){if(window.bekkiToast)window.bekkiToast("Koneksi gagal. Coba lagi.")}
+function switchView(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya",A=window.bekkiAccts,l=A&&A.list?A.list():[];
+body.innerHTML='<div class="sx-grp"><button class="sx-ar" type="button"><span class="sx-aav st-big">'+esc(inis(u))+'</span><span class="sx-rl">'+esc(full)+'</span>'+SXI.ck+'</button>'
++l.map(function(x){var ini=((x.name||x.email||"?")[0]||"?").toUpperCase();return '<button class="sx-ar" type="button" data-id="'+esc(x.id)+'"><span class="sx-aav">'+esc(ini)+'</span><span class="sx-rl">'+esc(x.name||x.email)+'</span></button>'}).join("")
++'<button class="sx-ar" type="button" data-add="1"><span class="sx-addc">'+SXI.plus+'</span><span class="sx-rl">Tambahkan Akun</span></button></div>';applyAv();
+body.onclick=function(e){var r=e.target.closest(".sx-ar");if(!r)return;if(r.hasAttribute("data-add")){addSheet()}else if(r.hasAttribute("data-id")){if(A&&A.switchTo)A.switchTo(r.getAttribute("data-id")).then(function(ok){if(!ok)fail()})}}}
+function phoneView(){
+body.innerHTML='<div class="sx-ph"><h3>Masukkan nomor telepon baru</h3><div class="sx-phf"><select aria-label="Kode negara"><option>+62</option><option>+60</option><option>+65</option><option>+63</option><option>+66</option><option>+84</option><option>+91</option><option>+81</option><option>+82</option><option>+86</option><option>+61</option><option>+44</option><option>+49</option><option>+33</option><option>+971</option><option>+966</option><option>+1</option></select><input type="tel" inputmode="tel" placeholder="Nomor telepon" autocomplete="tel-national" maxlength="16"></div>'
++'<button class="sx-save" type="button" disabled>Selanjutnya</button></div>';
+var i=body.querySelector("input"),b=body.querySelector(".sx-save");
+i.oninput=function(){i.value=i.value.replace(/[^0-9 ]/g,"");b.disabled=i.value.replace(/\D/g,"").length<6};
+b.onclick=function(){b.disabled=true;setTimeout(function(){fail();b.disabled=i.value.replace(/\D/g,"").length<6},700)};body.onclick=null}
 function closePop(){var o=back.querySelector(".sx-pop");if(o)o.remove();openK=null}
 function openPop(r,it){var same=openK===it.k;closePop();if(same)return;openK=it.k;
 var box=back.querySelector(".sx-box"),br=box.getBoundingClientRect(),rr=r.getBoundingClientRect(),cur=it.cur(),pop=document.createElement("div");
@@ -571,15 +607,18 @@ sv.disabled=true;ms.textContent="Menyimpan...";var l=nm(cu||{}).l;
 sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:(f+" "+l).trim()}}).then(function(r){sv.disabled=false;if(r&&r.error){ms.textContent="Gagal menyimpan";return}
 var nu=(r&&r.data&&r.data.user)||cu;cu=nu;stUser=nu;try{isi(nu)}catch(e){}fill(nu,1);ms.textContent="Tersimpan"},function(){sv.disabled=false;ms.textContent="Gagal menyimpan"})}}
 function render(){
-closePop();
-var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum"}[tab]);mb.hidden=!sit;
+closePop();body.onclick=umumClick;
+var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum"}[tab]);mb.hidden=!sub;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){var on=b.getAttribute("data-t")===tab&&!q;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+if(sub==="switch"){switchView();return}
+if(sub==="phone"){phoneView();return}
 if(sub){var it=SXITEMS.filter(function(x){return x.k===sub})[0];
 if(it.page){body.innerHTML=it.page();if(it.bind)it.bind(body);return}
 if(it.soon){body.innerHTML='<div class="sx-emp">'+SXI.soon+'<span>Segera hadir</span></div>';return}
 var cur=it.cur();
 body.innerHTML='<div class="sx-sub"><button class="sx-bk" type="button" aria-label="Kembali">'+SXI.bk+'</button><h3>'+it.l+'</h3></div><div class="sx-grp">'+it.opts().map(function(o){return '<button class="sx-row sx-opt'+(o[2]?' off':'')+'" type="button" data-v="'+esc(o[0])+'"'+(o[2]?' disabled':'')+'>'+(o[3]?'<span class="sx-dot" style="background:'+o[3]+'"></span>':'')+'<span class="sx-rl">'+esc(o[1])+'</span>'+(o[0]===cur?SXI.ck:'')+'</button>'}).join("")+'</div>';return}
 if(tab==="profil"&&!q){profil();return}
+if(tab==="akun"&&!q){akun();return}
 var list=SXITEMS;
 if(q){var t=q.toLowerCase();list=list.filter(function(x){return x.l.toLowerCase().indexOf(t)>-1})}
 else if(tab!=="umum"){body.innerHTML=empty();return}
@@ -588,11 +627,12 @@ var h=q?'':'<h3 class="sx-h">Umum</h3>',last="";
 if(q)h='<div class="sx-grp">'+list.map(row).join("")+'</div>';
 else{list.forEach(function(x,n){if(x.s!==last){if(last)h+='</div>';h+=(x.s==="-"?'<div class="sx-gap"></div>':'<div class="sx-sec">'+x.s+'</div>')+'<div class="sx-grp">';last=x.s}h+=row(x)});h+='</div>'}
 body.innerHTML=h}
-body.onclick=function(e){var r=e.target.closest(".sx-row"),b=e.target.closest(".sx-bk");
+function umumClick(e){var r=e.target.closest(".sx-row"),b=e.target.closest(".sx-bk");
 if(b){sub=null;render();return}
 if(!r)return;
 if(r.hasAttribute("data-k")){var ki=SXITEMS.filter(function(x){return x.k===r.getAttribute("data-k")})[0];if(ki.act){stClose();$("pfOut").click()}else if(ki.soon||ki.page){sub=ki.k;render();body.scrollTop=0}else openPop(r,ki);return}
-if(r.hasAttribute("data-v")){var it=SXITEMS.filter(function(x){return x.k===sub})[0];it.pick(r.getAttribute("data-v"));render()}};
+if(r.hasAttribute("data-v")){var it=SXITEMS.filter(function(x){return x.k===sub})[0];it.pick(r.getAttribute("data-v"));render()}}
+body.onclick=umumClick;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");sub=null;q="";inp.value="";render();body.scrollTop=0}});
 inp.oninput=function(){q=inp.value.trim();sub=null;render()};
 Array.prototype.forEach.call(back.querySelectorAll(".sx-x"),function(b){b.onclick=stClose});back.querySelector(".sx-mh .sx-bk").onclick=function(){sub=null;render()};
