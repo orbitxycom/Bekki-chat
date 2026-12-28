@@ -478,6 +478,9 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".sx-body{padding:12px 18px 24px}.sx-h{margin:4px 4px 14px;font-size:17px}.sx-sec{margin:16px 4px 8px;font-size:13px}.sx-sub{margin:0 0 14px -6px}.sx-sub h3{font-size:17px}"
 +".sx-grp{border-radius:16px}.sx-row{gap:12px;min-height:52px;padding:0 14px}.sx-row+.sx-row::before{left:56px}"
 +".sx-ri{width:30px;height:30px;border-radius:9px}.sx-rl{flex:0 1 auto;font-size:15px}.sx-rv{flex:1;max-width:none;text-align:right;font-size:14px}.sx-ch{width:16px;height:16px}"
++".sx-mh{display:flex;align-items:center;gap:4px;flex:none;height:52px;padding:0 22px;border-top:1px solid color-mix(in oklab,var(--foreground) 7%,transparent);background:color-mix(in oklab,var(--foreground) 3%,transparent)}"
++".sx-mh h2{margin:0;font-size:17px;font-weight:600}.sx-mh .sx-x{display:none}.sx-mh .sx-bk{margin-left:-14px}.sx-mh .sx-bk[hidden]{display:none}"
++".sx-body{border-top:0;padding-top:4px}.sx-h,.sx-sub{display:none}.sx-sec:first-child{margin-top:8px}"
 +".sx-opt .sx-rl{flex:1}.sx-emp{font-size:15px}.sx-emp svg{width:60px;height:60px}}";
 var SXI={
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
