@@ -1493,3 +1493,9 @@ html.dark .as-github{filter:invert(1);mix-blend-mode:screen}
 .as-n{margin:20px 8px 0;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted-foreground)}
 .as-n a{color:var(--foreground);font-weight:600;text-decoration:none}
 @media (min-width:640px){.as-back{align-items:center}.as-sheet{border-radius:24px;transform:translateY(24px);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}.as-back.in .as-sheet{opacity:1}.as-back.out .as-sheet{opacity:0;transform:translateY(24px)}}
+
+/* tanda huruf polos bila file logo belum ada (bukan logo merek) */
+.as-mono{position:absolute;left:20px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;display:none;place-items:center;font-style:normal;font-size:12px;font-weight:600;border:1.5px solid currentColor;box-sizing:border-box}
+
+/* logo tidak bisa ditekan lama, diseret, atau dipilih */
+.as-lg,.plg-lg,.as-mono{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
