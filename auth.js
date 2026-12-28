@@ -94,11 +94,27 @@ return push().then(function(){return false})
 if(M1&&M2){ready=sb.auth.setSession({access_token:decodeURIComponent(M1[1]),refresh_token:decodeURIComponent(M2[1])}).catch(function(){});history.replaceState(null,"",location.pathname+location.search)}
 /* token pengguna yang sedang login, dipakai script.js saat memanggil server */
 window.bekkiToken=function(){return sb.auth.getSession().then(function(r){return r&&r.data&&r.data.session?r.data.session.access_token:KEY}).catch(function(){return KEY})};
+/* ===== beberapa akun di satu browser (disimpan per browser, tidak ikut sinkron server) ===== */
+var AK="bekki_accounts_v1";
+function acctAll(){try{var x=JSON.parse(localStorage.getItem(AK)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function acctPut(x){try{localStorage.setItem(AK,JSON.stringify(x.slice(0,5)))}catch(e){}}
+function acctName(u){var m=(u&&u.user_metadata)||{},n=m.full_name||m.name||((m.first_name||"")+" "+(m.last_name||"")).trim();return n||String((u&&u.email)||"").split("@")[0]||"Akun"}
+function acctSave(s){if(!s||!s.user||!s.access_token||!s.refresh_token)return;var all=acctAll(),rec={id:s.user.id,email:s.user.email||"",name:acctName(s.user),at:s.access_token,rt:s.refresh_token,ts:Date.now()},i=-1;all.forEach(function(x,k){if(x.id===rec.id)i=k});if(i>-1)all[i]=rec;else all.push(rec);acctPut(all)}
+function acctDrop(id){acctPut(acctAll().filter(function(x){return x.id!==id}))}
+function curSession(){return sb.auth.getSession().then(function(r){return r&&r.data&&r.data.session?r.data.session:null}).catch(function(){return null})}
+function acctSwitch(id){var t=acctAll().filter(function(x){return x.id===id})[0];if(!t)return Promise.resolve(false);
+return curSession().then(function(s){acctSave(s)}).then(function(){return push()}).then(function(){syncOn=false;userOut=true;
+return sb.auth.setSession({access_token:t.at,refresh_token:t.rt})}).then(function(r){
+if(!r||r.error||!r.data||!r.data.session){acctDrop(id);userOut=false;syncOn=true;return false}
+acctSave(r.data.session);location.reload();return true}).catch(function(){acctDrop(id);userOut=false;syncOn=true;return false})}
+function acctAdd(){return curSession().then(function(s){acctSave(s)}).then(function(){return Promise.race([push(),new Promise(function(r){setTimeout(r,2000)})])}).then(function(){syncOn=false;userOut=true;clearLocal();toLogin("tambah-akun")})}
+window.bekkiAccts={list:function(){return acctAll().filter(function(x){return x.id!==syncUid}).map(function(x){return{id:x.id,name:x.name,email:x.email}})},switchTo:acctSwitch,add:acctAdd};
 /* keluar: hapus sesi di browser ini pasti (tanpa bergantung pada jaringan), lalu ke halaman login */
 function clearLocal(){try{clearSyncLocal();[localStorage,sessionStorage].forEach(function(st){Object.keys(st).forEach(function(k){if(/^sb-.*-auth-token/.test(k)||/^sb-.*-code-verifier/.test(k))st.removeItem(k)})})}catch(e){}}
 window.bekkiLogout=function(scope){
 var done=false,t0=Promise.race([Promise.all([push(),devDel()]),new Promise(function(r){setTimeout(r,2000)})]);t0.then(function(){syncOn=false;go(scope)});};
 function go(scope){
+try{if(syncUid)acctDrop(syncUid)}catch(e){}
 userOut=true;var done=false;function fin(){if(done)return;done=true;try{sb.auth.signOut({scope:"local"}).catch(function(){})}catch(e){}clearLocal();toLogin("keluar")}
 var t=setTimeout(fin,scope==="global"?3500:1500);
 try{sb.auth.signOut({scope:scope==="global"?"global":"local"}).then(function(){clearTimeout(t);fin()},function(){clearTimeout(t);fin()})}catch(e){clearTimeout(t);fin()}}
@@ -111,7 +127,7 @@ b.onclick=logout;foot.appendChild(b)}
 ready.then(function(){L("ready selesai");return sb.auth.getSession()}).then(function(r){
 L("getSession: sesi="+!!(r&&r.data&&r.data.session)+(r&&r.error?" error="+r.error.message:""));
 if(!(r&&r.data&&r.data.session)){if(isBan(r&&r.error)){toSuspended(lastEmail(),true);return}toLogin("tidak ada sesi");return}
-var uid=r.data.session.user.id;try{if(r.data.session.user.email)localStorage.setItem(EK,r.data.session.user.email)}catch(e){}
+var uid=r.data.session.user.id;acctSave(r.data.session);try{if(r.data.session.user.email)localStorage.setItem(EK,r.data.session.user.email)}catch(e){}
 var em=r.data.session.user.email||"";
 return Promise.race([em?sb.rpc("status_ban",{p_email:em}).then(function(x){return !!(x&&x.data&&x.data[0])},function(){return false}):Promise.resolve(false),new Promise(function(x){setTimeout(function(){x(false)},2500)})]).then(function(banned){
 L("cek ban selesai banned="+banned);if(banned){toSuspended(em,true);return true}
@@ -119,7 +135,7 @@ return Promise.race([pullSync(uid),new Promise(function(x){setTimeout(function()
 if(location.search.indexOf("code=")>-1)history.replaceState(null,"",location.pathname);else if(location.href.indexOf("#")>-1)history.replaceState(null,"",location.pathname+location.search);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addLogout);else addLogout()
 })}).catch(function(e){L("exception: "+(e&&e.message));isBan(e)?toSuspended(lastEmail(),true):toLogin("exception")});
-sb.auth.onAuthStateChange(function(ev){L("event "+ev);if(ev==="SIGNED_OUT"&&!userOut)toSuspended(lastEmail(),false)});
+sb.auth.onAuthStateChange(function(ev,ss){L("event "+ev);if((ev==="TOKEN_REFRESHED"||ev==="SIGNED_IN")&&ss)acctSave(ss);if(ev==="SIGNED_OUT"&&!userOut)toSuspended(lastEmail(),false)});
 setTimeout(function(){var h=document.documentElement;if(h.classList.contains("auth-ok"))return;L("batas waktu 9 dtk terlewati");
 /* terlambat (jaringan lambat): jangan tendang akun yang sudah punya sesi, cukup tampilkan aplikasinya */
 Promise.race([sb.auth.getSession(),new Promise(function(r){setTimeout(function(){r(null)},3000)})]).then(function(r){
