@@ -331,8 +331,6 @@ const delPrj=p=>{window.bekkiConfirm("Hapus proyek ini?","Proyek â€œ"+p.name+"â€
 /* Chats bisa dilipat */
 const setChats=o=>{hist.hidden=!o;tog.setAttribute("aria-expanded",o?"true":"false");tog.classList.toggle("shut",!o);try{localStorage.setItem(OK,o?"1":"0")}catch{}};
 let co=!0;try{co=localStorage.getItem(OK)!=="0"}catch{}setChats(co);tog.onclick=()=>setChats(hist.hidden);
-$("chAdd").onclick=()=>{window.bekkiNew&&window.bekkiNew()};
-$("chFilter").onclick=()=>{const q=document.getElementById("sbQ");q?q.focus():0};
 /* menu kecil (titik tiga) */
 let pop=null;const pk=e=>{e.key==="Escape"&&closePop()};const closePop=()=>{pop&&pop.remove();pop=null;document.removeEventListener("pointerdown",outside,!0);document.removeEventListener("keydown",pk,!0)};
 const outside=e=>{pop&&!pop.contains(e.target)&&closePop()};
