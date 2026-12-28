@@ -467,7 +467,18 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".sx-main{display:flex;flex-direction:column;flex:1;min-width:0}"
 +".sx-mh{display:flex;align-items:center;justify-content:center;position:relative;flex:none;height:76px;padding:0 72px}"
 +".sx-mh h2{margin:0;font-size:19px;font-weight:600}.sx-mh .sx-x{position:absolute;right:20px;top:18px}.sx-mh .sx-bk{position:absolute;left:20px;top:18px}.sx-mh .sx-bk[hidden]{display:none}"
-+".sx-body{border-top:0;background:transparent;padding:8px 32px 32px}.sx-h,.sx-sub{display:none}.sx-sec:first-child{margin-top:0}}";
++".sx-body{border-top:0;background:transparent;padding:8px 32px 32px}.sx-h,.sx-sub{display:none}.sx-sec:first-child{margin-top:0}}"
++"@media(max-width:700px){"
++".sx-box{height:min(88dvh,720px);border-radius:24px 24px 0 0}"
++".sx-head{padding:18px 16px 0 22px}.sx-head h2{font-size:18px}.sx-x,.sx-bk{width:36px;height:36px}.sx-x svg,.sx-bk svg{width:20px;height:20px}"
++".sx-srch{gap:8px;margin:14px 18px 0;height:42px;padding:0 14px;border-radius:14px}.sx-srch svg{width:18px;height:18px}.sx-srch input{font-size:16px}"
++".sx-tabs{gap:2px;margin:10px 12px 0;padding-bottom:10px}"
++".sx-tab{gap:8px;height:44px;padding:0 12px 0 6px;font-size:15px;border-radius:14px}"
++".sx-ti{width:28px;height:28px;border-radius:9px;font-size:12px}.sx-ti svg,.sx-ri svg{width:17px;height:17px}"
++".sx-body{padding:12px 18px 24px}.sx-h{margin:4px 4px 14px;font-size:17px}.sx-sec{margin:16px 4px 8px;font-size:13px}.sx-sub{margin:0 0 14px -6px}.sx-sub h3{font-size:17px}"
++".sx-grp{border-radius:16px}.sx-row{gap:12px;min-height:52px;padding:0 14px}.sx-row+.sx-row::before{left:56px}"
++".sx-ri{width:30px;height:30px;border-radius:9px}.sx-rl{flex:0 1 auto;font-size:15px}.sx-rv{flex:1;max-width:none;text-align:right;font-size:14px}.sx-ch{width:16px;height:16px}"
++".sx-opt .sx-rl{flex:1}.sx-emp{font-size:15px}.sx-emp svg{width:60px;height:60px}}";
 var SXI={
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 x:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
