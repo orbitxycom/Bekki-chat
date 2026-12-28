@@ -1446,3 +1446,13 @@ html .sidebar:not(.closed) .pf-card .pf-av{width:32px;height:32px;border-radius:
 html .sidebar:not(.closed) .pf-card .pf-name{font-size:13.5px;font-weight:500;line-height:1.25}
 html .sidebar:not(.closed) .pf-card .pf-sub{font-size:11.5px;line-height:1.25}
 html .sidebar:not(.closed) .pf-card::after{font-size:18px;opacity:.5;padding-bottom:5px}
+
+/* menu profil dan kotak pengaturan: warna dan ukuran sama dengan kotak cari */
+html #pfMenu.pf-menu{padding:6px;border-radius:14px;background:oklch(.97 0 0);border:1px solid oklch(.9 0 0);box-shadow:0 12px 32px -12px rgba(0,0,0,.22)}
+html.dark #pfMenu.pf-menu{background:oklch(.19 0 0);border:1px solid oklch(.27 0 0);box-shadow:0 14px 36px -10px rgba(0,0,0,.6)}
+html #pfMenu .pf-item{height:38px;gap:10px;padding:0 10px;font-size:13.5px;border-radius:8px}
+html #pfMenu .pf-item:hover,html #pfMenu #pfOut:hover{background:oklch(.93 0 0)}
+html.dark #pfMenu .pf-item:hover,html.dark #pfMenu #pfOut:hover{background:oklch(.25 0 0)}
+html #pfMenu .pf-item>svg:first-child{width:18px;height:18px;font-size:18px;opacity:.85}
+html #pfMenu .pf-sep{margin:4px 6px}
+html .st-who .pf-av{border-radius:50%;background:var(--foreground);color:var(--background)}
