@@ -949,7 +949,7 @@ input,textarea{caret-color:var(--foreground)}
 @media (prefers-reduced-motion:reduce){#pfMenu.pf-menu,#pfMenu .pf-item{animation:none}}
 
 /* tarik-untuk-refresh */
-.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:60;height:38px;padding:0 16px 0 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--background);color:var(--foreground);border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translate(-50%,-40px);transition:opacity .2s,transform .25s var(--ease-spring);pointer-events:none}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:60;height:38px;padding:0;border-radius:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;white-space:nowrap;background:none;color:color-mix(in oklab,var(--foreground) 72%,transparent);border:0;box-shadow:none;opacity:0;transform:translate(-50%,-40px);transition:opacity .2s,transform .25s var(--ease-spring);pointer-events:none}
 .ptr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .ptr svg{flex:none}
 .ptr.spin svg{animation:ptrSp .8s linear infinite}
