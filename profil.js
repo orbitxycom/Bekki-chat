@@ -479,7 +479,7 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".sx-msg{min-height:20px;text-align:center;font-size:14px;color:color-mix(in oklab,var(--foreground) 60%,transparent)}"
 +".sx-pop{position:absolute;z-index:6;padding:6px;max-height:min(340px,70%);overflow-y:auto;border:1px solid color-mix(in oklab,var(--foreground) 12%,transparent);border-radius:12px;background:var(--background);box-shadow:none;animation:sxf .14s ease both}"
 +".sx-po{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:46px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}"
-+".sx-po:hover{background:color-mix(in oklab,var(--foreground) 7%,transparent)}.sx-po:disabled{opacity:.4;cursor:not-allowed}.sx-po .sx-dot{margin-right:10px}.sx-po span{display:flex;align-items:center}"
++".sx-po:hover{background:color-mix(in oklab,var(--foreground) 7%,transparent)}.sx-po:disabled{opacity:.4;cursor:not-allowed}.sx-po .sx-dot{margin-right:10px}.sx-poi{display:inline-grid;margin-right:14px}.sx-poi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sx-po span{display:flex;align-items:center}"
 +".sx-gap{height:20px}"
 +".sx-card{padding:20px;border-radius:20px;background:color-mix(in oklab,var(--foreground) 6%,transparent)}.sx-ct{display:flex;align-items:center;justify-content:space-between}"
 +".sx-ri.big{width:52px;height:52px;border-radius:15px}.sx-ri.big svg{width:28px;height:28px}"
@@ -526,12 +526,14 @@ brain:'<svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M12 6.5A3.5 3.5 0 0
 out:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 idc:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2M14.5 10h3.5M14.5 14h3.5"/></svg>',
 phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+theme:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
 plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
 ch:'<svg class="sx-ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
 bk:'<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>',
 ck:'<svg class="sx-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 emp:'<svg viewBox="0 0 64 64"><circle cx="28" cy="28" r="20"/><path d="m43 43 15 15"/><path d="M15 28c3.6-6.4 8.6-9.6 13-9.6S37.4 21.6 41 28c-3.6 6.4-8.6 9.6-13 9.6S18.6 34.4 15 28z"/><circle cx="28" cy="28" r="3.6"/></svg>'};
 var SXM=[["1.1","Bekki 1.1",1],["1.5","Bekki 1.5",0],["1.10","Bekki 1.10",0]];
+var SXT=[["system","Sistem",0,null,'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>'],["light","Terang",0,null,'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'],["dark","Gelap",0,null,'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>']];
 function sxMem(){try{return localStorage.getItem("bekki_memori")!=="0"}catch(e){return true}}
 function sxModel(){var m="1.1";try{m=localStorage.getItem("bekki_model")||"1.1"}catch(e){}return SXM.filter(function(x){return x[0]===m&&x[2]})[0]||SXM[0]}
 var SXITEMS=[
@@ -542,6 +544,8 @@ var SXITEMS=[
  opts:function(){return [["chat","Obrolan"]]},cur:function(){return "chat"},pick:function(v){try{localStorage.setItem("bekki_mode_def",v)}catch(e){}}},
 {k:"model",s:"Obrolan",l:"Model default",i:SXI.model,val:function(){return sxModel()[1]},
  opts:function(){return SXM.map(function(x){return [x[0],x[1]+(x[2]?"":" (tidak tersedia)"),!x[2]]})},cur:function(){return sxModel()[0]},pick:function(v){try{localStorage.setItem("bekki_model",v)}catch(e){}}},
+{k:"theme",s:"-",tab:"tema",l:"Tema",i:SXI.theme,val:function(){return SXT.filter(function(x){return x[0]===mode()})[0][1]},
+ opts:function(){return SXT},cur:function(){return mode()},pick:function(v){setTheme(v)}},
 {k:"imp",s:"Data",l:"Impor dan sinkronisasi data",i:SXI.db,page:function(){return ""}},
 {k:"mem",s:"Data",l:"Memori",t:"Kelola memori",i:SXI.brain,val:function(){return sxMem()?"Aktif":"Nonaktif"},
  page:function(){var on=sxMem();return '<div class="sx-card"><div class="sx-ct"><span class="sx-ri big">'+SXI.brain+'</span><button class="sx-sw'+(on?' on':'')+'" type="button" role="switch" aria-checked="'+on+'" aria-label="Memori"><i></i></button></div><h3>Memori</h3><p>Saat diaktifkan, Bekki akan merangkum dan mengingat detail penting dari obrolanmu untuk memberikan lebih banyak respons yang relevan. Saat memori dinonaktifkan, Bekki tidak lagi merangkum atau menggunakan detail tersebut.</p></div>'},
@@ -553,7 +557,7 @@ var tab="umum",sub=null,q="",cu=null,openK=null;
 var back=document.createElement("div");back.className="sx-back";
 back.innerHTML='<div class="sx-box" role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="sx-side"><div class="sx-head"><h2>Pengaturan</h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div>'
 +'<label class="sx-srch">'+SXI.search+'<input type="search" placeholder="Cari" autocomplete="off" enterkeyhint="search" aria-label="Cari pengaturan"></label>'
-+'<div class="sx-tabs" role="tablist"><button class="sx-tab" role="tab" data-t="profil" type="button"><span class="sx-ti av" id="sxAv">?</span><span class="sx-tl">Profil</span><span class="sx-pw"><b id="sxPn"></b><small id="sxPe"></small></span></button><button class="sx-tab" role="tab" data-t="akun" type="button"><span class="sx-ti">'+SXI.acct+'</span><span class="sx-tl">Akun</span></button><button class="sx-tab" role="tab" data-t="umum" type="button"><span class="sx-ti">'+SXI.gear+'</span><span class="sx-tl">Umum</span></button></div></div>'
++'<div class="sx-tabs" role="tablist"><button class="sx-tab" role="tab" data-t="profil" type="button"><span class="sx-ti av" id="sxAv">?</span><span class="sx-tl">Profil</span><span class="sx-pw"><b id="sxPn"></b><small id="sxPe"></small></span></button><button class="sx-tab" role="tab" data-t="akun" type="button"><span class="sx-ti">'+SXI.acct+'</span><span class="sx-tl">Akun</span></button><button class="sx-tab" role="tab" data-t="umum" type="button"><span class="sx-ti">'+SXI.gear+'</span><span class="sx-tl">Umum</span></button><button class="sx-tab" role="tab" data-t="tema" type="button"><span class="sx-ti">'+SXI.theme+'</span><span class="sx-tl">Tema</span></button></div></div>'
 +'<div class="sx-main"><div class="sx-mh"><button class="sx-bk" type="button" aria-label="Kembali" hidden>'+SXI.bk+'</button><h2></h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div><div class="sx-body" role="tabpanel"></div></div></div>';
 document.body.appendChild(back);stEl=back;
 if(!document.getElementById("sxCss")){var st=document.createElement("style");st.id="sxCss";st.textContent=SXCSS;document.head.appendChild(st)}
@@ -587,7 +591,7 @@ function closePop(){var o=back.querySelector(".sx-pop");if(o)o.remove();openK=nu
 function openPop(r,it){var same=openK===it.k;closePop();if(same)return;openK=it.k;
 var box=back.querySelector(".sx-box"),br=box.getBoundingClientRect(),rr=r.getBoundingClientRect(),cur=it.cur(),pop=document.createElement("div");
 pop.className="sx-pop";pop.setAttribute("role","listbox");
-pop.innerHTML=it.opts().map(function(o){return '<button class="sx-po" type="button" role="option" data-v="'+esc(o[0])+'"'+(o[2]?' disabled':'')+' aria-selected="'+(o[0]===cur)+'"><span>'+(o[3]?'<i class="sx-dot" style="background:'+o[3]+'"></i>':'')+esc(o[1])+'</span>'+(o[0]===cur?SXI.ck:'')+'</button>'}).join("");
+pop.innerHTML=it.opts().map(function(o){return '<button class="sx-po" type="button" role="option" data-v="'+esc(o[0])+'"'+(o[2]?' disabled':'')+' aria-selected="'+(o[0]===cur)+'"><span>'+(o[3]?'<i class="sx-dot" style="background:'+o[3]+'"></i>':'')+(o[4]?'<b class="sx-poi">'+o[4]+'</b>':'')+esc(o[1])+'</span>'+(o[0]===cur?SXI.ck:'')+'</button>'}).join("");
 box.appendChild(pop);var w=Math.min(250,br.width-24),h=pop.offsetHeight;pop.style.width=w+"px";
 var left=Math.max(12,Math.min(rr.right-br.left-w,br.width-w-12)),top=rr.bottom-br.top+6;if(top+h>br.height-12)top=Math.max(12,rr.top-br.top-h-6);
 pop.style.left=left+"px";pop.style.top=top+"px";
@@ -608,7 +612,7 @@ sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:(f+" "+l).trim()}})
 var nu=(r&&r.data&&r.data.user)||cu;cu=nu;stUser=nu;try{isi(nu)}catch(e){}fill(nu,1);ms.textContent="Tersimpan"},function(){sv.disabled=false;ms.textContent="Gagal menyimpan"})}}
 function render(){
 closePop();body.onclick=umumClick;
-var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":sub==="profil"?"Profil":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum"}[tab]);mb.hidden=!sub;
+var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":sub==="profil"?"Profil":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum",tema:"Tema"}[tab]);mb.hidden=!sub;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){var on=b.getAttribute("data-t")===tab&&!q;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
 if(sub==="profil"){profil();return}
 if(sub==="switch"){switchView();return}
@@ -620,13 +624,12 @@ var cur=it.cur();
 body.innerHTML='<div class="sx-sub"><button class="sx-bk" type="button" aria-label="Kembali">'+SXI.bk+'</button><h3>'+it.l+'</h3></div><div class="sx-grp">'+it.opts().map(function(o){return '<button class="sx-row sx-opt'+(o[2]?' off':'')+'" type="button" data-v="'+esc(o[0])+'"'+(o[2]?' disabled':'')+'>'+(o[3]?'<span class="sx-dot" style="background:'+o[3]+'"></span>':'')+'<span class="sx-rl">'+esc(o[1])+'</span>'+(o[0]===cur?SXI.ck:'')+'</button>'}).join("")+'</div>';return}
 if(tab==="profil"&&!q){profil();return}
 if(tab==="akun"&&!q){akun();return}
-var list=SXITEMS;
+var list=q?SXITEMS:SXITEMS.filter(function(x){return (x.tab||"umum")===tab});
 if(q){var t=q.toLowerCase();list=list.filter(function(x){return x.l.toLowerCase().indexOf(t)>-1})}
-else if(tab!=="umum"){body.innerHTML=empty();return}
 if(!list.length){body.innerHTML=empty();return}
-var h=q?'':'<h3 class="sx-h">Umum</h3>',last="";
+var h=q?'':'<h3 class="sx-h">'+(tab==='tema'?'Tema':'Umum')+'</h3>',last="";
 if(q)h='<div class="sx-grp">'+list.map(row).join("")+'</div>';
-else{list.forEach(function(x,n){if(x.s!==last){if(last)h+='</div>';h+=(x.s==="-"?'<div class="sx-gap"></div>':'<div class="sx-sec">'+x.s+'</div>')+'<div class="sx-grp">';last=x.s}h+=row(x)});h+='</div>'}
+else{list.forEach(function(x,n){if(x.s!==last){if(last)h+='</div>';h+=(x.s==="-"?(last?'<div class="sx-gap"></div>':''):'<div class="sx-sec">'+x.s+'</div>')+'<div class="sx-grp">';last=x.s}h+=row(x)});h+='</div>'}
 body.innerHTML=h}
 function umumClick(e){var r=e.target.closest(".sx-row"),b=e.target.closest(".sx-bk");
 if(b){sub=null;render();return}
