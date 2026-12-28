@@ -452,7 +452,22 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".sx-emp svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}"
 +"@keyframes sxf{from{opacity:0}to{opacity:1}}@keyframes sxu{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}"
 +"@media(min-width:701px){.sx-back{align-items:center;padding:20px}.sx-box{height:min(680px,90dvh);border-bottom:1px solid var(--lg-bd,var(--border));border-radius:26px;box-shadow:0 24px 80px rgba(0,0,0,.4)}}"
-+"@media(prefers-reduced-transparency:reduce){.sx-box,.sx-back{-webkit-backdrop-filter:none;backdrop-filter:none}.sx-box{background:var(--background)}}";
++"@media(prefers-reduced-transparency:reduce){.sx-box,.sx-back{-webkit-backdrop-filter:none;backdrop-filter:none}.sx-box{background:var(--background)}}"
++".sx-side,.sx-main{display:contents}.sx-mh{display:none}.sx-pw{display:none}"
++"@media(min-width:701px){"
++".sx-box{max-width:none;width:min(960px,94vw);height:min(680px,90dvh);flex-direction:row}"
++".sx-side{display:flex;flex-direction:column;flex:none;width:312px;padding:20px 16px;overflow-y:auto;border-right:1px solid color-mix(in oklab,var(--foreground) 8%,transparent)}"
++".sx-head{display:none}.sx-srch{margin:0 0 20px;height:52px}"
++".sx-tabs{flex-direction:column;gap:4px;margin:0;padding:0;overflow:visible}"
++".sx-tab{width:100%;height:60px;padding:0 14px 0 10px;gap:14px;font-size:17px;border-radius:18px}"
++".sx-ti{width:40px;height:40px;border-radius:13px}.sx-ti svg{width:22px;height:22px}"
++".sx-tab[data-t=profil]{height:84px;margin-bottom:8px;padding:0 12px}.sx-tab[data-t=profil] .sx-ti{width:56px;height:56px;font-size:20px}"
++".sx-tab[data-t=profil] .sx-tl{display:none}.sx-tab[data-t=profil] .sx-pw{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}"
++".sx-pw b{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sx-pw small{font-size:14px;font-weight:400;color:color-mix(in oklab,var(--foreground) 55%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
++".sx-main{display:flex;flex-direction:column;flex:1;min-width:0}"
++".sx-mh{display:flex;align-items:center;justify-content:center;position:relative;flex:none;height:76px;padding:0 72px}"
++".sx-mh h2{margin:0;font-size:19px;font-weight:600}.sx-mh .sx-x{position:absolute;right:20px;top:18px}.sx-mh .sx-bk{position:absolute;left:20px;top:18px}.sx-mh .sx-bk[hidden]{display:none}"
++".sx-body{border-top:0;background:transparent;padding:8px 32px 32px}.sx-h,.sx-sub{display:none}.sx-sec:first-child{margin-top:0}}";
 var SXI={
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 x:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
@@ -485,16 +500,17 @@ function stOpen(){
 tutup();stClose();
 var tab="umum",sub=null,q="";
 var back=document.createElement("div");back.className="sx-back";
-back.innerHTML='<div class="sx-box" role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="sx-head"><h2>Pengaturan</h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div>'
+back.innerHTML='<div class="sx-box" role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="sx-side"><div class="sx-head"><h2>Pengaturan</h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div>'
 +'<label class="sx-srch">'+SXI.search+'<input type="search" placeholder="Cari" autocomplete="off" enterkeyhint="search" aria-label="Cari pengaturan"></label>'
-+'<div class="sx-tabs" role="tablist"><button class="sx-tab" role="tab" data-t="profil" type="button"><span class="sx-ti av" id="sxAv">?</span>Profil</button><button class="sx-tab" role="tab" data-t="akun" type="button"><span class="sx-ti">'+SXI.acct+'</span>Akun</button><button class="sx-tab" role="tab" data-t="umum" type="button"><span class="sx-ti">'+SXI.gear+'</span>Umum</button></div>'
-+'<div class="sx-body" role="tabpanel"></div></div>';
++'<div class="sx-tabs" role="tablist"><button class="sx-tab" role="tab" data-t="profil" type="button"><span class="sx-ti av" id="sxAv">?</span><span class="sx-tl">Profil</span><span class="sx-pw"><b id="sxPn"></b><small id="sxPe"></small></span></button><button class="sx-tab" role="tab" data-t="akun" type="button"><span class="sx-ti">'+SXI.acct+'</span><span class="sx-tl">Akun</span></button><button class="sx-tab" role="tab" data-t="umum" type="button"><span class="sx-ti">'+SXI.gear+'</span><span class="sx-tl">Umum</span></button></div></div>'
++'<div class="sx-main"><div class="sx-mh"><button class="sx-bk" type="button" aria-label="Kembali" hidden>'+SXI.bk+'</button><h2></h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div><div class="sx-body" role="tabpanel"></div></div></div>';
 document.body.appendChild(back);stEl=back;
 if(!document.getElementById("sxCss")){var st=document.createElement("style");st.id="sxCss";st.textContent=SXCSS;document.head.appendChild(st)}
 var body=back.querySelector(".sx-body"),inp=back.querySelector("input");
 function row(it){return '<button class="sx-row" type="button" data-k="'+it.k+'"><span class="sx-ri">'+it.i+'</span><span class="sx-rl">'+it.l+'</span><span class="sx-rv">'+esc(it.val())+'</span>'+SXI.ch+'</button>'}
 function empty(){return '<div class="sx-emp">'+SXI.emp+'<span>Tidak ditemukan</span></div>'}
 function render(){
+var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?sit.l:(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum"}[tab]);mb.hidden=!sit;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){var on=b.getAttribute("data-t")===tab&&!q;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
 if(sub){var it=SXITEMS.filter(function(x){return x.k===sub})[0],cur=it.cur();
 body.innerHTML='<div class="sx-sub"><button class="sx-bk" type="button" aria-label="Kembali">'+SXI.bk+'</button><h3>'+it.l+'</h3></div><div class="sx-grp">'+it.opts().map(function(o){return '<button class="sx-row sx-opt'+(o[2]?' off':'')+'" type="button" data-v="'+esc(o[0])+'"'+(o[2]?' disabled':'')+'>'+(o[3]?'<span class="sx-dot" style="background:'+o[3]+'"></span>':'')+'<span class="sx-rl">'+esc(o[1])+'</span>'+(o[0]===cur?SXI.ck:'')+'</button>'}).join("")+'</div>';return}
@@ -513,10 +529,10 @@ if(r.hasAttribute("data-k")){sub=r.getAttribute("data-k");render();body.scrollTo
 if(r.hasAttribute("data-v")){var it=SXITEMS.filter(function(x){return x.k===sub})[0];it.pick(r.getAttribute("data-v"));render()}};
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");sub=null;q="";inp.value="";render();body.scrollTop=0}});
 inp.oninput=function(){q=inp.value.trim();sub=null;render()};
-back.querySelector(".sx-x").onclick=stClose;
+Array.prototype.forEach.call(back.querySelectorAll(".sx-x"),function(b){b.onclick=stClose});back.querySelector(".sx-mh .sx-bk").onclick=function(){sub=null;render()};
 back.onclick=function(e){if(e.target===back)stClose()};
 document.addEventListener("keydown",function k(e){if(!stEl){document.removeEventListener("keydown",k);return}if(e.key==="Escape"){if(sub){sub=null;render()}else stClose()}});
-function fill(u){back.querySelector("#sxAv").textContent=inis(u||{})}
+function fill(u){u=u||{};var n=nm(u);back.querySelector("#sxAv").textContent=inis(u);back.querySelector("#sxPn").textContent=(n.f+" "+n.l).trim()||"Akun saya";back.querySelector("#sxPe").textContent=u.email||""}
 fill(null);render();
 var sb=window.bekkiSB;if(sb)sb.auth.getSession().then(function(r){if(stEl===back)fill(r&&r.data&&r.data.session?r.data.session.user:null)}).catch(function(){})}
 $("pfSettings").onclick=function(){stOpen()};
