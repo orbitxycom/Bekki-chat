@@ -570,7 +570,7 @@ body.innerHTML='<div class="sx-ak"><button class="sx-acard" type="button" data-a
 +'<button class="sx-row" type="button" data-a="google"><span class="sx-ri gg"><img src="Google.png" alt="" draggable="false"></span><span class="sx-rl">Google</span><span class="sx-rv'+(gg?'':' lnk')+'">'+(gg?esc(mask(u.email)):"Tautkan")+'</span>'+SXI.ch+'</button></div></div>';
 applyAv();var gi=body.querySelector(".sx-ri.gg img");if(gi)gi.onerror=function(){this.parentNode.textContent="G"};
 body.onclick=function(e){var r=e.target.closest("[data-a]");if(!r)return;var a=r.getAttribute("data-a");
-if(a==="profil"){tab="profil";render()}else if(a==="switch"||a==="phone"){sub=a;render();body.scrollTop=0}else if(a==="google")fail()}}
+if(a==="switch"||a==="phone"||a==="profil"){sub=a;render();body.scrollTop=0}else if(a==="google")fail()}}
 function fail(){if(window.bekkiToast)window.bekkiToast("Koneksi gagal. Coba lagi.")}
 function switchView(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya",A=window.bekkiAccts,l=A&&A.list?A.list():[];
 body.innerHTML='<div class="sx-grp"><button class="sx-ar" type="button"><span class="sx-aav st-big">'+esc(inis(u))+'</span><span class="sx-rl">'+esc(full)+'</span>'+SXI.ck+'</button>'
@@ -608,8 +608,9 @@ sb.auth.updateUser({data:{first_name:f,last_name:l,full_name:(f+" "+l).trim()}})
 var nu=(r&&r.data&&r.data.user)||cu;cu=nu;stUser=nu;try{isi(nu)}catch(e){}fill(nu,1);ms.textContent="Tersimpan"},function(){sv.disabled=false;ms.textContent="Gagal menyimpan"})}}
 function render(){
 closePop();body.onclick=umumClick;
-var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum"}[tab]);mb.hidden=!sub;
+var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":sub==="profil"?"Profil":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum"}[tab]);mb.hidden=!sub;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){var on=b.getAttribute("data-t")===tab&&!q;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+if(sub==="profil"){profil();return}
 if(sub==="switch"){switchView();return}
 if(sub==="phone"){phoneView();return}
 if(sub){var it=SXITEMS.filter(function(x){return x.k===sub})[0];
