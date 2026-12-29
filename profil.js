@@ -537,6 +537,7 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".kb-chip.none .kb-b{padding:0 14px;color:color-mix(in oklab,var(--foreground) 55%,transparent);font-weight:500}"
 +".kb-chip.rec{background:transparent;box-shadow:inset 0 0 0 1.5px var(--foreground)}.kb-chip.rec .kb-b{padding:0 14px;animation:kbp 1s ease-in-out infinite alternate}@keyframes kbp{from{opacity:.5}to{opacity:1}}"
 +".kb-b:focus-visible,.kb-x:focus-visible{outline:2px solid var(--foreground);outline-offset:-2px}.kb-none{min-height:200px}"
++".sx-emp .nf-img{width:96px;height:96px}@media(max-width:700px){.sx-emp .nf-img{width:84px;height:84px}}"
 +".kb-row[hidden],.kb-sec[hidden],.kb-grp[hidden],.kb-none[hidden]{display:none!important}"
 +"@media(prefers-reduced-motion:reduce){.kb-chip.rec .kb-b{animation:none}}"
 +"@media(min-width:701px){.sx-tx{margin-left:auto}.kb-bar{margin-bottom:12px}}"
@@ -640,7 +641,7 @@ document.body.appendChild(back);stEl=back;
 if(!document.getElementById("sxCss")){var st=document.createElement("style");st.id="sxCss";st.textContent=SXCSS;document.head.appendChild(st)}
 var body=back.querySelector(".sx-body"),inp=back.querySelector("input");
 function row(it){return '<button class="sx-row" type="button" data-k="'+it.k+'"><span class="sx-ri" style="--c:'+(it.c||"#8e8e93")+'">'+it.i+'</span><span class="sx-rl">'+it.l+'</span><span class="sx-rv">'+esc(it.val?it.val():"")+'</span>'+SXI.ch+'</button>'}
-function empty(){return '<div class="sx-emp">'+SXI.emp+'<span>Tidak ditemukan</span></div>'}
+function empty(){return '<div class="sx-emp"><img class="nf-img" src="tidak-ditemukan.png" alt="" draggable="false" onerror="this.style.display=\'none\'"><span>Pencarian tidak ditemukan</span></div>'}
 function chev(){return SXI.ch}
 function mask(m){var a=String(m||"").split("@");return a.length<2||!a[0]?"":a[0][0]+"***"+(a[0].length>1?a[0].slice(-1):"")+"@"+a[1]}
 function akun(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya";
@@ -729,7 +730,7 @@ return'<span class="kb-chip"><button class="kb-b" type="button" data-set="'+id+'
 function kbdView(){var h='<div class="kb-bar"><label class="kb-s">'+SXI.search+'<input type="search" placeholder="Cari pintasan" autocomplete="off" aria-label="Cari pintasan" value="'+esc(kq)+'"><span class="kb-ic">'+SXI.kbd+'</span></label><button class="kb-rs" type="button" aria-label="Atur ulang pintasan">'+SXI.undo+'</button></div>',last="";
 KDEF.forEach(function(x){if(x.s!==last){if(last)h+='</div>';h+='<div class="kb-sec sx-sec" data-s="'+esc(x.s)+'">'+esc(x.s)+'</div><div class="sx-grp kb-grp" data-s="'+esc(x.s)+'">';last=x.s}
 h+='<div class="kb-row" data-id="'+x.id+'" data-l="'+esc(x.l.toLowerCase())+'"><span class="kb-l">'+esc(x.l)+'</span>'+kchip(x.id)+'</div>'});
-h+='</div><div class="sx-emp kb-none" hidden>'+SXI.emp+'<span>Tidak ditemukan</span></div>';body.innerHTML=h;
+h+='</div><div class="sx-emp kb-none" hidden><img class="nf-img" src="tidak-ditemukan.png" alt="" draggable="false" onerror="this.style.display=\'none\'"><span>Pencarian tidak ditemukan</span></div>';body.innerHTML=h;
 var si=body.querySelector(".kb-s input");function filt(){kq=si.value.trim();var t=kq.toLowerCase(),n=0;Array.prototype.forEach.call(body.querySelectorAll(".kb-row"),function(r){var on=!t||r.getAttribute("data-l").indexOf(t)>-1;r.hidden=!on;if(on)n++});
 Array.prototype.forEach.call(body.querySelectorAll(".kb-grp"),function(g){var any=g.querySelector(".kb-row:not([hidden])");g.hidden=!any;var s=body.querySelector('.kb-sec[data-s="'+g.getAttribute("data-s")+'"]');if(s)s.hidden=!any});body.querySelector(".kb-none").hidden=n>0}
 si.oninput=filt;filt();
@@ -986,6 +987,7 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Disematkan","Pinned","已置顶","المثبتة","Закреплённые","Angeheftet"],
 ["Belum ada obrolan","No chats yet","暂无对话","لا توجد محادثات بعد","Чатов пока нет","Noch keine Chats"],
 ["Tidak ditemukan","Not found","未找到","لم يتم العثور","Не найдено","Nicht gefunden"],
+["Pencarian tidak ditemukan","No results found","未找到搜索结果","لم يتم العثور على نتائج","Ничего не найдено","Keine Suchergebnisse"],
 ["Buka sidebar","Open sidebar","打开侧边栏","افتح الشريط الجانبي","Открыть боковую панель","Seitenleiste öffnen"],
 ["Cari obrolan","Search chats","搜索对话","ابحث في المحادثات","Поиск по чатам","Chats durchsuchen"],
 ["Cari chat","Search chats","搜索对话","ابحث في المحادثات","Поиск по чатам","Chats durchsuchen"],
