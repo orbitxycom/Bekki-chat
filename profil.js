@@ -537,6 +537,7 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".kb-chip.none .kb-b{padding:0 14px;color:color-mix(in oklab,var(--foreground) 55%,transparent);font-weight:500}"
 +".kb-chip.rec{background:transparent;box-shadow:inset 0 0 0 1.5px var(--foreground)}.kb-chip.rec .kb-b{padding:0 14px;animation:kbp 1s ease-in-out infinite alternate}@keyframes kbp{from{opacity:.5}to{opacity:1}}"
 +".kb-b:focus-visible,.kb-x:focus-visible{outline:2px solid var(--foreground);outline-offset:-2px}.kb-none{min-height:200px}"
++".kb-row[hidden],.kb-sec[hidden],.kb-grp[hidden],.kb-none[hidden]{display:none!important}"
 +"@media(prefers-reduced-motion:reduce){.kb-chip.rec .kb-b{animation:none}}"
 +"@media(min-width:701px){.sx-tx{margin-left:auto}.kb-bar{margin-bottom:12px}}"
 +"@media(max-width:700px){.sx-body,.sx-tabs{scrollbar-width:none;-ms-overflow-style:none}.sx-body::-webkit-scrollbar,.sx-tabs::-webkit-scrollbar{display:none;width:0;height:0}}"
@@ -576,6 +577,8 @@ var SXITEMS=[
  opts:function(){return SXM.map(function(x){return [x[0],x[1]+(x[2]?"":" (tidak tersedia)"),!x[2]]})},cur:function(){return sxModel()[0]},pick:function(v){try{localStorage.setItem("bekki_model",v)}catch(e){}}},
 {k:"theme",c:"#30d158",s:"-",tab:"tema",l:"Tema",i:SXI.theme,val:function(){return SXT.filter(function(x){return x[0]===mode()})[0][1]},
  opts:function(){return SXT},cur:function(){return mode()},pick:function(v){setTheme(v)}},
+{k:"fsz",c:"#ff9f0a",s:"-",tab:"tema",l:"Ukuran teks",i:'<svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.8 14h6.4M15 18l3-7 3 7M16.2 16h3.6"/></svg>',val:function(){var f=FSZ.filter(function(x){return x[0]===getPref().s})[0];return f?f[1]:"Normal"},
+ opts:function(){return FSZ.map(function(x){return [x[0],x[1]]})},cur:function(){return getPref().s},pick:function(v){setPref("s",v)}},
 {k:"imp",c:"#34c759",s:"Data",l:"Impor dan sinkronisasi data",i:SXI.db,page:function(){return ""}},
 {k:"mem",c:"#32ade6",s:"Data",l:"Memori",t:"Kelola memori",i:SXI.brain,val:function(){return sxMem()?"Aktif":"Nonaktif"},
  page:function(){var on=sxMem();return '<div class="sx-card"><div class="sx-ct"><span class="sx-ri big" style="--c:#32ade6">'+SXI.brain+'</span><button class="sx-sw'+(on?' on':'')+'" type="button" role="switch" aria-checked="'+on+'" aria-label="Memori"><i></i></button></div><h3>Memori</h3><p>Saat diaktifkan, Bekki akan merangkum dan mengingat detail penting dari obrolanmu untuk memberikan lebih banyak respons yang relevan. Saat memori dinonaktifkan, Bekki tidak lagi merangkum atau menggunakan detail tersebut.</p></div>'},
