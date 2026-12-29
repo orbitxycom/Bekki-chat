@@ -987,6 +987,7 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Disematkan","Pinned","已置顶","المثبتة","Закреплённые","Angeheftet"],
 ["Belum ada obrolan","No chats yet","暂无对话","لا توجد محادثات بعد","Чатов пока нет","Noch keine Chats"],
 ["Tidak ditemukan","Not found","未找到","لم يتم العثور","Не найдено","Nicht gefunden"],
+["Chat tidak ditemukan","Chat not found","未找到对话","لم يتم العثور على المحادثة","Чат не найден","Chat nicht gefunden"],
 ["Pencarian tidak ditemukan","No results found","未找到搜索结果","لم يتم العثور على نتائج","Ничего не найдено","Keine Suchergebnisse"],
 ["Buka sidebar","Open sidebar","打开侧边栏","افتح الشريط الجانبي","Открыть боковую панель","Seitenleiste öffnen"],
 ["Cari obrolan","Search chats","搜索对话","ابحث في المحادثات","Поиск по чатам","Chats durchsuchen"],
