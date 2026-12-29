@@ -688,4 +688,20 @@ document.addEventListener("click",e=>{if(held&&e.target.closest&&e.target.closes
 document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(raf)return;const x=e.clientX,y=e.clientY;raf=requestAnimationFrame(()=>{raf=0;const r=nb.getBoundingClientRect();if(!r.width){nb.classList.remove("kb-show");return}const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);nb.classList.toggle("kb-show",Math.hypot(dx,dy)<70)})},{passive:true});
 document.addEventListener("pointerleave",e=>{e.pointerType==="mouse"&&nb.classList.remove("kb-show")});})();
 window.bekkiTgSb=function(e){e&&e.stopPropagation&&e.stopPropagation();const sb=document.getElementById("sidebar"),t=document.getElementById(sb&&sb.classList.contains("closed")?"toggle2":"toggle");t&&t.click()};
-(function(){const sb=document.getElementById("sidebar");if(!sb)return;sb.addEventListener("click",e=>{const t=e.target;if(t.closest&&t.closest("#newChat,.hist-item,#delAll,#plgSb,#prjBtn,.prj-item"))window.dispatchEvent(new Event("bekki-close-pages"))},!0)})();
+(function(){const sb=document.getElementById("sidebar");if(!sb)return;sb.addEventListener("click",e=>{const t=e.target;if(t.closest&&t.closest("#newChat,.hist-item,#delAll,#plgSb,#prjBtn,.prj-item"))window.dispatchEvent(new Event("bekki-close-pages"))},!0)})();;(function(){var slot=document.querySelector(".sv-slot"),vb=document.getElementById("voiceBtn"),sb=document.getElementById("send"),ta=document.getElementById("input");if(!slot||!vb||!sb||!ta)return;
+function sync(){slot.classList.toggle("txt",!sb.disabled)}
+new MutationObserver(sync).observe(sb,{attributes:true,attributeFilter:["disabled"]});ta.addEventListener("input",function(){setTimeout(sync,0)});sync();
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,base="";
+function toast(t){if(window.bekkiToast)window.bekkiToast(t)}
+function lang(){var m={id:"id-ID",en:"en-US",zh:"zh-CN",ar:"ar-SA",ru:"ru-RU",de:"de-DE"},l="";try{l=(JSON.parse(localStorage.getItem("bekki_pref_v1"))||{}).l||""}catch(e){}return m[l]||navigator.language||"id-ID"}
+function stop(){if(rec){try{rec.stop()}catch(e){}}vb.classList.remove("on")}
+vb.addEventListener("click",function(){
+if(vb.classList.contains("on")){stop();return}
+if(!SR){toast("Voice tidak didukung di browser ini");return}
+rec=new SR();rec.lang=lang();rec.interimResults=true;rec.continuous=true;base=ta.value&&!/\s$/.test(ta.value)?ta.value+" ":ta.value;
+rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;ta.value=base+t;ta.dispatchEvent(new Event("input",{bubbles:true}))};
+rec.onerror=function(e){vb.classList.remove("on");if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Izin mikrofon ditolak")};
+rec.onend=function(){vb.classList.remove("on")};
+try{rec.start();vb.classList.add("on")}catch(e){vb.classList.remove("on")}});
+sb.addEventListener("click",stop,true);
+})();
