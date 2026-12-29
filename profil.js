@@ -571,12 +571,14 @@ ck:'<svg class="sx-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></s
 emp:'<svg viewBox="0 0 64 64"><circle cx="28" cy="28" r="20"/><path d="m43 43 15 15"/><path d="M15 28c3.6-6.4 8.6-9.6 13-9.6S37.4 21.6 41 28c-3.6 6.4-8.6 9.6-13 9.6S18.6 34.4 15 28z"/><circle cx="28" cy="28" r="3.6"/></svg>'};
 var SXM=[["1.1","Bekki 1.1",1],["1.5","Bekki 1.5",0],["1.10","Bekki 1.10",0]];
 var SXT=[["system","Sistem",0,null,'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>'],["light","Terang",0,null,'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'],["dark","Gelap",0,null,'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>']];
+function sxVoice(){try{return localStorage.getItem("bekki_tts_voice")==="m"?"m":"f"}catch(e){return"f"}}
 function sxMem(){try{return localStorage.getItem("bekki_memori")!=="0"}catch(e){return true}}
 function sxModel(){var m="1.1";try{m=localStorage.getItem("bekki_model")||"1.1"}catch(e){}return SXM.filter(function(x){return x[0]===m&&x[2]})[0]||SXM[0]}
 var SXITEMS=[
 {k:"lang",c:"#0a84ff",s:"Preferensi",l:"Bahasa",i:SXI.globe,val:function(){var l=getPref().l;var f=LDD.filter(function(x){return x[0]===l})[0];return f?f[1].replace(/\s*\(.*\)$/,""):"Deteksi otomatis"},
  opts:function(){return [["","Deteksi otomatis"]].concat(LDD.map(function(x){return [x[0],x[1]]}))},cur:function(){return getPref().l||""},pick:function(v){setPref("l",v)}},
-{k:"voice",c:"#af52de",s:"Preferensi",l:"Suara",i:SXI.voice,soon:1,val:function(){return ""}},
+{k:"voice",c:"#af52de",s:"Preferensi",l:"Suara",i:SXI.voice,val:function(){return sxVoice()==="m"?"Laki-laki":"Perempuan"},
+ opts:function(){return [["f","Perempuan"],["m","Laki-laki"]]},cur:function(){return sxVoice()},pick:function(v){try{localStorage.setItem("bekki_tts_voice",v)}catch(e){}}},
 {k:"mode",c:"#5e5ce6",s:"Obrolan",l:"Mode default",i:SXI.mode,val:function(){return "Obrolan"},
  opts:function(){return [["chat","Obrolan"]]},cur:function(){return "chat"},pick:function(v){try{localStorage.setItem("bekki_mode_def",v)}catch(e){}}},
 {k:"model",c:"#ff375f",s:"Obrolan",l:"Model default",i:SXI.model,val:function(){return sxModel()[1]},
@@ -1107,6 +1109,8 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Kegunaan", "Use", "用途", "الاستخدام", "Назначение", "Verwendung"],
 ["Sumber", "Source", "来源", "المصدر", "Источник", "Quelle"],
 ["Sidebar","Sidebar","侧边栏","الشريط الجانبي","Боковая панель","Seitenleiste"],
+["Perempuan","Female","女声","صوت أنثوي","Женский","Weiblich"],
+["Laki-laki","Male","男声","صوت ذكوري","Мужской","Männlich"],
 ["Pencarian tidak ditemukan","No results found","未找到搜索结果","لم يتم العثور على نتائج","Ничего не найдено","Keine Suchergebnisse"],
 ["Buka sidebar","Open sidebar","打开侧边栏","افتح الشريط الجانبي","Открыть боковую панель","Seitenleiste öffnen"],
 ["Cari obrolan","Search chats","搜索对话","ابحث في المحادثات","Поиск по чатам","Chats durchsuchen"],
