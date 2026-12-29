@@ -1531,3 +1531,11 @@ html:not(.dark) .app{background:radial-gradient(60% 55% at 12% 8%,#fff,transpare
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
 .sidebar,.main,.main>header,.composer,.msg.user .bubble,#pfMenu.pf-menu{-webkit-backdrop-filter:none;backdrop-filter:none}
 .sidebar{background:var(--sidebar)!important}.main,.main>header{background:var(--background)!important}.composer,#pfMenu.pf-menu{background:var(--popover)!important}}
+
+/* tampilan "pencarian tidak ditemukan": logo kaca pembesar buatan sendiri, putih di tema gelap */
+.nf-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--muted-foreground);font-size:14px;font-weight:500}
+.nf-img{display:block;width:92px;height:92px;object-fit:contain;opacity:.9;pointer-events:none;user-select:none;-webkit-user-drag:none}
+html.dark .nf-img{filter:invert(1)}
+.sb-nf{padding:28px 12px}.sb-nf .nf-img{width:72px;height:72px}
+.srch-nf{padding:34px 16px}
+.plg-none.nf-box{padding:34px 0}
