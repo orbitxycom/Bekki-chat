@@ -510,7 +510,20 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".sx-mh{display:flex;align-items:center;gap:4px;flex:none;height:52px;padding:0 22px;border-top:1px solid color-mix(in oklab,var(--foreground) 7%,transparent);background:color-mix(in oklab,var(--foreground) 3%,transparent)}"
 +".sx-mh h2{margin:0;font-size:17px;font-weight:600}.sx-mh .sx-x{display:none}.sx-mh .sx-bk{margin-left:-14px}.sx-mh .sx-bk[hidden]{display:none}"
 +".sx-body{border-top:0;padding-top:4px}.sx-h,.sx-sub{display:none}.sx-sec:first-child{margin-top:8px}"
-+".sx-opt .sx-rl{flex:1}.sx-emp{font-size:15px}.sx-emp svg{width:60px;height:60px}}";
++".sx-opt .sx-rl{flex:1}.sx-emp{font-size:15px}.sx-emp svg{width:60px;height:60px}}"
+/* Liquid Glass: bahan tembus pandang + warna permukaan sama seperti kotak cari sidebar (foreground 4% + garis 10%) */
++".sx-back{background:rgba(0,0,0,.2);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);animation:sxf .3s ease both}"
++".sx-box{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 42%),color-mix(in oklab,var(--background) 58%,transparent);-webkit-backdrop-filter:blur(40px) saturate(190%) brightness(1.02);backdrop-filter:blur(40px) saturate(190%) brightness(1.02);border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 -12px 60px rgba(0,0,0,.28)}"
++".sx-srch,.sx-grp,.sx-card,.sx-acard,.sx-phf,.sx-in{background:color-mix(in oklab,var(--foreground) 4%,transparent);border:1px solid color-mix(in oklab,var(--foreground) 10%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}"
++".sx-grp,.sx-card,.sx-acard{border-radius:16px}.sx-in,.sx-phf{border-radius:12px}"
++".sx-in:focus,.sx-srch:focus-within{border-color:color-mix(in oklab,var(--foreground) 38%,transparent)}"
++".sx-body,.sx-mh{background:transparent}.sx-mh{border-top-color:color-mix(in oklab,var(--foreground) 8%,transparent)}"
++".sx-tab.on{background:color-mix(in oklab,var(--foreground) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--foreground) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}"
++".sx-row:hover,.sx-acard:hover{background:color-mix(in oklab,var(--foreground) 5%,transparent)}.sx-acard:active{background:color-mix(in oklab,var(--foreground) 9%,transparent)}"
++".sx-pop{background:color-mix(in oklab,var(--background) 68%,transparent);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.25)}"
++".sx-pe{border-color:color-mix(in oklab,var(--background) 80%,var(--foreground))}"
++"@media(min-width:701px){.sx-box{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 24px 80px rgba(0,0,0,.35)}.sx-side{background:color-mix(in oklab,var(--foreground) 3%,transparent)}}"
++"@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.sx-back{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.55)}.sx-box{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}.sx-pop{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}.sx-side{background:transparent}}";
 var SXI={
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 x:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
