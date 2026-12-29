@@ -1539,3 +1539,18 @@ html.dark .nf-img{filter:invert(1)}
 .sb-nf{padding:28px 12px}.sb-nf .nf-img{width:72px;height:72px}
 .srch-nf{padding:34px 16px}
 .plg-none.nf-box{padding:34px 0}
+
+/* Voice / kirim: satu slot, ganti dengan blur halus */
+.sv-slot{position:relative;width:28px;height:28px;flex:none;order:4;display:grid;place-items:center}
+.sv-slot>*{grid-area:1/1}
+.main.home .composer .sv-slot,.composer .sv-slot{order:4;flex:none}
+.vbtn{width:28px;height:28px;border-radius:12px;display:grid;place-items:center;background:color-mix(in oklab,var(--foreground) 6%,transparent);color:var(--foreground);border:0;cursor:pointer;transition:opacity .24s ease,filter .24s ease,transform .24s ease,background .2s}
+.vbtn:hover{background:color-mix(in oklab,var(--foreground) 10%,transparent)}
+.vbtn svg{grid-area:1/1;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .22s ease,filter .22s ease,transform .22s ease}
+.vbtn .v-wave{opacity:0;filter:blur(5px);transform:scale(.6)}
+.vbtn.on .v-mic{opacity:0;filter:blur(5px);transform:scale(.6)}
+.vbtn.on .v-wave{opacity:1;filter:none;transform:none}
+.vbtn.on .v-wave path{animation:vwave 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes vwave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.sv-slot .send{transition:opacity .24s ease,filter .24s ease,transform .24s ease,background .2s}
+.sv-slot.txt .vbtn,.sv-slot:not(.txt) .send{opacity:0;filter:blur(6px);transform:scale(.6);pointer-events:none}
