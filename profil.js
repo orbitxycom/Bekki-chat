@@ -334,7 +334,7 @@ if(c&&c[0]!=="def"){r.setProperty("--bk-bub",c[2]);r.setProperty("--bk-bubfg",c[
 if(f&&f[2]!==1)r.setProperty("--bk-fs",String(f[2]));else r.removeProperty("--bk-fs")}
 applyPref();
 var IBOPEN={},IBMSG="",IBTAB="",IBD=null,IBR={},IBERR="",IBT=0,IBUID="",IBBUSY=false;
-function ibLang(){return getPref().l||"id"}
+function ibLang(){var l=getPref().l;if(l)return l;var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"id"],Zs=["id","en","zh","ar","ru","de"];for(var i=0;i<a.length;i++){var c=String(a[i]||"").toLowerCase().split("-")[0];if(c==="in")c="id";if(Zs.indexOf(c)>-1)return c}return "en"}
 function ibUnread(){return IBD?IBD.filter(function(m){return !IBR[m.id]}).length:0}
 function ibBadge(){var n=ibUnread(),b=$("pfIbB");if(b){b.textContent=n;b.hidden=!n}}
 function ibUid(){var sb=window.bekkiSB;if(IBUID)return Promise.resolve(IBUID);if(!sb||!sb.auth)return Promise.resolve("");return sb.auth.getSession().then(function(r){IBUID=(r&&r.data&&r.data.session&&r.data.session.user&&r.data.session.user.id)||"";return IBUID}).catch(function(){return ""})}
@@ -1134,7 +1134,8 @@ return null}
 function tx(s,L){var k=s.trim();if(!k)return null;var r=M[k];var o=r?r[L]:rx(k,L);if(o==null||o===k)return null;return s.replace(k,o)}
 var SKIP=".chat-inner .bubble,.hist-item,.ttl:not(.muted),.ttl-input,textarea,input,script,style,code,pre,.st-id,.dv-err";var ASK=".chat-inner .bubble,.hist-item,.ttl:not(.muted),.ttl-input";
 var OR=new WeakMap(),OP=new WeakMap(),L=-1,busy=false;
-function curL(){try{var l=(JSON.parse(localStorage.getItem("bekki_pref_v1")||"{}")||{}).l;var i=Z.indexOf(l);return i}catch(e){return -1}}
+function detL(){var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"id"];for(var i=0;i<a.length;i++){var c=String(a[i]||"").toLowerCase().split("-")[0];if(c==="in")c="id";var k=Z.indexOf(c);if(k>-1)return k}return 1}
+function curL(){try{var l=(JSON.parse(localStorage.getItem("bekki_pref_v1")||"{}")||{}).l;if(!l)return detL();return Z.indexOf(l)}catch(e){return detL()}}
 function doText(n){var t=n.nodeValue,o=OR.get(n);if(o===undefined||OP.get(n)!==t){o=t;OR.set(n,o)}
 var out=L<0?o:(tx(o,L)||o);if(out!==t)n.nodeValue=out;OP.set(n,out)}
 var AT=["aria-label","placeholder","title"];
