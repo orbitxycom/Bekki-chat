@@ -1558,7 +1558,7 @@ html.dark .nf-img{filter:invert(1)}
 
 /* Kotak chat dua baris + bingkai luar (gaya foto) */
 html:not(.dark) .main .composer,html.dark .main .composer,.main .composer,.main.home .composer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:0;padding:10px 12px 12px;border-radius:24px;margin:7px;box-shadow:0 0 0 6px color-mix(in oklab,var(--foreground) 4%,var(--background)),0 0 0 7px color-mix(in oklab,var(--foreground) 10%,transparent),0 10px 30px -14px rgba(0,0,0,.25)!important}
-.main .composer textarea,.main.home .composer textarea{order:0;flex:0 0 100%;width:100%;min-width:0;min-height:44px;max-height:200px;padding:8px 8px 6px;font-size:15px;line-height:1.5}
+.main .composer textarea,.main.home .composer textarea{order:0;flex:0 0 100%;width:100%;min-width:0;min-height:52px;max-height:200px;padding:16px 8px 6px;font-size:15px;line-height:1.5}
 .main .composer .att-tray{order:-1}
 .main .composer .plus{order:1;width:36px;height:36px;border-radius:50%;background:color-mix(in oklab,var(--foreground) 8%,transparent);display:grid;place-items:center}
 .main .composer .model{order:2;margin-right:auto}
