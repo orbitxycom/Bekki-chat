@@ -540,6 +540,11 @@ var SXCSS=".sx-back{position:fixed;inset:0;z-index:70;display:flex;align-items:f
 +".kb-row[hidden],.kb-sec[hidden],.kb-grp[hidden],.kb-none[hidden]{display:none!important}"
 +"@media(prefers-reduced-motion:reduce){.kb-chip.rec .kb-b{animation:none}}"
 +"@media(min-width:701px){.sx-tx{margin-left:auto}.kb-bar{margin-bottom:12px}}"
++".sx-kl{display:flex;align-items:center;gap:6px;flex:none;height:36px;margin-left:auto;margin-right:-8px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s,opacity .15s}.sx-kl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.sx-kl:hover:not(:disabled){background:color-mix(in oklab,var(--foreground) 7%,transparent)}.sx-kl:disabled{opacity:.4;cursor:default}.sx-kl[hidden]{display:none}"
++".sx-cb{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid color-mix(in oklab,var(--foreground) 35%,transparent);color:transparent;transition:background .15s,border-color .15s,color .15s}.sx-cb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.sx-cb.on{background:var(--foreground);border-color:var(--foreground);color:var(--background)}"
++".sx-dl{width:100%;margin-top:16px}"
++".sx-grp.mg .sx-ar[data-cur]{opacity:.45;cursor:default}"
++"@media(min-width:701px){.sx-mh .sx-kl{position:absolute;right:68px;top:20px;margin:0}.sx-dl{max-width:none}}"
 +"@media(max-width:700px){.sx-body,.sx-tabs{scrollbar-width:none;-ms-overflow-style:none}.sx-body::-webkit-scrollbar,.sx-tabs::-webkit-scrollbar{display:none;width:0;height:0}}"
 +"@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.sx-back{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.55)}.sx-box{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}.sx-pop{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}.sx-side{background:transparent}}";
 var SXI={
@@ -630,7 +635,7 @@ var back=document.createElement("div");back.className="sx-back";
 back.innerHTML='<div class="sx-box" role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="sx-grab"></div><div class="sx-side"><div class="sx-head"><h2>Pengaturan</h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div>'
 +'<label class="sx-srch">'+SXI.search+'<input type="search" placeholder="Cari" autocomplete="off" enterkeyhint="search" aria-label="Cari pengaturan"></label>'
 +'<div class="sx-tabs" role="tablist"><button class="sx-tab" role="tab" data-t="profil" type="button"><span class="sx-ti av" id="sxAv">?</span><span class="sx-tl">Profil</span><span class="sx-pw"><b id="sxPn"></b><small id="sxPe"></small></span></button><button class="sx-tab" role="tab" data-t="akun" type="button"><span class="sx-ti" style="--c:#0a84ff">'+SXI.acct+'</span><span class="sx-tl">Akun</span></button><button class="sx-tab" role="tab" data-t="umum" type="button"><span class="sx-ti" style="--c:#ff9f0a">'+SXI.gear+'</span><span class="sx-tl">Umum</span></button><button class="sx-tab" role="tab" data-t="tema" type="button"><span class="sx-ti" style="--c:#30d158">'+SXI.theme+'</span><span class="sx-tl">Tema</span></button><button class="sx-tab" role="tab" data-t="kbd" type="button"><span class="sx-ti" style="--c:#8e8e93">'+SXI.kbd+'</span><span class="sx-tl">Pintasan Keyboard</span></button><button class="sx-tab" role="tab" data-t="arc" type="button"><span class="sx-ti" style="--c:#34c759">'+SXI.arc+'</span><span class="sx-tl">Obrolan Diarsipkan</span><span class="sx-tx">'+SXI.ext+'</span></button><button class="sx-tab" role="tab" data-t="about" type="button"><span class="sx-ti" style="--c:#0a84ff">'+SXI.info+'</span><span class="sx-tl">Tentang Bekki Labs</span></button></div></div>'
-+'<div class="sx-main"><div class="sx-mh"><button class="sx-bk" type="button" aria-label="Kembali" hidden>'+SXI.bk+'</button><h2></h2><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div><div class="sx-body" role="tabpanel"></div></div></div>';
++'<div class="sx-main"><div class="sx-mh"><button class="sx-bk" type="button" aria-label="Kembali" hidden>'+SXI.bk+'</button><h2></h2><button class="sx-kl" type="button" hidden>'+SXI.gear+'<span>Kelola</span></button><button class="sx-x" type="button" aria-label="Tutup">'+SXI.x+'</button></div><div class="sx-body" role="tabpanel"></div></div></div>';
 document.body.appendChild(back);stEl=back;
 if(!document.getElementById("sxCss")){var st=document.createElement("style");st.id="sxCss";st.textContent=SXCSS;document.head.appendChild(st)}
 var body=back.querySelector(".sx-body"),inp=back.querySelector("input");
@@ -648,11 +653,18 @@ applyAv();var gi=body.querySelector(".sx-ri.gg img");if(gi)gi.onerror=function()
 body.onclick=function(e){var r=e.target.closest("[data-a]");if(!r)return;var a=r.getAttribute("data-a");
 if(a==="switch"||a==="phone"||a==="profil"){sub=a;render();body.scrollTop=0}else if(a==="google")fail()}}
 function fail(){if(window.bekkiToast)window.bekkiToast("Koneksi gagal. Coba lagi.")}
-function switchView(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya",A=window.bekkiAccts,l=A&&A.list?A.list():[];
-body.innerHTML='<div class="sx-grp"><button class="sx-ar" type="button"><span class="sx-aav st-big">'+esc(inis(u))+'</span><span class="sx-rl">'+esc(full)+'</span>'+SXI.ck+'</button>'
-+l.map(function(x){var ini=((x.name||x.email||"?")[0]||"?").toUpperCase();return '<button class="sx-ar" type="button" data-id="'+esc(x.id)+'"><span class="sx-aav">'+esc(ini)+'</span><span class="sx-rl">'+esc(x.name||x.email)+'</span></button>'}).join("")
-+'<button class="sx-ar" type="button" data-add="1"><span class="sx-addc">'+SXI.plus+'</span><span class="sx-rl">Tambahkan Akun</span></button></div>';applyAv();
-body.onclick=function(e){var r=e.target.closest(".sx-ar");if(!r)return;if(r.hasAttribute("data-add")){addSheet()}else if(r.hasAttribute("data-id")){if(A&&A.switchTo)A.switchTo(r.getAttribute("data-id")).then(function(ok){if(!ok)fail()})}}}
+function switchView(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya",A=window.bekkiAccts,l=A&&A.list?A.list():[],kl=back.querySelector(".sx-kl");
+if(!l.length)mg=false;var cnt=0;l.forEach(function(x){if(msel[x.id])cnt++});
+kl.disabled=!l.length;kl.querySelector("span").textContent=mg?"Selesai":"Kelola";
+body.innerHTML='<div class="sx-grp'+(mg?' mg':'')+'"><button class="sx-ar" type="button" data-cur="1"><span class="sx-aav st-big">'+esc(inis(u))+'</span><span class="sx-rl">'+esc(full)+'</span>'+SXI.ck+'</button>'
++l.map(function(x){var ini=((x.name||x.email||"?")[0]||"?").toUpperCase(),on=!!msel[x.id];return '<button class="sx-ar" type="button" data-id="'+esc(x.id)+'"'+(mg?' role="checkbox" aria-checked="'+on+'"':'')+'><span class="sx-aav">'+esc(ini)+'</span><span class="sx-rl">'+esc(x.name||x.email)+'</span>'+(mg?'<span class="sx-cb'+(on?' on':'')+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':'')+'</button>'}).join("")
++(mg?'':'<button class="sx-ar" type="button" data-add="1"><span class="sx-addc">'+SXI.plus+'</span><span class="sx-rl">Tambahkan Akun</span></button>')+'</div>'
++(mg?'<button class="sx-save sx-dl" type="button"'+(cnt?'':' disabled')+'>'+(cnt?'Hapus ('+cnt+')':'Hapus')+'</button>':'');applyAv();
+kl.onclick=function(){if(kl.disabled)return;mg=!mg;msel={};switchView()};
+body.onclick=function(e){var d=e.target.closest(".sx-dl");if(d){if(d.disabled)return;var ids=Object.keys(msel).filter(function(k){return msel[k]});if(!A||!A.remove){fail();return}A.remove(ids);msel={};if(window.bekkiToast)window.bekkiToast(ids.length+" akun dihapus");switchView();return}
+var r=e.target.closest(".sx-ar");if(!r||r.hasAttribute("data-cur"))return;
+if(r.hasAttribute("data-add")){addSheet();return}
+if(r.hasAttribute("data-id")){var id=r.getAttribute("data-id");if(mg){msel[id]=!msel[id];switchView();return}if(A&&A.switchTo)A.switchTo(id).then(function(ok){if(!ok)fail()})}}}
 function phoneView(){
 body.innerHTML='<div class="sx-ph"><h3>Masukkan nomor telepon baru</h3><div class="sx-phf"><select aria-label="Kode negara"><option>+62</option><option>+60</option><option>+65</option><option>+63</option><option>+66</option><option>+84</option><option>+91</option><option>+81</option><option>+82</option><option>+86</option><option>+61</option><option>+44</option><option>+49</option><option>+33</option><option>+971</option><option>+966</option><option>+1</option></select><input type="tel" inputmode="tel" placeholder="Nomor telepon" autocomplete="tel-national" maxlength="16"></div>'
 +'<button class="sx-save" type="button" disabled>Selanjutnya</button></div>';
@@ -686,6 +698,7 @@ var lSub=null,lTab="umum",reduce=matchMedia("(prefers-reduced-motion: reduce)").
 function render(){var ds=sub!==lSub?(sub?1:-1):0,dt=tab!==lTab;lSub=sub;lTab=tab;rend();if(reduce||(!ds&&!dt))return;try{body.style.setProperty("--dx",(ds*20)+"px");body.animate([{opacity:0,transform:"translateX("+(ds*20)+"px)"},{opacity:1,transform:"none"}],{duration:ds?320:200,easing:"cubic-bezier(.32,.72,0,1)"})}catch(e){}}
 function rend(){
 closePop();body.onclick=umumClick;if(window.bekkiKeys)window.bekkiKeys.rec=null;
+var klb=back.querySelector(".sx-kl");klb.hidden=sub!=="switch";if(sub!=="switch"){mg=false;msel={}}
 var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":sub==="profil"?"Profil":sub==="legal"?"Ketentuan dan Kebijakan":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum",tema:"Tema",kbd:"Pintasan keyboard",about:"Tentang Bekki Labs"}[tab]);mb.hidden=!sub;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){var on=b.getAttribute("data-t")===tab&&!q;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
 if(sub==="profil"){profil();return}
@@ -708,7 +721,7 @@ var h=q?'':'<h3 class="sx-h">'+(tab==='tema'?'Tema':'Umum')+'</h3>',last="";
 if(q)h='<div class="sx-grp">'+list.map(row).join("")+'</div>';
 else{list.forEach(function(x,n){if(x.s!==last){if(last)h+='</div>';h+=(x.s==="-"?(last?'<div class="sx-gap"></div>':''):'<div class="sx-sec">'+x.s+'</div>')+'<div class="sx-grp">';last=x.s}h+=row(x)});h+='</div>'}
 body.innerHTML=h}
-var kq="",recId=null;
+var kq="",recId=null,mg=false,msel={};
 function openArc(){var sbE=document.getElementById("sidebar"),was=!!(sbE&&sbE.classList.contains("closed"));sxClose();setTimeout(function(){if(was&&window.bekkiTgSb)window.bekkiTgSb();setTimeout(function(){window.bekkiSub&&window.bekkiSub(1)},was?120:30)},reduce?0:260)}
 function kchip(id){var c=kcombo(id);if(recId===id)return'<span class="kb-chip rec"><button class="kb-b" type="button" data-set="'+id+'">Tekan tombol\u2026</button></span>';
 if(!c)return'<span class="kb-chip none"><button class="kb-b" type="button" data-set="'+id+'">Tetapkan</button></span>';
