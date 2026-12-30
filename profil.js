@@ -700,12 +700,14 @@ var devC=null,devSel="";
 var SXDCSS=".sx-dv{display:flex;flex-direction:column;gap:18px;padding-bottom:8px}.sx-dd{margin:0;padding:0 4px;font-size:15px;line-height:1.55;color:color-mix(in oklab,var(--foreground) 52%,transparent)}"
 +".sx-dr{min-height:0;padding:16px}.sx-dr+.sx-dr::before{left:16px}.sx-dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.sx-dtx b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}"
 +".sx-dtx small{font-size:14.5px;line-height:1.4;color:color-mix(in oklab,var(--foreground) 52%,transparent)}.sx-bdg{font-style:normal;font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:8px;background:color-mix(in oklab,var(--foreground) 10%,transparent);color:color-mix(in oklab,var(--foreground) 65%,transparent)}"
-+".sx-ir{cursor:default;min-height:58px}.sx-ir:hover,.sx-ir:active{background:transparent}.sx-ir+.sx-ir::before{left:16px}.sx-ir .sx-rv{margin-left:auto;text-align:right}.sx-dsk{height:92px;border-radius:18px;background:color-mix(in oklab,var(--foreground) 6%,transparent);animation:sxf .8s ease infinite alternate}";
++".sx-ir{cursor:default;min-height:58px}.sx-ir:hover,.sx-ir:active{background:transparent}.sx-ir+.sx-ir::before{left:16px}.sx-ir .sx-rv{margin-left:auto;text-align:right}.sx-kxg{margin-top:18px}.sx-dsk{height:92px;border-radius:18px;background:color-mix(in oklab,var(--foreground) 6%,transparent);animation:sxf .8s ease infinite alternate}";
 function dfmt(t){var d=new Date(t||Date.now());function z(n){return n<10?"0"+n:n}return d.getFullYear()+"/"+z(d.getMonth()+1)+"/"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes())}
-function devMeth(u){var p=(u&&u.app_metadata&&u.app_metadata.provider)||"";return p==="google"?"Google":p==="github"?"GitHub":p==="discord"?"Discord":p==="email"?"Email":p?p.charAt(0).toUpperCase()+p.slice(1):""}
+function devMeth(u){return devMn((u&&u.app_metadata&&u.app_metadata.provider)||"")}
+function devMn(p){p=String(p||"");return p==="google"?"Google":p==="github"?"GitHub":p==="discord"?"Discord":p==="email"?"Email":p?p.charAt(0).toUpperCase()+p.slice(1):""}
 function devFetch(cb){var sb=window.bekkiSB,u=cu||stUser,uid=u&&u.id,me=window.bekkiDevId?window.bekkiDevId():"";
-function done(rows){var l=(rows||[]).map(function(r){return{id:r.id,b:r.browser||r.name||"Browser",os:r.os||"",la:r.id===me?Date.now():new Date(r.last_seen).getTime(),cur:r.id===me}});
+function done(rows){var l=(rows||[]).map(function(r){return{id:r.id,b:r.browser||r.name||"Browser",os:r.os||"",la:r.id===me?Date.now():new Date(r.last_seen).getTime(),cur:r.id===me,m:devMn(r.login_method),ll:r.last_login?new Date(r.last_login).getTime():0}});
 if(uid&&me&&!l.some(function(x){return x.cur})){var ua=navigator.userAgent||"";l.push({id:me,b:/Edg\//.test(ua)?"Edge":/Firefox\//.test(ua)?"Firefox":/Chrome\/|CriOS/.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"Browser",os:/Android/.test(ua)?"Android":/iPhone|iPad|iPod/.test(ua)?"iOS":/Windows/.test(ua)?"Windows":/Mac OS X|Macintosh/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"",la:Date.now(),cur:true})}
+l.forEach(function(x){if(!x.cur)return;if(!x.m)x.m=devMeth(u);if(!x.ll){var s="";try{s=localStorage.getItem("bekki_dev_ll")||""}catch(e){}var t=s.split("|")[1]||(u&&u.last_sign_in_at)||"";x.ll=t?new Date(t).getTime():0}});
 l.sort(function(a,b){return(b.cur?1:0)-(a.cur?1:0)||b.la-a.la});devC=l;cb(l)}
 if(!sb||!uid){done([]);return}
 try{sb.from("bekki_devices").select("*").eq("user_id",uid).then(function(r){done(r&&!r.error?r.data:[])},function(){done([])})}catch(e){done([])}}
@@ -719,8 +721,13 @@ body.innerHTML='<div class="sx-dv"><p class="sx-dd">Akunmu baru-baru ini masuk d
 body.onclick=function(e){var r=e.target.closest("[data-d]");if(!r)return;devSel=r.getAttribute("data-d");sub="devinfo";render();body.scrollTop=0}})}
 function devInfo(){devCss();var x=(devC||[]).filter(function(d){return d.id===devSel})[0];if(!x){sub="dev";render();return}
 function ir(k,v){return '<div class="sx-row sx-ir"><span class="sx-rl">'+k+'</span><span class="sx-rv">'+v+'</span></div>'}
-var mt=x.cur?devMeth(cu||stUser):"";
-body.innerHTML='<div class="sx-grp">'+ir("Perangkat",esc((x.os?x.os+" · ":"")+x.b))+ir("Browser",esc(x.b))+(x.os?ir("Sistem",esc(x.os)):"")+(mt?ir("Metode login",esc(mt)):"")+ir("Terakhir aktif",esc(dfmt(x.la)))+'</div>';body.onclick=null}
+body.innerHTML='<div class="sx-grp">'+ir("Perangkat",esc(x.b))+(x.os?ir("Sistem",esc(x.os)):"")+ir("Metode login",esc(x.m||"—"))+ir("Terakhir aktif",esc(dfmt(x.la)))+ir("Login terakhir",esc(x.ll?dfmt(x.ll):"—"))+'</div>'
++'<div class="sx-grp sx-kxg"><button class="sx-row" type="button" data-x="1"><span class="sx-ri" style="--c:#8e8e93"><svg viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></span><span class="sx-rl">Keluar</span>'+SXI.ch+'</button></div>';
+body.onclick=function(e){var r=e.target.closest("[data-x]");if(!r)return;
+if(x.cur){stClose();$("pfOut").click();return}
+var sb=window.bekkiSB,u=cu||stUser;if(!sb||!u){fail();return}r.disabled=true;
+sb.from("bekki_devices").delete().eq("user_id",u.id).eq("id",x.id).then(function(res){if(res&&res.error){r.disabled=false;fail();return}
+devC=(devC||[]).filter(function(d){return d.id!==x.id});if(window.bekkiToast)window.bekkiToast("Perangkat dikeluarkan. Ia akan keluar dalam beberapa menit.");sub="dev";render()},function(){r.disabled=false;fail()})}}
 function phoneView(){
 body.innerHTML='<div class="sx-ph"><h3>Masukkan nomor telepon baru</h3><div class="sx-phf"><select aria-label="Kode negara"><option>+62</option><option>+60</option><option>+65</option><option>+63</option><option>+66</option><option>+84</option><option>+91</option><option>+81</option><option>+82</option><option>+86</option><option>+61</option><option>+44</option><option>+49</option><option>+33</option><option>+971</option><option>+966</option><option>+1</option></select><input type="tel" inputmode="tel" placeholder="Nomor telepon" autocomplete="tel-national" maxlength="16"></div>'
 +'<button class="sx-save" type="button" disabled>Selanjutnya</button></div>';
@@ -1082,6 +1089,8 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Akunmu baru-baru ini masuk di perangkat berikut. Jika kamu tidak mengenalinya, segera amankan akunmu.", "Your account was recently signed in on the devices below. If you don't recognize one, secure your account right away.", "你的账号最近在以下设备上登录。如果你不认识某台设备，请立即保护你的账号。", "تم تسجيل الدخول إلى حسابك مؤخراً على الأجهزة التالية. إذا لم تتعرف على أحدها، فقم بتأمين حسابك فوراً.", "В ваш аккаунт недавно входили на следующих устройствах. Если вы не узнаёте устройство, немедленно защитите аккаунт.", "Dein Konto wurde zuletzt auf den folgenden Geräten angemeldet. Wenn du eines nicht erkennst, sichere dein Konto sofort."],
 ["Aplikasi web Bekki", "Bekki web app", "Bekki 网页应用", "تطبيق Bekki على الويب", "Веб-приложение Bekki", "Bekki-Web-App"],
 ["Terakhir aktif", "Last active", "最后活跃", "آخر نشاط", "Последняя активность", "Zuletzt aktiv"],
+["Login terakhir", "Last sign-in", "上次登录", "آخر تسجيل دخول", "Последний вход", "Letzte Anmeldung"],
+["Perangkat dikeluarkan. Ia akan keluar dalam beberapa menit.", "Device removed. It will be signed out in a few minutes.", "设备已移除，几分钟后将退出登录。", "تمت إزالة الجهاز. سيتم تسجيل خروجه خلال دقائق.", "Устройство удалено. Выход произойдёт через несколько минут.", "Gerät entfernt. Es wird in wenigen Minuten abgemeldet."],
 ["Metode login", "Sign-in method", "登录方式", "طريقة تسجيل الدخول", "Способ входа", "Anmeldemethode"],
 ["Browser", "Browser", "浏览器", "المتصفح", "Браузер", "Browser"],
 ["Akun Anda belum memiliki riwayat perangkat. Perangkat yang masuk akan tampil di sini.", "Your account has no device history yet. Devices that sign in will appear here.", "你的账号还没有设备记录。登录过的设备会显示在这里。", "لا يوجد سجل أجهزة لحسابك بعد. ستظهر الأجهزة التي تسجل الدخول هنا.", "У вашего аккаунта пока нет истории устройств. Здесь появятся устройства, с которых выполнен вход.", "Für dein Konto gibt es noch keinen Geräteverlauf. Angemeldete Geräte erscheinen hier."],
