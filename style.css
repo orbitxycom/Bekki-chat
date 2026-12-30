@@ -1598,3 +1598,7 @@ html.dark .nf-img{filter:invert(1)}
 #plSheet .dk-grab{touch-action:none;padding:10px 0 8px;cursor:grab}
 #plSheet .pl-g4 .pl-ic{overflow:hidden}
 #plSheet .pl-g4 .pl-ic img{width:100%;height:100%;border-radius:0;object-fit:cover}
+
+/* Logo tidak bisa ditekan lama, diseret, atau diblok */
+.pl-ic img,.plg-lg,.plg-ic img,.nf-img,#plSheet .dk-sheet{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.pl-ic img,.plg-lg,.plg-ic img,.nf-img{pointer-events:none}
