@@ -1568,3 +1568,15 @@ html.dark .nf-img{filter:invert(1)}
 .am-it:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent)}
 .am-it svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @keyframes amIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* Lembar lampiran: Kamera/Album/Dokumen + Plugin + Aplikasi */
+.pl-scroll{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:6px 0 calc(22px + env(safe-area-inset-bottom));scrollbar-width:none}
+.pl-scroll::-webkit-scrollbar{display:none}
+.pl-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
+.pl-g4 button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:0;border:0;background:none;color:var(--foreground);font:inherit;cursor:pointer}
+.pl-g4 .pl-ic{width:100%;aspect-ratio:1/1;border-radius:18px;display:grid;place-items:center;background:color-mix(in oklab,var(--foreground) 8%,var(--background));transition:background .15s}
+.pl-g4 button:active .pl-ic{background:color-mix(in oklab,var(--foreground) 14%,var(--background))}
+.pl-g4 .pl-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pl-g4 .pl-ic img{width:44%;height:44%;object-fit:contain}
+.pl-g4 .pl-lb{max-width:100%;font-size:13px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-scroll .pl-hd{margin:34px 2px 14px;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
