@@ -1610,7 +1610,7 @@ html.dark .nf-img{filter:invert(1)}
 #prjListPage .pj-body{width:100%;max-width:880px;margin:0 auto;padding:20px 20px 32px}
 #prjListPage .pj-new{height:34px;padding:0 14px;border-radius:999px;font-size:13px}
 #prjListPage .pj-empty{min-height:60vh;gap:0;padding:0 16px 72px}
-#prjListPage .pj-eic{width:76px;height:76px;border-radius:22px;margin-bottom:22px;color:#fff;background:linear-gradient(150deg,#ffb340,#ff7a1a);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px -14px rgba(255,122,26,.7)}
+#prjListPage .pj-eic{width:76px;height:76px;border-radius:22px;margin-bottom:22px;color:var(--foreground);background:color-mix(in oklab,var(--foreground) 7%,transparent);border:1px solid var(--lg-bd);box-shadow:var(--lg-hi)}
 #prjListPage .pj-eic svg{width:36px;height:36px;stroke-width:1.6}
 #prjListPage .pj-mk{height:46px;padding:0 26px;border-radius:14px;font-size:15.5px;margin-top:0}
 #prjListPage .pj-mk:active{transform:none}
@@ -1619,10 +1619,24 @@ html.dark .nf-img{filter:invert(1)}
 #prjListPage .pj-card{--pc:#ff9f0a;border-radius:18px;transition:background .2s,border-color .2s,transform .25s var(--ease-spring,cubic-bezier(.2,.8,.2,1))}
 #prjListPage .pj-card:hover{transform:translateY(-2px)}
 #prjListPage .pj-open{gap:14px;padding:14px 48px 14px 14px;border-radius:18px}
-#prjListPage .pj-ic{width:50px;height:50px;border-radius:15px;font-size:24px;background:linear-gradient(150deg,color-mix(in oklab,var(--pc) 30%,transparent),color-mix(in oklab,var(--pc) 12%,transparent));border:1px solid color-mix(in oklab,var(--pc) 38%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+#prjListPage .pj-ic{width:50px;height:50px;border-radius:15px;font-size:24px;background:color-mix(in oklab,var(--foreground) 8%,transparent);border:1px solid var(--lg-bd);box-shadow:var(--lg-hi)}
 #prjListPage .pj-tx{gap:3px}
 #prjListPage .pj-tx b{font-size:15.5px;letter-spacing:-.005em}
 #prjListPage .pj-tx i{font-size:12.5px}
 #prjListPage .pj-del{right:12px;width:34px;height:34px;border-radius:50%;opacity:.55}
 #prjListPage .pj-del:hover{opacity:1}
 @media(max-width:700px){#prjListPage .pj-body{padding:14px 16px 28px}#prjListPage .pj-grid{grid-template-columns:1fr}}
+
+/* Formulir proyek baru: kartu kaca hitam-putih */
+#prjListPage .pj-form{max-width:none;margin:0 0 18px;padding:14px;gap:12px;border-radius:20px;background:color-mix(in oklab,var(--foreground) 5%,transparent);border:1px solid var(--lg-bd);box-shadow:var(--lg-hi);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+#prjListPage .pj-empty .pj-form{max-width:440px;margin:6px 0 0}
+#prjListPage .pi-row{gap:10px}
+#prjListPage .pi-ic{width:48px;height:48px;border-radius:14px;font-size:23px;background:color-mix(in oklab,var(--foreground) 8%,transparent);border:1px solid var(--lg-bd)}
+#prjListPage .pi-in{height:48px;padding:0 14px;border-radius:14px;font-size:16px;background:color-mix(in oklab,var(--foreground) 6%,transparent);border:1px solid var(--lg-bd);transition:border-color .2s,background .2s}
+#prjListPage .pi-in:focus{border-color:color-mix(in oklab,var(--foreground) 55%,transparent);background:color-mix(in oklab,var(--foreground) 9%,transparent)}
+#prjListPage .pi-go{height:48px;padding:0 20px;border-radius:14px;font-size:15px}
+#prjListPage .pi-eg{grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;border-radius:16px;background:color-mix(in oklab,var(--foreground) 5%,transparent);border-color:var(--lg-bd)}
+#prjListPage .pi-eg button{height:42px;border-radius:12px;font-size:21px}
+#prjListPage .pi-ch{gap:8px;padding-top:2px}
+#prjListPage .pi-chip{height:36px;padding:0 15px;border-radius:999px;font-size:14px;background:color-mix(in oklab,var(--foreground) 6%,transparent);border-color:var(--lg-bd);transition:background .15s}
+#prjListPage .pi-chip:hover{background:color-mix(in oklab,var(--foreground) 12%,transparent)}
