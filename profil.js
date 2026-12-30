@@ -722,9 +722,8 @@ body.onclick=function(e){var r=e.target.closest("[data-d]");if(!r)return;devSel=
 function devInfo(){devCss();var x=(devC||[]).filter(function(d){return d.id===devSel})[0];if(!x){sub="dev";render();return}
 function ir(k,v){return '<div class="sx-row sx-ir"><span class="sx-rl">'+k+'</span><span class="sx-rv">'+v+'</span></div>'}
 body.innerHTML='<div class="sx-grp">'+ir("Perangkat",esc(x.b))+(x.os?ir("Sistem",esc(x.os)):"")+ir("Metode login",esc(x.m||"—"))+ir("Terakhir aktif",esc(dfmt(x.la)))+ir("Login terakhir",esc(x.ll?dfmt(x.ll):"—"))+'</div>'
-+'<div class="sx-grp sx-kxg"><button class="sx-row" type="button" data-x="1"><span class="sx-ri" style="--c:#8e8e93"><svg viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></span><span class="sx-rl">Keluar</span>'+SXI.ch+'</button></div>';
-body.onclick=function(e){var r=e.target.closest("[data-x]");if(!r)return;
-if(x.cur){stClose();$("pfOut").click();return}
++(x.cur?'':'<div class="sx-grp sx-kxg"><button class="sx-row" type="button" data-x="1"><span class="sx-ri" style="--c:#8e8e93"><svg viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg></span><span class="sx-rl">Keluar</span>'+SXI.ch+'</button></div>');
+body.onclick=function(e){var r=e.target.closest("[data-x]");if(!r||x.cur)return;
 var sb=window.bekkiSB,u=cu||stUser;if(!sb||!u){fail();return}r.disabled=true;
 sb.from("bekki_devices").delete().eq("user_id",u.id).eq("id",x.id).then(function(res){if(res&&res.error){r.disabled=false;fail();return}
 devC=(devC||[]).filter(function(d){return d.id!==x.id});if(window.bekkiToast)window.bekkiToast("Perangkat dikeluarkan. Ia akan keluar dalam beberapa menit.");sub="dev";render()},function(){r.disabled=false;fail()})}}
