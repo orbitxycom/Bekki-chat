@@ -1134,6 +1134,7 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Kegunaan", "Use", "用途", "الاستخدام", "Назначение", "Verwendung"],
 ["Sumber", "Source", "来源", "المصدر", "Источник", "Quelle"],
 ["Sidebar","Sidebar","侧边栏","الشريط الجانبي","Боковая панель","Seitenleiste"],
+["Buat ulang","Regenerate","重新生成","إعادة الإنشاء","Создать заново","Neu erstellen"],
 ["Disarankan","Recommended","推荐","موصى به","Рекомендуемые","Empfohlen"],
 ["Konfirmasikan","Confirm","确认","تأكيد","Подтвердить","Bestätigen"],
 ["Perempuan","Female","女声","صوت أنثوي","Женский","Weiblich"],
