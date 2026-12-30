@@ -568,6 +568,7 @@ db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 
 brain:'<svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M12 6.5A3.5 3.5 0 0 0 5.6 8 3.2 3.2 0 0 0 4 11a3.2 3.2 0 0 0 1.4 2.7A3.4 3.4 0 0 0 8.5 19a3.5 3.5 0 0 0 3.5-1.5"/><path d="M12 6.5A3.5 3.5 0 0 1 18.4 8 3.2 3.2 0 0 1 20 11a3.2 3.2 0 0 1-1.4 2.7A3.4 3.4 0 0 1 15.5 19a3.5 3.5 0 0 1-3.5-1.5"/></svg>',
 out:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 idc:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2M14.5 10h3.5M14.5 14h3.5"/></svg>',
+dev:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M7 19h5M9.5 15v4"/><rect x="18" y="9" width="3.5" height="10" rx="1.2"/></svg>',
 phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
 theme:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
 plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
@@ -676,10 +677,11 @@ var pv=(u.app_metadata&&u.app_metadata.provider)||"",ids=u.identities||[],gg=pv=
 body.innerHTML='<div class="sx-ak"><button class="sx-acard" type="button" data-a="switch"><span class="sx-aav st-big">'+esc(inis(u))+'</span><span class="sx-an"><b>'+esc(full)+'</b><small>'+esc(u.email||"")+'</small></span>'+SXI.ch+'</button>'
 +'<div class="sx-grp"><button class="sx-row" type="button" data-a="profil"><span class="sx-ri" style="--c:#5e5ce6">'+SXI.idc+'</span><span class="sx-rl">Profil</span><span class="sx-rv"></span>'+SXI.ch+'</button></div>'
 +'<div class="sx-grp"><button class="sx-row" type="button" data-a="phone"><span class="sx-ri" style="--c:#30d158">'+SXI.phone+'</span><span class="sx-rl">Nomor telepon</span><span class="sx-rv lnk">Tautkan</span>'+SXI.ch+'</button>'
-+'<button class="sx-row" type="button" data-a="google"><span class="sx-ri gg"><img src="Google.png" alt="" draggable="false"></span><span class="sx-rl">Google</span><span class="sx-rv'+(gg?'':' lnk')+'">'+(gg?esc(mask(u.email)):"Tautkan")+'</span>'+SXI.ch+'</button></div></div>';
-applyAv();var gi=body.querySelector(".sx-ri.gg img");if(gi)gi.onerror=function(){this.parentNode.textContent="G"};
++'<button class="sx-row" type="button" data-a="google"><span class="sx-ri gg"><img src="Google.png" alt="" draggable="false"></span><span class="sx-rl">Google</span><span class="sx-rv'+(gg?'':' lnk')+'">'+(gg?esc(mask(u.email)):"Tautkan")+'</span>'+SXI.ch+'</button></div>'
++'<div class="sx-grp"><button class="sx-row" type="button" data-a="dev"><span class="sx-ri" style="--c:#34c759">'+SXI.dev+'</span><span class="sx-rl">Perangkat</span><span class="sx-rv" id="sxDvN">'+(devC?devC.length:"")+'</span>'+SXI.ch+'</button></div></div>';
+devFetch(function(l){var n=body.querySelector("#sxDvN");if(n)n.textContent=l.length});applyAv();var gi=body.querySelector(".sx-ri.gg img");if(gi)gi.onerror=function(){this.parentNode.textContent="G"};
 body.onclick=function(e){var r=e.target.closest("[data-a]");if(!r)return;var a=r.getAttribute("data-a");
-if(a==="switch"||a==="phone"||a==="profil"){sub=a;render();body.scrollTop=0}else if(a==="google")fail()}}
+if(a==="switch"||a==="phone"||a==="profil"||a==="dev"){sub=a;render();body.scrollTop=0}else if(a==="google")fail()}}
 function fail(){if(window.bekkiToast)window.bekkiToast("Koneksi gagal. Coba lagi.")}
 function switchView(){var u=cu||{},n=nm(u),full=(n.f+" "+n.l).trim()||(u.email||"").split("@")[0]||"Akun saya",A=window.bekkiAccts,l=A&&A.list?A.list():[],kl=back.querySelector(".sx-kl");
 if(!l.length)mg=false;var cnt=0;l.forEach(function(x){if(msel[x.id])cnt++});
@@ -693,6 +695,32 @@ body.onclick=function(e){var d=e.target.closest(".sx-dl");if(d){if(d.disabled)re
 var r=e.target.closest(".sx-ar");if(!r||r.hasAttribute("data-cur"))return;
 if(r.hasAttribute("data-add")){addSheet();return}
 if(r.hasAttribute("data-id")){var id=r.getAttribute("data-id");if(mg){msel[id]=!msel[id];switchView();return}if(A&&A.switchTo)A.switchTo(id).then(function(ok){if(!ok)fail()})}}}
+
+var devC=null,devSel="";
+var SXDCSS=".sx-dv{display:flex;flex-direction:column;gap:18px;padding-bottom:8px}.sx-dd{margin:0;padding:0 4px;font-size:15px;line-height:1.55;color:color-mix(in oklab,var(--foreground) 52%,transparent)}"
++".sx-dr{min-height:0;padding:16px}.sx-dr+.sx-dr::before{left:16px}.sx-dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.sx-dtx b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}"
++".sx-dtx small{font-size:14.5px;line-height:1.4;color:color-mix(in oklab,var(--foreground) 52%,transparent)}.sx-bdg{font-style:normal;font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:8px;background:color-mix(in oklab,var(--foreground) 10%,transparent);color:color-mix(in oklab,var(--foreground) 65%,transparent)}"
++".sx-ir{cursor:default;min-height:58px}.sx-ir:hover,.sx-ir:active{background:transparent}.sx-ir+.sx-ir::before{left:16px}.sx-ir .sx-rv{margin-left:auto;text-align:right}.sx-dsk{height:92px;border-radius:18px;background:color-mix(in oklab,var(--foreground) 6%,transparent);animation:sxf .8s ease infinite alternate}";
+function dfmt(t){var d=new Date(t||Date.now());function z(n){return n<10?"0"+n:n}return d.getFullYear()+"/"+z(d.getMonth()+1)+"/"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes())}
+function devMeth(u){var p=(u&&u.app_metadata&&u.app_metadata.provider)||"";return p==="google"?"Google":p==="github"?"GitHub":p==="discord"?"Discord":p==="email"?"Email":p?p.charAt(0).toUpperCase()+p.slice(1):""}
+function devFetch(cb){var sb=window.bekkiSB,u=cu||stUser,uid=u&&u.id,me=window.bekkiDevId?window.bekkiDevId():"";
+function done(rows){var l=(rows||[]).map(function(r){return{id:r.id,b:r.browser||r.name||"Browser",os:r.os||"",la:r.id===me?Date.now():new Date(r.last_seen).getTime(),cur:r.id===me}});
+if(uid&&me&&!l.some(function(x){return x.cur})){var ua=navigator.userAgent||"";l.push({id:me,b:/Edg\//.test(ua)?"Edge":/Firefox\//.test(ua)?"Firefox":/Chrome\/|CriOS/.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"Browser",os:/Android/.test(ua)?"Android":/iPhone|iPad|iPod/.test(ua)?"iOS":/Windows/.test(ua)?"Windows":/Mac OS X|Macintosh/.test(ua)?"macOS":/Linux/.test(ua)?"Linux":"",la:Date.now(),cur:true})}
+l.sort(function(a,b){return(b.cur?1:0)-(a.cur?1:0)||b.la-a.la});devC=l;cb(l)}
+if(!sb||!uid){done([]);return}
+try{sb.from("bekki_devices").select("*").eq("user_id",uid).then(function(r){done(r&&!r.error?r.data:[])},function(){done([])})}catch(e){done([])}}
+function devCss(){if(!document.getElementById("sxDcss")){var s=document.createElement("style");s.id="sxDcss";s.textContent=SXDCSS;document.head.appendChild(s)}}
+function devView(){devCss();
+body.innerHTML='<div class="sx-dv"><div class="sx-dsk"></div><div class="sx-dsk"></div></div>';body.onclick=null;
+devFetch(function(l){if(sub!=="dev")return;
+if(!l.length){body.innerHTML='<div class="sx-emp"><img class="nf-img" src="tidak-ditemukan.png" alt="" draggable="false" onerror="this.style.display=\'none\'"><span style="max-width:300px;text-align:center;line-height:1.5">Akun Anda belum memiliki riwayat perangkat. Perangkat yang masuk akan tampil di sini.</span></div>';return}
+body.innerHTML='<div class="sx-dv"><p class="sx-dd">Akunmu baru-baru ini masuk di perangkat berikut. Jika kamu tidak mengenalinya, segera amankan akunmu.</p><div class="sx-grp">'
++l.map(function(x){return '<button class="sx-row sx-dr" type="button" data-d="'+esc(x.id)+'"><span class="sx-dtx"><b>'+esc(x.b)+(x.cur?' <i class="sx-bdg">Saat ini</i>':'')+'</b><small>'+(x.os?esc(x.os)+' · ':'')+'<span>Aplikasi web Bekki</span></small><small><span>Terakhir aktif</span>: '+esc(dfmt(x.la))+'</small></span>'+SXI.ch+'</button>'}).join("")+'</div></div>';
+body.onclick=function(e){var r=e.target.closest("[data-d]");if(!r)return;devSel=r.getAttribute("data-d");sub="devinfo";render();body.scrollTop=0}})}
+function devInfo(){devCss();var x=(devC||[]).filter(function(d){return d.id===devSel})[0];if(!x){sub="dev";render();return}
+function ir(k,v){return '<div class="sx-row sx-ir"><span class="sx-rl">'+k+'</span><span class="sx-rv">'+v+'</span></div>'}
+var mt=x.cur?devMeth(cu||stUser):"";
+body.innerHTML='<div class="sx-grp">'+ir("Perangkat",esc((x.os?x.os+" · ":"")+x.b))+ir("Browser",esc(x.b))+(x.os?ir("Sistem",esc(x.os)):"")+(mt?ir("Metode login",esc(mt)):"")+ir("Terakhir aktif",esc(dfmt(x.la)))+'</div>';body.onclick=null}
 function phoneView(){
 body.innerHTML='<div class="sx-ph"><h3>Masukkan nomor telepon baru</h3><div class="sx-phf"><select aria-label="Kode negara"><option>+62</option><option>+60</option><option>+65</option><option>+63</option><option>+66</option><option>+84</option><option>+91</option><option>+81</option><option>+82</option><option>+86</option><option>+61</option><option>+44</option><option>+49</option><option>+33</option><option>+971</option><option>+966</option><option>+1</option></select><input type="tel" inputmode="tel" placeholder="Nomor telepon" autocomplete="tel-national" maxlength="16"></div>'
 +'<button class="sx-save" type="button" disabled>Selanjutnya</button></div>';
@@ -727,12 +755,14 @@ function render(){if(sub!=="voice")vcCommit();var ds=sub!==lSub?(sub?1:-1):0,dt=
 function rend(){
 closePop();body.onclick=umumClick;if(window.bekkiKeys)window.bekkiKeys.rec=null;
 var klb=back.querySelector(".sx-kl");klb.hidden=sub!=="switch";if(sub!=="switch"){mg=false;msel={}}
-var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":sub==="profil"?"Profil":sub==="legal"?"Ketentuan dan Kebijakan":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum",tema:"Tema",kbd:"Pintasan keyboard",about:"Tentang Bekki Labs"}[tab]);mb.hidden=!sub;
+var mt=back.querySelector(".sx-mh h2"),mb=back.querySelector(".sx-mh .sx-bk"),sit=sub&&SXITEMS.filter(function(x){return x.k===sub})[0];mt.textContent=sit?(sit.t||sit.l):sub==="switch"?"Alihkan akun":sub==="phone"?"":sub==="dev"?"Perangkat":sub==="devinfo"?"Info perangkat":sub==="profil"?"Profil":sub==="legal"?"Ketentuan dan Kebijakan":(q?"Hasil pencarian":{profil:"Profil",akun:"Akun",umum:"Umum",tema:"Tema",kbd:"Pintasan keyboard",about:"Tentang Bekki Labs"}[tab]);mb.hidden=!sub;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){var on=b.getAttribute("data-t")===tab&&!q;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
 if(sub==="profil"){profil();return}
 if(sub==="legal"){legalView();return}
 if(sub==="switch"){switchView();return}
 if(sub==="phone"){phoneView();return}
+if(sub==="dev"){devView();return}
+if(sub==="devinfo"){devInfo();return}
 if(sub){var it=SXITEMS.filter(function(x){return x.k===sub})[0];
 if(it.page){body.innerHTML=it.page();if(it.bind)it.bind(body);return}
 if(it.soon){body.innerHTML='<div class="sx-emp">'+SXI.soon+'<span>Segera hadir</span></div>';return}
@@ -786,7 +816,7 @@ if(r.hasAttribute("data-v")){var it=SXITEMS.filter(function(x){return x.k===sub}
 body.onclick=umumClick;
 Array.prototype.forEach.call(back.querySelectorAll(".sx-tab"),function(b){b.onclick=function(){var t=b.getAttribute("data-t");if(t==="arc"){openArc();return}tab=t;sub=null;q="";inp.value="";render();body.scrollTop=0}});
 inp.oninput=function(){q=inp.value.trim();sub=null;render()};
-Array.prototype.forEach.call(back.querySelectorAll(".sx-x"),function(b){b.onclick=sxClose});back.querySelector(".sx-mh .sx-bk").onclick=function(){sub=null;render()};
+Array.prototype.forEach.call(back.querySelectorAll(".sx-x"),function(b){b.onclick=sxClose});back.querySelector(".sx-mh .sx-bk").onclick=function(){sub=sub==="devinfo"?"dev":null;render()};
 back.onclick=function(e){if(e.target===back)sxClose()};
 back.addEventListener("pointerdown",function(e){if(!e.target.closest(".sx-pop")&&!e.target.closest(".sx-row"))closePop()});body.addEventListener("scroll",closePop,{passive:true});
 document.addEventListener("keydown",function k(e){if(!stEl){document.removeEventListener("keydown",k);return}if(e.key==="Escape"){if(back.querySelector(".sx-pop"))closePop();else if(sub){sub=null;render()}else sxClose()}});
@@ -1046,6 +1076,15 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Cari pengaturan", "Search settings", "搜索设置", "ابحث في الإعدادات", "Поиск настроек", "Einstellungen durchsuchen"],
 ["Nama panggilan", "Nickname", "昵称", "الاسم المستعار", "Псевдоним", "Spitzname"],
 ["Simpan", "Save", "保存", "حفظ", "Сохранить", "Speichern"],
+["Perangkat", "Devices", "设备", "الأجهزة", "Устройства", "Geräte"],
+["Info perangkat", "Device info", "设备信息", "معلومات الجهاز", "Об устройстве", "Geräteinfo"],
+["Saat ini", "Current", "当前", "الحالي", "Текущее", "Aktuell"],
+["Akunmu baru-baru ini masuk di perangkat berikut. Jika kamu tidak mengenalinya, segera amankan akunmu.", "Your account was recently signed in on the devices below. If you don't recognize one, secure your account right away.", "你的账号最近在以下设备上登录。如果你不认识某台设备，请立即保护你的账号。", "تم تسجيل الدخول إلى حسابك مؤخراً على الأجهزة التالية. إذا لم تتعرف على أحدها، فقم بتأمين حسابك فوراً.", "В ваш аккаунт недавно входили на следующих устройствах. Если вы не узнаёте устройство, немедленно защитите аккаунт.", "Dein Konto wurde zuletzt auf den folgenden Geräten angemeldet. Wenn du eines nicht erkennst, sichere dein Konto sofort."],
+["Aplikasi web Bekki", "Bekki web app", "Bekki 网页应用", "تطبيق Bekki على الويب", "Веб-приложение Bekki", "Bekki-Web-App"],
+["Terakhir aktif", "Last active", "最后活跃", "آخر نشاط", "Последняя активность", "Zuletzt aktiv"],
+["Metode login", "Sign-in method", "登录方式", "طريقة تسجيل الدخول", "Способ входа", "Anmeldemethode"],
+["Browser", "Browser", "浏览器", "المتصفح", "Браузер", "Browser"],
+["Akun Anda belum memiliki riwayat perangkat. Perangkat yang masuk akan tampil di sini.", "Your account has no device history yet. Devices that sign in will appear here.", "你的账号还没有设备记录。登录过的设备会显示在这里。", "لا يوجد سجل أجهزة لحسابك بعد. ستظهر الأجهزة التي تسجل الدخول هنا.", "У вашего аккаунта пока нет истории устройств. Здесь появятся устройства, с которых выполнен вход.", "Für dein Konto gibt es noch keinen Geräteverlauf. Angemeldete Geräte erscheinen hier."],
 ["Nomor telepon", "Phone number", "手机号码", "رقم الهاتف", "Номер телефона", "Telefonnummer"],
 ["Tautkan", "Link", "关联", "ربط", "Привязать", "Verknüpfen"],
 ["Tugas dan obrolan", "Tasks and chats", "任务和对话", "المهام والمحادثات", "Задачи и чаты", "Aufgaben und Chats"],
