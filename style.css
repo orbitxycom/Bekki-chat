@@ -1654,3 +1654,4 @@ html.dark .nf-img{filter:invert(1)}
 .u-ebar{display:flex;justify-content:flex-end;gap:8px}
 .u-eb{height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--foreground);background:color-mix(in oklab,var(--foreground) 9%,transparent);border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent)}
 .u-eb.pri{background:var(--foreground);color:var(--background);border-color:transparent}
+.msg.user.no-ed .uacts button[data-ua=ed]{display:none}
