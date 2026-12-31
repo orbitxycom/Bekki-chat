@@ -1659,3 +1659,12 @@ html.dark .nf-img{filter:invert(1)}
 /* Halaman awal: tanpa logo besar, sapaan di tengah */
 .main.home .hm-logo{display:none!important}
 .main.home .greet-t,.main.home .greet-s,.main.home .greet-sub{text-align:center}
+
+/* Animasi unggah lampiran: cincin progres + persen */
+.att-chip.pend{--p:0}
+.att-chip.pend img{opacity:.5}
+.att-chip.pend::after{content:"";position:absolute;inset:-2px;border-radius:14px;padding:2px;pointer-events:none;background:conic-gradient(var(--foreground) calc(var(--p)*1%),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.att-pc{position:absolute;font-size:10.5px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--foreground)}
+.att-chip.is-img .att-pc{top:5px;right:5px;padding:3px 5px;border-radius:8px;background:color-mix(in oklab,var(--background) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.att-chip.is-file.pend{padding-right:46px}
+.att-chip.is-file .att-pc{right:10px;top:50%;transform:translateY(-50%);color:var(--muted-foreground)}
