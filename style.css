@@ -1698,3 +1698,6 @@ html.dark .nf-img{filter:invert(1)}
 .qx{position:relative}
 .qx.viz-on .qx-in{padding-bottom:30px}
 .viz{position:absolute;left:0;right:0;bottom:0;width:100%;height:34px;pointer-events:none;z-index:0}
+
+#input::placeholder{transition:opacity .9s ease}
+#input.ph-out::placeholder{opacity:0}
