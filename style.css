@@ -1691,3 +1691,10 @@ html.dark .nf-img{filter:invert(1)}
 .qx.txt .qx-m{display:none}
 .qx.old{opacity:.6;pointer-events:none}
 .qx.old .qx-in{display:none}
+
+/* Gelombang suara mikrofon */
+.composer{position:relative;transition:box-shadow .3s,padding-bottom .25s ease}
+.composer.viz-on{padding-bottom:26px}
+.qx{position:relative}
+.qx.viz-on .qx-in{padding-bottom:30px}
+.viz{position:absolute;left:0;right:0;bottom:0;width:100%;height:34px;pointer-events:none;z-index:0}
