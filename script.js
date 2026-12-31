@@ -11,11 +11,39 @@ if(!(at&&at.length)){const b2=u("button",null,UAI.pen);b2.type="button";b2.setAt
 row.insertBefore(d,row.firstChild)}
 function UEDSYNC(){const r=k.querySelectorAll(".msg.user");r.forEach((x,i)=>x.classList.toggle("no-ed",i!==r.length-1))}
 new MutationObserver(UEDSYNC).observe(k,{childList:true});UEDSYNC();
+
+/* Gelombang suara saat mikrofon aktif: tinggi gelombang mengikuti volume suara */
+(function(){var st=null,noMic=false;
+var COL=[[0,[45,226,166]],[.3,[59,156,255]],[.58,[255,79,216]],[.9,[255,122,61]],[1,[255,165,60]]];
+function col(u){for(var i=1;i<COL.length;i++){if(u<=COL[i][0]){var a=COL[i-1],b=COL[i],t=(u-a[0])/(b[0]-a[0]);return a[1].map(function(x,j){return Math.round(x+(b[1][j]-x)*t)})}}return COL[COL.length-1][1]}
+function kill(me){if(!me)return;cancelAnimationFrame(me.raf);try{me.ms&&me.ms.getTracks().forEach(function(t){t.stop()})}catch(e){}try{me.ac&&me.ac.close()}catch(e){}if(me.cv&&me.cv.parentNode)me.cv.remove();me.host&&me.host.classList.remove("viz-on")}
+function mic(me){if(noMic||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){me.sim=true;return}
+navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(ms){if(st!==me){ms.getTracks().forEach(function(t){t.stop()});return}
+try{var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaStreamSource(ms),an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.6;src.connect(an);me.ms=ms;me.ac=ac;me.an=an;me.td=new Uint8Array(an.fftSize);me.fd=new Uint8Array(an.frequencyBinCount)}catch(e){me.sim=true}}).catch(function(){me.sim=true})}
+function loop(me){if(st!==me)return;var cv=me.cv,h=me.host,w=Math.max(60,h.clientWidth),H=34,dp=Math.min(2,window.devicePixelRatio||1);
+if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(H*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(H*dp);cv.style.height=H+"px"}
+var c=me.ctx,now=performance.now(),t=(now-me.t0)/1000,lv=0;
+if(me.an&&!me.sim){me.an.getByteTimeDomainData(me.td);var sum=0;for(var i=0;i<me.td.length;i++){var d=(me.td[i]-128)/128;sum+=d*d}lv=Math.min(1,Math.sqrt(sum/me.td.length)*10);me.an.getByteFrequencyData(me.fd);
+if(lv<.004){me.quiet++}else me.quiet=0;if(me.quiet>100&&now-me.bumped<500)me.sim=true}
+if(me.sim||!me.an){lv=Math.max(0,me.tgt);me.tgt*=.94}
+me.lvl+=(lv-me.lvl)*(lv>me.lvl?.45:.12);
+c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,H);var sp=4,n=Math.floor(w/sp),maxH=H-4;
+for(var i=0;i<n;i++){var x=sp/2+i*sp,u=i/(n-1),dd=Math.abs(u-.5)*2,env=Math.exp(-Math.pow(dd/.62,2)),sp0=0;
+if(me.fd&&!me.sim){var bi=1+Math.floor(Math.pow(dd,1.4)*36);sp0=me.fd[bi]/255}
+var wob=.72+.28*Math.sin(t*4.2+i*.45)*Math.cos(t*2.3-i*.21),amp=Math.min(1,(.1+me.lvl*.95+sp0*.45)*wob);
+var hh=2.5+amp*maxH*env*1.25,rows=Math.max(1,Math.floor(hh/sp)),cl=col(u);
+for(var r=0;r<rows;r++){var y=H-2.5-r*sp,f=1-r/Math.max(rows,2)*.85,rad=.55+1.15*f;c.fillStyle="rgba("+cl[0]+","+cl[1]+","+cl[2]+","+(.2+.8*f).toFixed(2)+")";c.beginPath();c.arc(x,y,rad,0,6.2832);c.fill()}}
+me.raf=requestAnimationFrame(function(){loop(me)})}
+window.bekkiViz={start:function(host){if(!host)return;this.stop();var cv=document.createElement("canvas");cv.className="viz";var rd=getComputedStyle(host).borderBottomLeftRadius;cv.style.borderRadius="0 0 "+rd+" "+rd;host.insertBefore(cv,host.firstChild);host.classList.add("viz-on");
+var me={host:host,cv:cv,ctx:cv.getContext("2d"),lvl:0,tgt:0,sim:false,quiet:0,bumped:0,t0:performance.now(),raf:0};st=me;mic(me);loop(me)},
+stop:function(){var me=st;st=null;kill(me)},
+bump:function(){if(st){st.bumped=performance.now();st.tgt=.35+Math.random()*.5}},
+simOnly:function(){noMic=true;if(st){try{st.ms&&st.ms.getTracks().forEach(function(t){t.stop()})}catch(e){}st.an=null;st.sim=true}}}})();
 /* kartu pertanyaan Bekki: hanya kartu di pesan terakhir yang aktif */
 function QXSYNC(){const ms=k.querySelectorAll(".msg"),last=ms[ms.length-1];k.querySelectorAll(".qx").forEach(c=>c.classList.toggle("old",c.closest(".msg")!==last))}
 new MutationObserver(QXSYNC).observe(k,{childList:true});QXSYNC();
 (function(){let rec=null,recBtn=null;
-function stopRec(){if(rec){try{rec.stop()}catch(e){}}rec=null;if(recBtn)recBtn.classList.remove("on");recBtn=null}
+function stopRec(){if(rec){try{rec.stop()}catch(e){}}rec=null;if(recBtn)recBtn.classList.remove("on");recBtn=null;window.bekkiViz&&bekkiViz.stop()}
 function ok(c){return c&&!c.classList.contains("old")&&!v}
 function kirim(c,txt){txt=(txt||"").trim();if(!txt||!ok(c))return;stopRec();c.classList.add("old");O(txt)}
 function sync(c){const i=c.querySelector(".qx-i");c.classList.toggle("txt",!!(i&&i.value.trim()))}
@@ -24,7 +52,7 @@ const s=e.target.closest(".qx-s");if(s){const c=s.closest(".qx");kirim(c,c.query
 const m=e.target.closest(".qx-m");if(m){const c=m.closest(".qx");if(!ok(c))return;if(rec){stopRec();return}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const i=c.querySelector(".qx-i");let lg="id-ID";try{const l=(JSON.parse(localStorage.getItem("bekki_pref_v1"))||{}).l;lg=({id:"id-ID",en:"en-US",zh:"zh-CN",ar:"ar-SA",ru:"ru-RU",de:"de-DE"})[l]||navigator.language||"id-ID"}catch(x){}
 rec=new SR();recBtn=m;rec.lang=lg;rec.interimResults=true;rec.continuous=false;const base=i.value&&!/\s$/.test(i.value)?i.value+" ":i.value;
-rec.onresult=ev=>{let t="";for(let n=0;n<ev.results.length;n++)t+=ev.results[n][0].transcript;i.value=base+t;sync(c)};rec.onerror=()=>stopRec();rec.onend=()=>stopRec();m.classList.add("on");try{rec.start()}catch(x){stopRec()}}});
+rec.onresult=ev=>{let t="";for(let n=0;n<ev.results.length;n++)t+=ev.results[n][0].transcript;i.value=base+t;sync(c);window.bekkiViz&&bekkiViz.bump()};rec.onerror=()=>stopRec();rec.onend=()=>stopRec();m.classList.add("on");try{rec.start();window.bekkiViz&&bekkiViz.start(c)}catch(x){stopRec()}}});
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("qx-i"))sync(e.target.closest(".qx"))});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.classList&&e.target.classList.contains("qx-i")){e.preventDefault();const c=e.target.closest(".qx");kirim(c,e.target.value)}})})();
 function UTXT(row){return(row.querySelector(".bubble")||{}).textContent||""}
@@ -804,14 +832,16 @@ new MutationObserver(sync).observe(sb,{attributes:true,attributeFilter:["disable
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,base="";
 function toast(t){if(window.bekkiToast)window.bekkiToast(t)}
 function lang(){var m={id:"id-ID",en:"en-US",zh:"zh-CN",ar:"ar-SA",ru:"ru-RU",de:"de-DE"},l="";try{l=(JSON.parse(localStorage.getItem("bekki_pref_v1"))||{}).l||""}catch(e){}return m[l]||navigator.language||"id-ID"}
-function stop(){if(rec){try{rec.stop()}catch(e){}}vb.classList.remove("on")}
+var host=document.querySelector(".composer"),ph=null,rt=0;
+function vz(on){if(!window.bekkiViz)return;if(on){if(ph===null)ph=ta.placeholder;ta.placeholder="Mendengarkan...";bekkiViz.start(host)}else{bekkiViz.stop();if(ph!==null){ta.placeholder=ph;ph=null}}}
+function stop(){if(rec){try{rec.stop()}catch(e){}}vb.classList.remove("on");vz(false)}
 vb.addEventListener("click",function(){
 if(vb.classList.contains("on")){stop();return}
 if(!SR){toast("Voice tidak didukung di browser ini");return}
 rec=new SR();rec.lang=lang();rec.interimResults=true;rec.continuous=true;base=ta.value&&!/\s$/.test(ta.value)?ta.value+" ":ta.value;
-rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;ta.value=base+t;ta.dispatchEvent(new Event("input",{bubbles:true}))};
-rec.onerror=function(e){vb.classList.remove("on");if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Izin mikrofon ditolak")};
-rec.onend=function(){vb.classList.remove("on")};
-try{rec.start();vb.classList.add("on")}catch(e){vb.classList.remove("on")}});
+rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;ta.value=base+t;ta.dispatchEvent(new Event("input",{bubbles:true}));window.bekkiViz&&bekkiViz.bump()};
+rec.onerror=function(e){vb.classList.remove("on");vz(false);if(e.error==="audio-capture"&&!rt){rt=1;if(window.bekkiViz)bekkiViz.simOnly();setTimeout(function(){vb.click()},250);return}if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Izin mikrofon ditolak")};
+rec.onend=function(){vb.classList.remove("on");vz(false)};
+try{rec.start();vb.classList.add("on");vz(true)}catch(e){vb.classList.remove("on");vz(false)}});
 sb.addEventListener("click",stop,true);
 })();
