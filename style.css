@@ -1701,3 +1701,5 @@ html.dark .nf-img{filter:invert(1)}
 
 #input::placeholder{transition:opacity .9s ease}
 #input.ph-out::placeholder{opacity:0}
+
+#input:placeholder-shown{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
