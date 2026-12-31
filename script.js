@@ -845,3 +845,20 @@ rec.onend=function(){vb.classList.remove("on");vz(false)};
 try{rec.start();vb.classList.add("on");vz(true)}catch(e){vb.classList.remove("on");vz(false)}});
 sb.addEventListener("click",stop,true);
 })();
+
+/* Placeholder kotak chat: berganti pelan dengan efek pudar */
+;(function(){var ta=document.getElementById("input");if(!ta)return;
+var L={id:["Tanya apa saja...","Jelaskan hal yang sulit dengan sederhana...","Bantu tulis email yang sopan...","Cari ide untuk proyekku...","Periksa kode saya, ada yang salah?"],
+en:["Ask me about anything...","Explain something tricky, simply...","Help me write a polite email...","Find ideas for my project...","Check my code for bugs..."],
+zh:["随便问点什么...","用简单的话解释难懂的内容...","帮我写一封礼貌的邮件...","给我的项目找点灵感...","帮我检查代码有没有错..."],
+ar:["اسأل عن أي شيء...","اشرح لي شيئًا صعبًا ببساطة...","ساعدني في كتابة بريد مهذب...","ابحث لي عن أفكار لمشروعي...","افحص الكود الخاص بي..."],
+ru:["Спросите что угодно...","Объясни сложное простыми словами...","Помоги написать вежливое письмо...","Подбери идеи для проекта...","Проверь мой код на ошибки..."],
+de:["Frag mich alles...","Erkläre etwas Kniffliges einfach...","Hilf mir bei einer höflichen E-Mail...","Finde Ideen für mein Projekt...","Prüfe meinen Code auf Fehler..."]};
+function lg(){try{var l=(JSON.parse(localStorage.getItem("bekki_pref_v1"))||{}).l;return L[l]?l:"id"}catch(e){return"id"}}
+var ix=Math.floor(Math.random()*5);
+function pick(){var a=L[lg()];ix=(ix+1)%a.length;return a[ix]}
+function busy(){var c=ta.closest(".composer");return document.hidden||(c&&c.classList.contains("viz-on"))}
+if(!busy())ta.placeholder=L[lg()][ix];
+function step(){if(busy()||ta.value){setTimeout(step,1500);return}
+ta.classList.add("ph-out");setTimeout(function(){if(!busy()&&!ta.value)ta.placeholder=pick();ta.classList.remove("ph-out");setTimeout(step,3800)},1000)}
+setTimeout(step,3800)})();
