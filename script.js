@@ -9,11 +9,13 @@ const UAI={cp:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11"
 function UAC(row,at){const d=u("div","uacts");const b1=u("button",null,UAI.cp);b1.type="button";b1.setAttribute("aria-label","Salin");b1.dataset.ua="cp";d.appendChild(b1);
 if(!(at&&at.length)){const b2=u("button",null,UAI.pen);b2.type="button";b2.setAttribute("aria-label","Edit");b2.dataset.ua="ed";d.appendChild(b2)}
 row.insertBefore(d,row.firstChild)}
+function UEDSYNC(){const r=k.querySelectorAll(".msg.user");r.forEach((x,i)=>x.classList.toggle("no-ed",i!==r.length-1))}
+new MutationObserver(UEDSYNC).observe(k,{childList:true});UEDSYNC();
 function UTXT(row){return(row.querySelector(".bubble")||{}).textContent||""}
 function UCOPY(t,btn){const ok=()=>{btn.innerHTML=UAI.ok;btn.classList.add("done");setTimeout(()=>{btn.innerHTML=UAI.cp;btn.classList.remove("done")},1400)};
 const old=()=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(a);a.select();let r=!1;try{r=document.execCommand("copy")}catch(e){}a.remove();r&&ok()};
 try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,old):old()}catch(e){old()}}
-function UEDIT(row){if(v||row.classList.contains("editing"))return;const bb=row.querySelector(".bubble");if(!bb)return;const orig=UTXT(row);
+function UEDIT(row){if(v||row.classList.contains("editing")||row.classList.contains("no-ed"))return;const bb=row.querySelector(".bubble");if(!bb)return;const orig=UTXT(row);
 row.classList.add("editing");row.classList.remove("show-acts","near");
 const ta=document.createElement("textarea");ta.className="u-edit";ta.value=orig;ta.rows=1;ta.setAttribute("aria-label","Edit pesan");
 const bar=u("div","u-ebar");const bc=u("button","u-eb",null);bc.type="button";bc.textContent="Batal";const bs=u("button","u-eb pri",null);bs.type="button";bs.textContent="Kirim";bar.appendChild(bc);bar.appendChild(bs);
