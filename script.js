@@ -125,7 +125,7 @@ function AB(r,m){const bb=r&&r.querySelector(".bubble");if(!bb||!m||bb.querySele
 const mk=(c,i,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML=i;return x};
 const up=mk("a-up",AI.up,"Suka"),dn=mk("a-dn",AI.dn,"Tidak suka"),cp=mk("a-cp",AI.cp,"Salin");const sp=mk("a-sp",AI.sp,"Bacakan");
 const st=()=>{up.setAttribute("aria-pressed",String(m.fb==="up"));dn.setAttribute("aria-pressed",String(m.fb==="down"))};st();
-up.onclick=()=>{m.fb=m.fb==="up"?null:"up";st();b()};dn.onclick=()=>{m.fb=m.fb==="down"?null:"down";st();b();m.fb==="down"?DK(m,r):document.querySelectorAll(".fbc").forEach(x=>x.remove())};
+up.onclick=()=>{m.fb=m.fb==="up"?null:"up";st();b()};dn.onclick=()=>{m.fb=m.fb==="down"?null:"down";st();b();m.fb==="down"?DK(m):(x=>x&&x.remove())(document.getElementById("dk"))};
 cp.onclick=()=>{CPY(QXS(m.content||"")).then(()=>{cp.innerHTML=AI.ck;setTimeout(()=>{cp.innerHTML=AI.cp},1500)})};sp.onclick=()=>window.bekkiSpeak(sp,m);
 const ee0=T();if(Array.isArray(m.vs)&&m.vs.length>1&&ee0&&ee0.msgs[ee0.msgs.length-1]===m){const pg=document.createElement("span");pg.className="vp";const mb=(c,p,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML='<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';return x};const pv=mb("vp-b","m15 6-6 6 6 6","Jawaban sebelumnya"),nx=mb("vp-b","m9 6 6 6-6 6","Jawaban berikutnya"),tx=document.createElement("span");tx.className="vp-t";tx.textContent=(m.vi+1)+"/"+m.vs.length;pv.disabled=m.vi<=0;nx.disabled=m.vi>=m.vs.length-1;pv.onclick=()=>VSW(r,m,-1);nx.onclick=()=>VSW(r,m,1);pg.append(pv,tx,nx);d.appendChild(pg)}
 d.appendChild(up),d.appendChild(dn),d.appendChild(sp),d.appendChild(cp);
@@ -154,19 +154,30 @@ sh.addEventListener("touchmove",e=>{const dy=e.touches[0].clientY-y0;if(can&&dy>
 sh.addEventListener("touchend",e=>{if(drag)fin(Math.max(0,e.changedTouches[0].clientY-y0))});
 w.querySelector(".dk-grab").addEventListener("mousedown",e=>{e.preventDefault();y0=e.clientY;const m1=ev=>{drag=!0;mv(ev.clientY)},u1=ev=>{window.removeEventListener("mousemove",m1);window.removeEventListener("mouseup",u1);fin(Math.max(0,ev.clientY-y0))};window.addEventListener("mousemove",m1);window.addEventListener("mouseup",u1)})}
 const DR=["Jawaban salah","Tidak sesuai permintaan","Terlalu panjang","Terlalu pendek","Gaya bahasa kurang pas","Ada tampilan error"];
-function DK(m,r){document.querySelectorAll(".fbc").forEach(x=>x.remove());const bb=r&&r.querySelector(".bubble");if(!bb)return;
-const c=document.createElement("div");c.className="fbc";c.setAttribute("role","group");c.setAttribute("aria-label","Umpan balik jawaban");
-c.innerHTML='<div class="fbc-h"><div><b>Apa yang kurang?</b><small>Pilih yang sesuai, boleh lebih dari satu</small></div><button type="button" class="fbc-x" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fbc-c"></div><input class="fbc-n" type="text" maxlength="300" placeholder="Tambahkan catatan (opsional)" autocomplete="off" enterkeyhint="send"><div class="fbc-f"><button type="button" class="fbc-s" disabled>Kirim</button></div>';
-const cs=c.querySelector(".fbc-c"),nt=c.querySelector(".fbc-n"),sd=c.querySelector(".fbc-s"),pick=new Set;
+function DK(m){const old=document.getElementById("dk");old&&old.remove();
+const w=document.createElement("div");w.className="dk-back";w.id="dk";
+w.innerHTML='<div class="dk-sheet" role="dialog" aria-modal="true" aria-labelledby="dkT"><div class="dk-grab" aria-hidden="true"><span></span></div><div class="dk-hd"><div class="dk-tt"><h3 id="dkT">Apa yang kurang?</h3><p>Pilih yang sesuai, boleh lebih dari satu</p></div><button class="dk-x" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fbs"><div class="fbc-c"></div><input class="fbc-n" type="text" maxlength="300" placeholder="Tambahkan catatan (opsional)" autocomplete="off" enterkeyhint="send"></div><div class="dk-act"><button class="btn-dark" type="button" disabled>Kirim</button></div></div>';
+document.body.appendChild(w);
+const sh=w.querySelector(".dk-sheet"),cs=w.querySelector(".fbc-c"),nt=w.querySelector(".fbc-n"),sd=w.querySelector(".btn-dark"),pick=new Set;
+let gone=!1;
+const cl=()=>{if(gone)return;gone=!0;document.removeEventListener("keydown",kd,true);w.classList.add("out");sh.style.transition="transform .26s cubic-bezier(.32,.72,0,1)";sh.style.transform="translateY(105%)";setTimeout(()=>w.remove(),270)};
+function kd(e){e.key==="Escape"&&(e.stopPropagation(),cl())}
+document.addEventListener("keydown",kd,true);
 const upd=()=>{sd.disabled=!(pick.size||nt.value.trim())};
-DR.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="fbc-p";b.setAttribute("aria-pressed","false");b.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg></i><span></span>';b.querySelector("span").textContent=x;b.onclick=()=>{const on=!pick.has(x);on?pick.add(x):pick.delete(x);b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));upd()};cs.appendChild(b)});
+DR.forEach(x=>{const c=document.createElement("button");c.type="button";c.className="fbc-p";c.setAttribute("aria-pressed","false");c.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg></i><span></span>';c.querySelector("span").textContent=x;c.onclick=()=>{const on=!pick.has(x);on?pick.add(x):pick.delete(x);c.classList.toggle("on",on);c.setAttribute("aria-pressed",String(on));upd()};cs.appendChild(c)});
 nt.addEventListener("input",upd);
-const out=()=>{c.style.transition="opacity .25s,transform .25s";c.style.opacity="0";c.style.transform="translateY(6px)";setTimeout(()=>c.remove(),260)};
 const go=()=>{if(sd.disabled)return;const note=nt.value.trim().slice(0,300),why=pick.size?[...pick]:["Lainnya"];m.fbWhy=why;b();
 try{fetch(G+"/rest/v1/laporan_bug",{method:"POST",headers:{"Content-Type":"application/json",apikey:W,Authorization:"Bearer "+W,Prefer:"return=minimal"},body:JSON.stringify({kategori:("Dislike: "+why.join(", ")).slice(0,200),detail:note||null,layar:innerWidth+"x"+innerHeight,perangkat:navigator.userAgent.slice(0,300)})}).catch(()=>{})}catch(e){}
-window.bekkiToast&&window.bekkiToast("Terima kasih atas masukannya!");out()};
-sd.onclick=go;nt.addEventListener("keydown",e=>{e.key==="Enter"&&!e.isComposing&&(e.preventDefault(),go())});c.querySelector(".fbc-x").onclick=out;
-bb.appendChild(c);try{c.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}
+window.bekkiToast&&window.bekkiToast("Terima kasih atas masukannya!");cl()};
+sd.onclick=go;nt.addEventListener("keydown",e=>{e.key==="Enter"&&!e.isComposing&&(e.preventDefault(),go())});
+w.onclick=e=>{e.target===w&&cl()};w.querySelector(".dk-x").onclick=cl;
+let y0=0,ly=0,lt=0,vy=0,drag=!1,can=!1;
+const mv=y=>{const t=performance.now();if(t>lt)vy=(y-ly)/(t-lt);ly=y;lt=t;let d=Math.max(0,y-y0);sh.style.transition="none";sh.style.transform="translateY("+d+"px)"};
+const fin=d=>{drag=!1;if(d+vy*200>120)cl();else{sh.style.transition="transform .32s cubic-bezier(.32,.72,0,1)";sh.style.transform=""}};
+sh.addEventListener("touchstart",e=>{y0=ly=e.touches[0].clientY;lt=performance.now();vy=0;can=w.querySelector(".fbs").scrollTop<=0;drag=!1},{passive:!0});
+sh.addEventListener("touchmove",e=>{const dy=e.touches[0].clientY-y0;if(can&&dy>0&&document.activeElement!==nt){drag=!0;e.cancelable&&e.preventDefault();mv(e.touches[0].clientY)}},{passive:!1});
+sh.addEventListener("touchend",e=>{if(drag)fin(Math.max(0,e.changedTouches[0].clientY-y0))});
+w.querySelector(".dk-grab").addEventListener("mousedown",e=>{e.preventDefault();y0=ly=e.clientY;lt=performance.now();vy=0;const m1=ev=>{drag=!0;mv(ev.clientY)},u1=ev=>{window.removeEventListener("mousemove",m1);window.removeEventListener("mouseup",u1);fin(Math.max(0,ev.clientY-y0))};window.addEventListener("mousemove",m1);window.addEventListener("mouseup",u1)})}
 function ES(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function SP(c,x){return String(x).split("\n").map(p=>p?'<i class="'+c+'">'+ES(p)+'</i>':"").join("\n")}
 const KW=/^(?:const|let|var|function|return|if|else|for|while|do|switch|case|break|continue|new|this|class|extends|import|export|from|default|try|catch|finally|throw|async|await|typeof|instanceof|in|of|null|undefined|true|false|void|delete)$/;
