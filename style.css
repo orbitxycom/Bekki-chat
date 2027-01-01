@@ -1725,15 +1725,5 @@ html.dark .nf-img{filter:invert(1)}
 #dk.dk-back{background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #dk .dk-sheet{background:linear-gradient(180deg,color-mix(in oklab,var(--foreground) 5%,transparent),transparent 40%),color-mix(in oklab,var(--background) 88%,transparent);-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);border-radius:28px 28px 0 0;border:1px solid color-mix(in oklab,var(--foreground) 12%,transparent);border-bottom:0;box-shadow:inset 0 1px 0 color-mix(in oklab,var(--foreground) 14%,transparent);padding:4px 20px 0;animation:dk-up .5s cubic-bezier(.22,1,.36,1) both;will-change:transform}
 #dk .dk-grab{touch-action:none;padding:10px 0 8px;cursor:grab}
-#dk .dk-tt h3{font-size:20px;font-weight:600;letter-spacing:-.015em}
-#dk .fbc-c{gap:10px}
-#dk .fbc-p{height:40px;padding:0 14px;border-radius:12px;transition:transform .12s ease,background-color .2s ease,border-color .2s ease}
-#dk .fbc-p:active{transform:scale(.96);background:color-mix(in oklab,var(--foreground) 12%,transparent)}
-#dk .fbc-p.on{background:color-mix(in oklab,var(--foreground) 12%,transparent)}
-#dk .fbc-p i{transition:width .3s cubic-bezier(.34,1.4,.64,1),margin .3s cubic-bezier(.34,1.4,.64,1),opacity .18s ease}
-#dk .fbc-n{height:44px;border-radius:12px;background:color-mix(in oklab,var(--foreground) 4%,transparent)}
-#dk .dk-act{background:transparent;border-top:0;padding-top:8px}
-#dk .dk-act .btn-dark{transition:transform .12s ease,opacity .2s ease}
-#dk .dk-act .btn-dark:not(:disabled):active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){#dk .dk-sheet{animation:dk-fade .2s ease both}#dk .fbc-p i{transition:none}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){#dk .dk-sheet{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}#dk.dk-back{-webkit-backdrop-filter:none;backdrop-filter:none}}
