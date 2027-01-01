@@ -1705,13 +1705,6 @@ html.dark .nf-img{filter:invert(1)}
 #input:placeholder-shown{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Kartu umpan balik jawaban */
-.fbc{margin:12px 0 4px;max-width:480px;padding:16px;border-radius:16px;border:1px solid color-mix(in oklab,var(--foreground) 10%,transparent);background:color-mix(in oklab,var(--foreground) 3%,var(--background))}
-.fbc-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.fbc-h b{display:block;font-size:14.5px;font-weight:500;line-height:1.3;color:var(--foreground)}
-.fbc-h small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted-foreground,#8a8a85)}
-.fbc-x{flex:none;width:28px;height:28px;margin:-4px -6px 0 0;border:0;border-radius:8px;background:none;color:var(--muted-foreground,#8a8a85);display:grid;place-items:center;cursor:pointer;transition:background-color .15s,color .15s}
-.fbc-x:hover{background:color-mix(in oklab,var(--foreground) 8%,transparent);color:var(--foreground)}
-.fbc-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .fbc-c{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
 .fbc-p{display:inline-flex;align-items:center;gap:0;height:36px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent);background:transparent;color:var(--foreground);font:inherit;font-size:13.5px;cursor:pointer;transition:background-color .15s,border-color .15s}
 .fbc-p:hover{background:color-mix(in oklab,var(--foreground) 6%,transparent)}
@@ -1722,6 +1715,8 @@ html.dark .nf-img{filter:invert(1)}
 .fbc-n{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in oklab,var(--foreground) 14%,transparent);background:var(--background);color:var(--foreground);font:inherit;font-size:14px;outline:0;transition:border-color .15s}
 .fbc-n::placeholder{color:var(--muted-foreground,#8a8a85)}
 .fbc-n:focus{border-color:color-mix(in oklab,var(--foreground) 45%,transparent)}
-.fbc-f{display:flex;justify-content:flex-end;margin-top:12px}
-.fbc-s{height:36px;padding:0 18px;border:0;border-radius:10px;background:var(--foreground);color:var(--background);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;transition:opacity .15s}
-.fbc-s:disabled{opacity:.35;cursor:not-allowed}
+
+.fbs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 12px}
+.fbs .fbc-c{margin:0 0 12px}
+#dk.dk-back{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#dk .dk-sheet{animation:dk-up .42s cubic-bezier(.32,.72,0,1) both}
