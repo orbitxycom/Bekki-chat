@@ -1604,3 +1604,20 @@ html.auth-ok .app{animation:appEnter .65s cubic-bezier(.16,1,.3,1) backwards}
 .hm-pro{order:0;align-self:center;margin:0 auto 14px;padding:8px 18px;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--foreground);background:color-mix(in oklab,var(--foreground) 8%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:greet .5s var(--ease-spring) .1s both}
 @media(hover:hover){.hm-pro:hover{background:color-mix(in oklab,var(--foreground) 13%,transparent)}}
 .hm-pro:focus-visible{outline:2px solid color-mix(in oklab,var(--foreground) 50%,transparent);outline-offset:2px}
+
+/* Halaman Get Pro (layar penuh, seperti pengaturan) */
+.pro-pg{position:fixed;inset:0;z-index:2000;background:var(--background);color:var(--foreground);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;animation:proIn .38s cubic-bezier(.32,.72,0,1) both}
+.pro-pg.out{animation:proOut .24s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+@keyframes proIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes proOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(28px)}}
+.pro-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;height:60px;padding:0 14px;flex:none;background:color-mix(in oklab,var(--background) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.pro-x{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--foreground);background:color-mix(in oklab,var(--foreground) 8%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pro-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+@media(hover:hover){.pro-x:hover{background:color-mix(in oklab,var(--foreground) 14%,transparent)}}
+.pro-x:focus-visible{outline:2px solid color-mix(in oklab,var(--foreground) 50%,transparent);outline-offset:2px}
+.pro-body{width:100%;max-width:640px;margin:0 auto;padding:8px 16px 40px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.pro-card{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;border:1px solid color-mix(in oklab,var(--foreground) 10%,transparent);background:color-mix(in oklab,var(--foreground) 3.5%,transparent)}
+.pro-sk{display:block;height:13px;border-radius:7px;background:linear-gradient(90deg,color-mix(in oklab,var(--foreground) 8%,transparent) 25%,color-mix(in oklab,var(--foreground) 16%,transparent) 50%,color-mix(in oklab,var(--foreground) 8%,transparent) 75%);background-size:200% 100%;animation:proSk 1.4s linear infinite}
+.pro-sk.pro-btn{height:44px;width:100%;border-radius:12px;margin-top:8px}
+@keyframes proSk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.pro-pg,.pro-pg.out{animation-duration:.01s}.pro-sk{animation:none}}
