@@ -789,7 +789,7 @@ else{list.forEach(function(x,n){if(x.s!==last){if(last)h+='</div>';h+=(x.s==="-"
 body.innerHTML=h;if(!q&&tab==="umum")uidLine()}
 var kq="",recId=null,mg=false,msel={};
 function uidLine(){var el=document.createElement("div");el.className="sx-uid";el.hidden=true;body.appendChild(el);
-function put(v){if(!v||!el.isConnected)return;el.textContent="Uuid:"+v;el.hidden=false}
+function put(v){if(!v||!el.isConnected)return;el.textContent="Uuid: "+v;el.hidden=false}
 function why(t){if(el.isConnected){el.textContent="Uuid: ("+t+")";el.hidden=false}}
 var sb=window.bekkiSB;if(!sb){why("koneksi belum siap");return}
 var u0=(cu&&cu.id?cu:stUser);
