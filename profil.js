@@ -1192,6 +1192,7 @@ var E=[["Chat baru","New chat","新对话","محادثة جديدة","Новый
 ["Namamu", "Your name", "你的名字", "اسمك", "Ваше имя", "Dein Name"],
 ["Kegunaan", "Use", "用途", "الاستخدام", "Назначение", "Verwendung"],
 ["Sumber", "Source", "来源", "المصدر", "Источник", "Quelle"],
+["Sumber web", "Sources", "来源", "المصادر", "Источники", "Quellen"],
 ["Sidebar","Sidebar","侧边栏","الشريط الجانبي","Боковая панель","Seitenleiste"],
 ["Buat ulang","Regenerate","重新生成","إعادة الإنشاء","Создать заново","Neu erstellen"],
 ["Disarankan","Recommended","推荐","موصى به","Рекомендуемые","Empfohlen"],
