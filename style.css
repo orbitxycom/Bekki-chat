@@ -1589,3 +1589,8 @@ html.dark .nf-img{filter:invert(1)}
 #dk .dk-grab{touch-action:none;padding:10px 0 8px;cursor:grab}
 @media (prefers-reduced-motion:reduce){#dk .dk-sheet{animation:dk-fade .2s ease both}#dk .fbc-p i{transition:none}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){#dk .dk-sheet{background:var(--background);-webkit-backdrop-filter:none;backdrop-filter:none}#dk.dk-back{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Pintasan chat baru di ujung kanan header */
+header .hd-new{margin-left:auto;width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;color:var(--foreground)}
+header .hd-new svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){header .hd-new:hover{background:var(--sidebar-accent)}}
