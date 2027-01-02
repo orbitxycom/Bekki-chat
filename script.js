@@ -130,7 +130,7 @@ cp.onclick=()=>{CPY(QXS(m.content||"")).then(()=>{cp.innerHTML=AI.ck;setTimeout(
 const ee0=T();if(Array.isArray(m.vs)&&m.vs.length>1&&ee0&&ee0.msgs[ee0.msgs.length-1]===m){const pg=document.createElement("span");pg.className="vp";const mb=(c,p,l)=>{const x=document.createElement("button");x.type="button";x.className=c;x.setAttribute("aria-label",l);x.innerHTML='<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';return x};const pv=mb("vp-b","m15 6-6 6 6 6","Jawaban sebelumnya"),nx=mb("vp-b","m9 6 6 6-6 6","Jawaban berikutnya"),tx=document.createElement("span");tx.className="vp-t";tx.textContent=(m.vi+1)+"/"+m.vs.length;pv.disabled=m.vi<=0;nx.disabled=m.vi>=m.vs.length-1;pv.onclick=()=>VSW(r,m,-1);nx.onclick=()=>VSW(r,m,1);pg.append(pv,tx,nx);d.appendChild(pg)}
 d.appendChild(up),d.appendChild(dn),d.appendChild(sp),d.appendChild(cp);
 const mo=mk("a-more",AI.mo,"Lainnya");mo.title="Lainnya";mo.setAttribute("aria-haspopup","menu");mo.onclick=e=>{e.stopPropagation();AMENU(mo,r,m)};d.appendChild(mo);
-const SL=SN(m.src);if(SL.length){const sb=document.createElement("button");sb.type="button";sb.className="a-src";sb.setAttribute("aria-label","Sumber web");sb.innerHTML='<span class="src-fv">'+SL.slice(0,3).map(x=>'<i>'+SFV(x)+"</i>").join("")+'</span>';sb.title=SL.length+" web pages";sb.setAttribute("aria-label",SL.length+" sumber web");sb.onclick=()=>SRK(m);d.appendChild(sb)}
+const SL=SN(m.src);if(SL.length){const sb=document.createElement("button");sb.type="button";sb.className="a-src";sb.setAttribute("aria-label","Sumber web");sb.innerHTML='<span class="src-fv">'+SL.slice(0,3).map(x=>'<i>'+SFV(x)+"</i>").join("")+'</span>';sb.title="Sumber web";sb.setAttribute("aria-label","Sumber web");sb.onclick=()=>SRK(m);d.appendChild(sb)}
 if(m.t){const t=document.createElement("span");t.className="tm";t.textContent=TM(m.t);d.appendChild(t)}
 bb.appendChild(d);return r}
 let LSRC=[];
@@ -138,7 +138,7 @@ function SN(a){if(!Array.isArray(a))return[];const o=[],seen=new Set;a.forEach(x
 function SFV(x){const h=(x.h||"").replace(/[^a-z0-9.\-]/gi,"");return'<img src="https://www.google.com/s2/favicons?domain='+h+'&sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\''+(h[0]||"?").toUpperCase()+'\'}))">'}
 function SRK(m){const old=document.getElementById("srk");old&&old.remove();const L=SN(m.src);
 const w=document.createElement("div");w.className="dk-back";w.id="srk";
-w.innerHTML='<div class="dk-sheet" role="dialog" aria-modal="true" aria-labelledby="srT"><div class="dk-grab" aria-hidden="true"><span></span></div><h3 id="srT">Sumber web ('+L.length+')</h3><div class="src-list"></div></div>';
+w.innerHTML='<div class="dk-sheet" role="dialog" aria-modal="true" aria-labelledby="srT"><div class="dk-grab" aria-hidden="true"><span></span></div><h3 id="srT">Sumber web <span class="src-n">'+L.length+'</span></h3><div class="src-list"></div></div>';
 document.body.appendChild(w);
 const sh=w.querySelector(".dk-sheet"),ls=w.querySelector(".src-list");
 L.forEach(x=>{const a=document.createElement("a");a.className="src-it";a.href=x.u;a.target="_blank";a.rel="noopener noreferrer nofollow";
@@ -149,7 +149,7 @@ function kd(e){e.key==="Escape"&&(e.stopPropagation(),cl())}document.addEventLis
 w.onclick=e=>{e.target===w&&cl()};
 let y0=0,drag=!1,can=!1;const mv=y=>{const d=Math.max(0,y-y0);sh.style.transition="none";sh.style.transform="translateY("+d+"px)"};
 const fin=d=>{drag=!1;if(d>90)cl();else{sh.style.transition="transform .2s ease";sh.style.transform=""}};
-sh.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;can=sh.scrollTop<=0;drag=!1},{passive:!0});
+sh.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;can=sh.scrollTop<=0&&ls.scrollTop<=0;drag=!1},{passive:!0});
 sh.addEventListener("touchmove",e=>{const dy=e.touches[0].clientY-y0;if(can&&dy>0){drag=!0;e.cancelable&&e.preventDefault();mv(e.touches[0].clientY)}},{passive:!1});
 sh.addEventListener("touchend",e=>{if(drag)fin(Math.max(0,e.changedTouches[0].clientY-y0))});
 w.querySelector(".dk-grab").addEventListener("mousedown",e=>{e.preventDefault();y0=e.clientY;const m1=ev=>{drag=!0;mv(ev.clientY)},u1=ev=>{window.removeEventListener("mousemove",m1);window.removeEventListener("mouseup",u1);fin(Math.max(0,ev.clientY-y0))};window.addEventListener("mousemove",m1);window.addEventListener("mouseup",u1)})}
