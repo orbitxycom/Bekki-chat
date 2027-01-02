@@ -156,11 +156,15 @@ else finish()}
 function finish(){
 var v=nIn.value.trim().replace(/\s+/g," ");if(!v||!USE.length||!HEARD.length)return;b2.disabled=true;
 var parts=v.split(" "),f=parts.shift(),l=parts.join(" ");
+var LD=root.querySelector(".fin-ld"),T0=Date.now();
+if(!LD){var st=document.createElement("style");st.textContent=".fin-ld{position:absolute;inset:0;z-index:50;background:#000;display:grid;place-items:center;opacity:0;transition:opacity .35s ease}.fin-ld.on{opacity:1}.fin-ld .fl-w{position:relative;width:132px;height:132px;display:grid;place-items:center}.fin-ld img{width:68px;height:68px;object-fit:contain;border-radius:16px;animation:flB 1.8s ease-in-out infinite}.fin-ld .fl-r{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.85);animation:flS 1.1s linear infinite}@keyframes flS{to{transform:rotate(360deg)}}@keyframes flB{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.04);opacity:1}}@media(prefers-reduced-motion:reduce){.fin-ld img,.fin-ld .fl-r{animation-duration:3s}}";root.appendChild(st);
+LD=document.createElement("div");LD.className="fin-ld";LD.setAttribute("role","status");LD.setAttribute("aria-label","Memuat");LD.innerHTML='<div class="fl-w"><span class="fl-r"></span><img alt="" src="https://orbitxy.com/bekkiV1.png" draggable="false"></div>';root.appendChild(LD)}
+void LD.offsetWidth;LD.classList.add("on");
 sb.auth.updateUser({data:{usia:AGE,age_set:true,first_name:f,last_name:l,full_name:v,name_set:true,use:USE.join(", "),use_set:true,heard:HEARD.join(", "),heard_set:true}}).then(function(r){
-if(r&&r.error){nOk();return}
-var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}isi(nu);cleanup();
-host.style.transition="opacity .26s";host.style.opacity="0";setTimeout(function(){host.remove()},280)
-}).catch(function(){nOk()})}
+if(r&&r.error){LD.classList.remove("on");nOk();return}
+var nu=(r&&r.data&&r.data.user)||u;try{stUser=nu}catch(e){}
+setTimeout(function(){isi(nu);cleanup();host.style.transition="opacity .45s";host.style.opacity="0";setTimeout(function(){host.remove()},480)},Math.max(0,1900-(Date.now()-T0)))
+}).catch(function(){LD.classList.remove("on");nOk()})}
 
 
     const tst = root.querySelector('.tst');
