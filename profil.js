@@ -134,7 +134,8 @@ var root=host.attachShadow({mode:"open"});
 root.innerHTML="<style>"+AGE_CSS+"</style>"+AGE_HTML;
 document.body.appendChild(host);
 var AGE=0,vv=window.visualViewport;
-function fit(){var h=vv?vv.height:innerHeight;host.style.height=h+"px";host.style.bottom="auto";host.style.top=(vv?vv.offsetTop:0)+"px"}
+var H0=Math.max(innerHeight,vv?vv.height:0),W0=innerWidth;
+function fit(){if(Math.abs(innerWidth-W0)>80){W0=innerWidth;H0=Math.max(innerHeight,vv?vv.height:0)}else H0=Math.max(H0,innerHeight);host.style.height=H0+"px";host.style.bottom="auto";host.style.top=(vv?vv.offsetTop:0)+"px"}
 fit();if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}addEventListener("resize",fit);
 function cleanup(){if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}removeEventListener("resize",fit)}
 var pm=(u&&u.user_metadata)||{},nIn=root.querySelector(".nama"),b2=root.querySelector(".lanjut2"),kb=root.querySelector(".kembali"),pgs=[root.querySelector(".pg2:not(.pg3):not(.pg4)"),root.querySelector("main"),root.querySelector(".pg3"),root.querySelector(".pg4")],PG=1,USE=[],HEARD=[];
