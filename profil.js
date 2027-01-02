@@ -788,12 +788,16 @@ if(q)h='<div class="sx-grp">'+list.map(row).join("")+'</div>';
 else{list.forEach(function(x,n){if(x.s!==last){if(last)h+='</div>';h+=(x.s==="-"?(last?'<div class="sx-gap"></div>':''):'<div class="sx-sec">'+x.s+'</div>')+'<div class="sx-grp">';last=x.s}h+=row(x)});h+='</div>'}
 body.innerHTML=h;if(!q&&tab==="umum")uidLine()}
 var kq="",recId=null,mg=false,msel={};
-function uidLine(){var u=cu||stUser;var el=document.createElement("div");el.className="sx-uid";el.hidden=true;body.appendChild(el);if(!u){el.textContent="Uuid: (data akun belum siap, buka ulang pengaturan)";el.hidden=false;return}
+function uidLine(){var el=document.createElement("div");el.className="sx-uid";el.hidden=true;body.appendChild(el);
 function put(v){if(!v||!el.isConnected)return;el.textContent="Uuid:"+v;el.hidden=false}
-if(window.__uid9&&window.__uid9[0]===u.id){put(window.__uid9[1]);return}
-var sb=window.bekkiSB;if(!sb){why("koneksi belum siap");return}
 function why(t){if(el.isConnected){el.textContent="Uuid: ("+t+")";el.hidden=false}}
-try{sb.from("profiles").select("uid9").eq("id",u.id).maybeSingle().then(function(r){var v=r&&r.data&&r.data.uid9;if(v){window.__uid9=[u.id,v];put(v)}else if(r&&r.error)why("galat: "+String(r.error.message||r.error.code||"").slice(0,60));else why("akun ini belum punya ID di tabel profiles")},function(e){why("gagal terhubung")})}catch(e){why("kode galat")}}
+var sb=window.bekkiSB;if(!sb){why("koneksi belum siap");return}
+var u0=(cu&&cu.id?cu:stUser);
+if(u0&&u0.id&&window.__uid9&&window.__uid9[0]===u0.id){put(window.__uid9[1]);return}
+function ambil(id){if(!id){why("data akun belum siap, buka ulang pengaturan");return}
+try{sb.from("profiles").select("uid9").eq("id",id).maybeSingle().then(function(r){var v=r&&r.data&&r.data.uid9;if(v){window.__uid9=[id,v];put(v)}else if(r&&r.error)why("galat: "+String(r.error.message||r.error.code||"").slice(0,60));else why("akun ini belum punya ID di tabel profiles")},function(){why("gagal terhubung")})}catch(e){why("kode galat")}}
+if(u0&&u0.id){ambil(u0.id);return}
+try{sb.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;ambil(s&&s.user&&s.user.id)},function(){ambil(null)})}catch(e){ambil(null)}}
 function openArc(){var sbE=document.getElementById("sidebar"),was=!!(sbE&&sbE.classList.contains("closed"));sxClose();setTimeout(function(){if(was&&window.bekkiTgSb)window.bekkiTgSb();setTimeout(function(){window.bekkiSub&&window.bekkiSub(1)},was?120:30)},reduce?0:260)}
 function kchip(id){var c=kcombo(id);if(recId===id)return'<span class="kb-chip rec"><button class="kb-b" type="button" data-set="'+id+'">Tekan tombol\u2026</button></span>';
 if(!c)return'<span class="kb-chip none"><button class="kb-b" type="button" data-set="'+id+'">Tetapkan</button></span>';
