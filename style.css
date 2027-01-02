@@ -1629,3 +1629,8 @@ html.auth-ok .app{animation:appEnter .65s cubic-bezier(.16,1,.3,1) backwards}
 .main>header,.main:not(.home)>header,.main.home>header{background:none!important;border:0!important;border-bottom:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
 .main:not(.home) #chat{padding-top:calc(56px + env(safe-area-inset-top) + 12px)}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.main>header::before,.pro-top::before{background:var(--background);bottom:0}}
+
+/* Paket: Gratis, Pro, Pro Max. Di layar lebar berjajar kiri, tengah, kanan */
+.pro-nm{font-size:20px;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0 0 4px}
+.pro-sks{display:flex;flex-direction:column;gap:12px}
+@media(min-width:900px){.pro-body{max-width:1040px;flex-direction:row;align-items:stretch;gap:16px;padding-top:28px}.pro-card{flex:1 1 0;min-width:0}}
