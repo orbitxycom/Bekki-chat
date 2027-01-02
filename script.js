@@ -862,3 +862,5 @@ if(!busy())ta.placeholder=L[lg()][ix];
 function step(){if(busy()||ta.value){setTimeout(step,1500);return}
 ta.classList.add("ph-out");setTimeout(function(){if(!busy()&&!ta.value)ta.placeholder=pick();ta.classList.remove("ph-out");setTimeout(step,3800)},1000)}
 setTimeout(step,3800)})();
+
+;(function(){var b=document.getElementById("hdNew"),n=document.getElementById("newChat");if(b&&n)b.addEventListener("click",function(){n.click()})})();
